@@ -151,6 +151,28 @@ All `KC-L2-C2` criteria pass at `rho_tet=0.35` (`<0.80%` cond. sem., `<1.50%` co
 
 ---
 
+## 5.5 Sprint-3 Data-Driven Memory Digital Twin & Off-Policy Evaluation (`data/lab__l2_digital_twin_ope.json`)
+
+Executed via `code/experiments/run_l2_digital_twin_ope.py` (`5.11 s`) using clipped IPS (`cIPS`), self-normalized IPS (`SNIPS`), and Doubly-Robust (`DR`) estimators with bootstrap 95% CIs across three real human L2 experiments:
+
+| Corpus / Policy (`clip M=5`) | DR Error Capture `[95% CI]` ↑ | DR Errors/Sec `[95% CI]` ↑ | ESS (`Ratio`) / `Clip` |
+| :--- | :---: | :---: | :---: |
+| **`OSF:t7mj4`** (`23,058` test trials, `549` unseen MWEs): `Uniform-Static` | `0.05768 [0.05482, 0.06076]` | `0.07449 [0.07050, 0.07825]` | `23058.0 (100%)` / `0.0%` |
+| **`OSF:t7mj4`**: `Frequency-Only` | `0.10679 [0.10031, 0.11405]` | `0.12864 [0.12005, 0.13760]` | `8979.6 (38.9%)` / `3.8%` |
+| **`OSF:t7mj4`**: `Opacity-Aware` | `0.13543 [0.12612, 0.14446]` | `0.16321 [0.15171, 0.17441]` | `9053.2 (39.3%)` / `2.7%` |
+| **`OSF:t7mj4`**: **`LexiChunk-v3-Priority`** | **`0.20738 [0.19578, 0.22118]` (`3.59x`)** | **`0.24739 [0.23333, 0.26441]` (`3.32x`)** | `8524.0 (37.0%)` / `3.6%` |
+| **`OSF:75pwg`** (`168` test trials): `Uniform-Static` | `0.49405 [0.41071, 0.56548]` | `0.09622 [0.07703, 0.11979]` | `168.0 (100%)` / `0.0%` |
+| **`OSF:75pwg`**: `Frequency-Only` / `EyeTRT-Diff` | `0.53804` / `0.55219` | `0.10702` / `0.08582` | `75.8` / `85.1` |
+| **`OSF:75pwg`**: **`LexiChunk-v3-Priority`** | **`0.65930 [0.53740, 0.76917]`** | **`0.11458 [0.09398, 0.13385]`** | `116.7 (69.5%)` / `0.0%` |
+| **`OSF:renwd`** (`120` test trials, small-N): `Uniform` | `0.54167 [0.45833, 0.62500]` | `0.01659 [0.01253, 0.02044]` | `120.0 (100%)` / `0.0%` |
+| **`OSF:renwd`**: `Item-EB-Only` | **`0.66268 [0.48575, 0.84186]`** | `0.01717 [0.01240, 0.02377]` | `54.8 (45.6%)` / `0.0%` |
+| **`OSF:renwd`**: `LexiChunk-v3-Priority` *(honest gap)* | `0.61339 [0.39734, 0.86016]` | **`0.01900 [0.01181, 0.02758]`** | `52.8 (44.0%)` / `3.3%` |
+
+- **Causal AIPW/DR ATE (`OSF:75pwg` enhanced vs unenhanced)**: Form Recall **`+42.76 pp [29.90, 55.84]`**, Form Recognition **`+39.76 pp [26.81, 53.10]`**.
+- **Honest OPE Boundary**: Clipped IPS/DR validates item-prioritization strictly within logged psycholinguistic support (known uniform propensity `pi_0=1/N` and randomized `TE=0.5`). Small-N `OSF:renwd` exhibits wide overlapping CIs (`ESS=52.8`). Novel interactive modes (`PSER-Slot`, `ASP-SyntaxEdit`, `Prod-RT-Ladder`) lie outside logged support and require prospective human RCTs.
+
+---
+
 ## 6. Limitations, Untested Scopes & Known Vulnerabilities
 
 1. **Observational vs. Interventional Causal Gap**: All real-data evaluations in Sections 3–4 test observational prediction, calibration, and descriptive parameters. None of the human datasets administered the interactive `L2-P1..P5` or `L2-C1..C4` loops; prospective randomized controlled trials in human L2 learners are required.

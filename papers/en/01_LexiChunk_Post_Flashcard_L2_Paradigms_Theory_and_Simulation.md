@@ -185,12 +185,35 @@ Evaluating the unmodified `bilingual_world.py` under `#104` Conditions C1–C4 e
 
 ---
 
-## 5. Single-File Offline Learning Application (`demo/lexichunk_l2_app.html`)
+## 5. Single-File Offline Learning Application (`demo/lexichunk_l2_app.html` v3.0)
 
-To demonstrate practical zero-server deployability without external APIs or rejected UI mechanisms, `demo/lexichunk_l2_app.html` (`85.6 KB`, `1,780` lines, `0` external URLs, `node --check` 0 syntax errors) embeds the complete `XiaoyangL2Kernel`:
-- **Curated CC-BY-4.0 Starter Deck**: 24 real English items sourced from EnglishCue (`8` transparent collocations $\omega = 0.15$, `8` semi-transparent phrasal verbs $\omega = 0.40\text{–}0.52$, `8` opaque idioms $\omega = 0.78\text{–}0.90$).
-- **Full Paradigm Pipeline**: `S0_HOLISTIC_FIRST` (errorless holistic first encounter, $L \le 4$ Cowan trim) $\to$ `L2_P1_PSER_SLOT` (progressive erasure + novel variants) / `L2_P4_NMPH_MINPAIR` (lagged positive-contrast pairs, $a_{\text{comp}} \le 0.60$) / maturity-gated `L2_P2_ASP_CALQUE` (`30%` clean native / `70%` calques, single-exposure lock, live **8-second billed truth seal**) / `L2_P5_PROD_RT_LADDER` (`performance.now()` motor-aware deadline `1.2 + 0.65 L + 0.14 * chars` s, `Prior-RT` fluency) / `L2_W1_SIMPLEX_IDIOM` + domain-isolated `opaqueActiveDeckCap = 6` + amortized `18 s` waking rest.
-- **Offline Data Portability & Causal Telemetry**: CSV/TSV chunk import, `localStorage` persistence, JSON log export/import, and live causal v4.1 EB + Platt calibration metrics (`Brier`, `LogLoss`, `ECE`, `RMSE(bins)`, `R_rec`, `R_prod`, `Calque_Err`).
+To demonstrate zero-server deployability without external APIs or rejected UI mechanisms, `demo/lexichunk_l2_app.html` (**v3.0**: `172 KB` on disk / `175.2 KB` logical, **`4,335` lines**, `0` external URLs, `node --check` 0 syntax errors, `70/70` DOM IDs verified) embeds the `XiaoyangL2Kernel`:
+- **Curated CC-BY-4.0 Starter Deck (`120` items, A2–C1)**: Expanded from 24 to **120 authentic English items** sourced from EnglishCue (`40` transparent collocations + `40` semi-transparent phrasal verbs + `40` opaque idioms; `A2: 34, B1: 42, B2: 33, C1: 11`; all `2–4` tokens, all external URLs stripped), with live CEFR filter buttons (`ALL / A2 / B1 / B2 / C1`) and domain-isolated `opaqueActiveDeckCap = 30`.
+- **Full Paradigm Pipeline & `ASP-SyntaxEdit`**: `S0_HOLISTIC_FIRST` ($L \le 4$ Cowan trim) $\to$ `L2_P1_PSER_SLOT` / `L2_P4_NMPH_MINPAIR` ($a_{\text{comp}} \le 0.60$) / maturity-gated `L2_P2_ASP_CALQUE` + **`L2_P2B_ASP_SYNTAX_EDIT`** (missing-function-word omission & redundant-word insertion bug-hunting with ~30% clean native controls, lifetime lure lock, and **8-second billed truth seal**) / `L2_P5_PROD_RT_LADDER` (`performance.now()`, `1.2 + 0.65 L + 0.14 * chars` s) / `L2_W1_SIMPLEX_IDIOM` + amortized `18 s` waking rest.
+- **Browser-Native `Web Speech API` Pronunciation & Dictation**: `window.speechSynthesis` controller (`en-US`/`en-GB`, `0.7×–1.3×` rate), one-click playback, `Dictation Mode` (auto-speaks chunk while hiding text skeleton during timed `L2-P5` typing), and graceful text-only degradation when no speech engine is available.
+- **Offline Data Portability & Causal Telemetry**: CSV/TSV import, `localStorage` persistence, JSON round-trip export/import, and live causal v4.1 EB + Platt metrics (`Brier`, `LogLoss`, `ECE`, `RMSE(bins)`, `R_rec`, `R_prod`, `Calque_Err`).
+
+## 5.5 Sprint-3 Pareto Theory (`PMP` & `KKT`) and `Xiaoyang-L2-v3` Benchmark
+
+Sprint-3 addressed the Sprint-2 Production–Transfer tradeoff and the `64.31%` omission/redundancy error share discovered in `Lang8-HSK`:
+
+1. **Pontryagin Phase-Switching & `KKT` 3-Class `ASP-SyntaxEdit*` (`data/theory__l2_pareto_and_syntax_edit.json`, `0.046 s`, `ALL_PASS`)**:
+   - **Optimal Switching Time**: Under `6.0 h` equal-time budget (`240` items, `15.0 s` PSER vs `15.3 s` Prod incl. `+0.8 s` slot tax), front-loading `PSER-Slot` and switching to `Prod-RT-Ladder` at **`t_switch* = 18.0 d`** (`60% / 40%`) achieves `D30Xfer × D60Rprod` Pareto hypervolume **`0.04456`** vs static mixture **`0.03950` (`+12.80%`)** vs reverse `Prod → PSER` **`0.03370` (`+32.22%`)**.
+   - **KKT Optimal Lure Allocation (`q_native = 0.30`, safety ceiling `tau_safe = 0.032`)**: **`q_omit = 0.3151` (`45.0%` of lures), `q_sub = 0.2209` (`31.6%`), `q_red = 0.1640` (`23.4%`)** achieves **`61.48%`** Lang8-weighted suppression at `false_belief_risk = 0.0320` (**`+28.75 pp`** suppression and **`-48.05%`** false-belief risk vs Sprint-1 substitution-only `0.3273 / 0.0616`; negative controls: zero-native `0.2657`, ungated novice `0.2080`).
+
+2. **`Xiaoyang-L2-v3` (`data/lab__l2_benchmark_s3.json`, `M=15`, `6.0 h`, direct `+0.8 s` slot tax, C1/C3/C4 enforced)**:
+
+| Policy | D30 Cov | `P4` Calls | D30 `R_prod / Xfer / Calq` | D60 `R_prod / Xfer` | D90 `R_prod / Xfer` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `Isolated-Word-FSRS6` | `240.0/240` | `0.0` | `29.61 / 7.52 / 40.38%` | `4.76 / 1.93%` | `1.86 / 0.82%` |
+| `Static-Chunk-FSRS6` | `240.0/240` | `0.0` | `50.89 / 12.72 / 23.23%` | `6.95 / 2.38%` | `2.15 / 0.89%` |
+| `Xiaoyang-L2-Core (S1)` | `240.0/240` | `196.9` | `70.75 / 70.10 / 15.63%` | `9.81 / 18.92%` | `2.37 / 7.25%` |
+| `Xiaoyang-L2-v2 (+0.8sTax)` | `208.8/240` | `1.5` | `79.90 / 56.65 / 16.18%` | **`16.74`** / `16.35%` | **`2.75`** / `4.85%` |
+| `MUPS-v3-FixedWeights-Only` | `240.0/240` | `0.0` | `89.83 / 56.22 / 8.98%` | `14.34 / 13.14%` | `2.63 / 4.29%` |
+| **`Xiaoyang-L2-v3 (+0.8sTax)`** | **`240.0/240`** | **`413.1`** | **`85.05 / 64.21 / 9.46%`** | `14.35 / 16.97%` | `2.71 / 5.65%` |
+| *3 Neg. Controls (`Ungated/7tok/SameScr`)* | `240.0/240` | `0.0` | `6.04 / 1.62 / 0.46%` (`R_prod`) | `1.59 / 1.26 / 0.71%` | `1.18 / 1.17 / 0.89%` |
+
+- `Xiaoyang-L2-v3` restores **100% `240/240` coverage** (mode counts: `l2_p1_pser_slot = 235.3`, `l2_p4_nmph_minimal_pair = 413.1`, `l2_p5_prod_rt_ladder = 493.4`, `static_chunk = 247.9`) and improves `+7.56 pp` D30 `Xfer`, `+5.15 pp` D30 `R_prod`, and `-6.72 pp` D30 `Calq` (`9.46%`) over `v2`, while honestly falling **`-3.79 pp`** short of the nominal `68%` D30 `Xfer` target (`64.21%`) and **`-1.15 pp`** short of `15.5%` D60 `R_prod` (`14.35%`)—quantifying the irreducible **Coverage vs. Depth Pareto Frontier** under a fixed `6.0 h / 240-item` budget.
 
 ---
 

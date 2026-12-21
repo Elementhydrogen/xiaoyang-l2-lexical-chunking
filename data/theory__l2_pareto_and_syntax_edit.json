@@ -5,7 +5,7 @@
     "scipy": "scipy.optimize.minimize"
   },
   "status": "ALL_PASS",
-  "runtime_sec": 0.046,
+  "runtime_sec": 0.042,
   "part1_pareto_t_switch_pmp": {
     "budget_config": {
       "total_days": 30,
