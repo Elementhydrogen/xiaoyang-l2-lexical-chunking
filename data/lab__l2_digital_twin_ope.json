@@ -1,0 +1,489 @@
+{
+  "protocol": "Project #2 LexiChunk L2 Sprint-3 Data-Driven Memory Digital Twin & Off-Policy Evaluation (cIPS / SNIPS / DR)",
+  "corpora": {
+    "osf_t7mj4_mwe_ope": {
+      "corpus": "OSF:t7mj4 Chinese 3-Char MWEs (115,164 trials; 23,058 held-out test trials across 549 unseen MWEs)",
+      "logging_policy": "Uniform exposure across 2,742 MWEs per participant (exact known propensity pi_0 = 1/N)",
+      "twin_calibration_test": {
+        "mean_obs_err": 0.05768,
+        "mean_pred_err": 0.05718,
+        "mean_obs_rt_sec": 0.7398,
+        "mean_pred_rt_sec": 0.6865
+      },
+      "policies": {
+        "Uniform-Static": {
+          "clip_M5": {
+            "error_capture_rate": {
+              "cIPS": 0.05768,
+              "SNIPS": 0.05768,
+              "DM_twin": 0.05718,
+              "DR": 0.05768,
+              "DR_ci95": [
+                0.05482,
+                0.06076
+              ]
+            },
+            "errors_per_sec": {
+              "cIPS": 0.07449,
+              "SNIPS": 0.07449,
+              "DM_twin": 0.07417,
+              "DR": 0.07449,
+              "DR_ci95": [
+                0.0705,
+                0.07825
+              ]
+            },
+            "diagnostics": {
+              "clip_M": 5.0,
+              "max_raw_weight": 1.0,
+              "frac_clipped": 0.0,
+              "ESS": 23058.0,
+              "ESS_ratio": 1.0
+            }
+          },
+          "clip_M10": {
+            "error_capture_rate": {
+              "cIPS": 0.05768,
+              "SNIPS": 0.05768,
+              "DM_twin": 0.05718,
+              "DR": 0.05768,
+              "DR_ci95": [
+                0.05482,
+                0.06076
+              ]
+            },
+            "errors_per_sec": {
+              "cIPS": 0.07449,
+              "SNIPS": 0.07449,
+              "DM_twin": 0.07417,
+              "DR": 0.07449,
+              "DR_ci95": [
+                0.0705,
+                0.07825
+              ]
+            },
+            "diagnostics": {
+              "clip_M": 10.0,
+              "max_raw_weight": 1.0,
+              "frac_clipped": 0.0,
+              "ESS": 23058.0,
+              "ESS_ratio": 1.0
+            }
+          }
+        },
+        "Frequency-Only": {
+          "clip_M5": {
+            "error_capture_rate": {
+              "cIPS": 0.09561,
+              "SNIPS": 0.10229,
+              "DM_twin": 0.1135,
+              "DR": 0.10679,
+              "DR_ci95": [
+                0.10031,
+                0.11405
+              ]
+            },
+            "errors_per_sec": {
+              "cIPS": 0.11509,
+              "SNIPS": 0.12314,
+              "DM_twin": 0.13926,
+              "DR": 0.12864,
+              "DR_ci95": [
+                0.12005,
+                0.1376
+              ]
+            },
+            "diagnostics": {
+              "clip_M": 5.0,
+              "max_raw_weight": 11.418,
+              "frac_clipped": 0.0383,
+              "ESS": 8979.6,
+              "ESS_ratio": 0.3894
+            }
+          },
+          "clip_M10": {
+            "error_capture_rate": {
+              "cIPS": 0.10616,
+              "SNIPS": 0.10643,
+              "DM_twin": 0.1135,
+              "DR": 0.10665,
+              "DR_ci95": [
+                0.09882,
+                0.11545
+              ]
+            },
+            "errors_per_sec": {
+              "cIPS": 0.12819,
+              "SNIPS": 0.12852,
+              "DM_twin": 0.13926,
+              "DR": 0.12879,
+              "DR_ci95": [
+                0.11839,
+                0.14017
+              ]
+            },
+            "diagnostics": {
+              "clip_M": 10.0,
+              "max_raw_weight": 11.418,
+              "frac_clipped": 0.0018,
+              "ESS": 7531.1,
+              "ESS_ratio": 0.3266
+            }
+          }
+        },
+        "Opacity-Aware": {
+          "clip_M5": {
+            "error_capture_rate": {
+              "cIPS": 0.12335,
+              "SNIPS": 0.12711,
+              "DM_twin": 0.13276,
+              "DR": 0.13543,
+              "DR_ci95": [
+                0.12612,
+                0.14446
+              ]
+            },
+            "errors_per_sec": {
+              "cIPS": 0.14961,
+              "SNIPS": 0.15417,
+              "DM_twin": 0.16128,
+              "DR": 0.16321,
+              "DR_ci95": [
+                0.15171,
+                0.17441
+              ]
+            },
+            "diagnostics": {
+              "clip_M": 5.0,
+              "max_raw_weight": 10.515,
+              "frac_clipped": 0.0273,
+              "ESS": 9053.2,
+              "ESS_ratio": 0.3926
+            }
+          },
+          "clip_M10": {
+            "error_capture_rate": {
+              "cIPS": 0.13805,
+              "SNIPS": 0.13818,
+              "DM_twin": 0.13276,
+              "DR": 0.13846,
+              "DR_ci95": [
+                0.12813,
+                0.14857
+              ]
+            },
+            "errors_per_sec": {
+              "cIPS": 0.16604,
+              "SNIPS": 0.16619,
+              "DM_twin": 0.16128,
+              "DR": 0.1665,
+              "DR_ci95": [
+                0.15305,
+                0.17907
+              ]
+            },
+            "diagnostics": {
+              "clip_M": 10.0,
+              "max_raw_weight": 10.515,
+              "frac_clipped": 0.0018,
+              "ESS": 8361.0,
+              "ESS_ratio": 0.3626
+            }
+          }
+        },
+        "LexiChunk-v3-Priority": {
+          "clip_M5": {
+            "error_capture_rate": {
+              "cIPS": 0.15391,
+              "SNIPS": 0.17089,
+              "DM_twin": 0.20745,
+              "DR": 0.20738,
+              "DR_ci95": [
+                0.19578,
+                0.22118
+              ]
+            },
+            "errors_per_sec": {
+              "cIPS": 0.18748,
+              "SNIPS": 0.20817,
+              "DM_twin": 0.24576,
+              "DR": 0.24739,
+              "DR_ci95": [
+                0.23333,
+                0.26441
+              ]
+            },
+            "diagnostics": {
+              "clip_M": 5.0,
+              "max_raw_weight": 16.003,
+              "frac_clipped": 0.0361,
+              "ESS": 8524.0,
+              "ESS_ratio": 0.3697
+            }
+          },
+          "clip_M10": {
+            "error_capture_rate": {
+              "cIPS": 0.19771,
+              "SNIPS": 0.19935,
+              "DM_twin": 0.20745,
+              "DR": 0.20336,
+              "DR_ci95": [
+                0.191,
+                0.21772
+              ]
+            },
+            "errors_per_sec": {
+              "cIPS": 0.23968,
+              "SNIPS": 0.24167,
+              "DM_twin": 0.24576,
+              "DR": 0.24611,
+              "DR_ci95": [
+                0.23047,
+                0.2652
+              ]
+            },
+            "diagnostics": {
+              "clip_M": 10.0,
+              "max_raw_weight": 16.003,
+              "frac_clipped": 0.0059,
+              "ESS": 6593.4,
+              "ESS_ratio": 0.2859
+            }
+          }
+        }
+      }
+    },
+    "osf_75pwg_eyetracking_ope": {
+      "corpus": "OSF:75pwg Eye-Tracking + Collocations (64 learners x 12 items; 156 held-out test trials)",
+      "item_priority_ope_form_recall": {
+        "Uniform-Static": {
+          "error_capture_rate": {
+            "cIPS": 0.49405,
+            "SNIPS": 0.49405,
+            "DM_twin": 0.50169,
+            "DR": 0.49405,
+            "DR_ci95": [
+              0.41071,
+              0.56548
+            ]
+          },
+          "errors_per_sec": {
+            "cIPS": 0.09622,
+            "SNIPS": 0.09622,
+            "DM_twin": 0.09397,
+            "DR": 0.09622,
+            "DR_ci95": [
+              0.07703,
+              0.11979
+            ]
+          },
+          "diagnostics": {
+            "clip_M": 5.0,
+            "max_raw_weight": 1.0,
+            "frac_clipped": 0.0,
+            "ESS": 168.0,
+            "ESS_ratio": 1.0
+          }
+        },
+        "Frequency-Only": {
+          "error_capture_rate": {
+            "cIPS": 0.53804,
+            "SNIPS": 0.53804,
+            "DM_twin": 0.53871,
+            "DR": 0.53804,
+            "DR_ci95": [
+              0.39413,
+              0.67644
+            ]
+          },
+          "errors_per_sec": {
+            "cIPS": 0.10702,
+            "SNIPS": 0.10702,
+            "DM_twin": 0.09768,
+            "DR": 0.10702,
+            "DR_ci95": [
+              0.0718,
+              0.148
+            ]
+          },
+          "diagnostics": {
+            "clip_M": 5.0,
+            "max_raw_weight": 3.52,
+            "frac_clipped": 0.0,
+            "ESS": 75.8,
+            "ESS_ratio": 0.4512
+          }
+        },
+        "EyeTRT-Difficulty": {
+          "error_capture_rate": {
+            "cIPS": 0.53837,
+            "SNIPS": 0.54712,
+            "DM_twin": 0.60798,
+            "DR": 0.55219,
+            "DR_ci95": [
+              0.43461,
+              0.67078
+            ]
+          },
+          "errors_per_sec": {
+            "cIPS": 0.08345,
+            "SNIPS": 0.08481,
+            "DM_twin": 0.11241,
+            "DR": 0.08582,
+            "DR_ci95": [
+              0.07085,
+              0.10129
+            ]
+          },
+          "diagnostics": {
+            "clip_M": 5.0,
+            "max_raw_weight": 6.962,
+            "frac_clipped": 0.0119,
+            "ESS": 85.1,
+            "ESS_ratio": 0.5063
+          }
+        },
+        "LexiChunk-v3-Priority": {
+          "error_capture_rate": {
+            "cIPS": 0.6593,
+            "SNIPS": 0.6593,
+            "DM_twin": 0.62466,
+            "DR": 0.6593,
+            "DR_ci95": [
+              0.5374,
+              0.76917
+            ]
+          },
+          "errors_per_sec": {
+            "cIPS": 0.11458,
+            "SNIPS": 0.11458,
+            "DM_twin": 0.11543,
+            "DR": 0.11458,
+            "DR_ci95": [
+              0.09398,
+              0.13385
+            ]
+          },
+          "diagnostics": {
+            "clip_M": 5.0,
+            "max_raw_weight": 2.611,
+            "frac_clipped": 0.0,
+            "ESS": 116.7,
+            "ESS_ratio": 0.6945
+          }
+        }
+      },
+      "causal_AIPW_TE_enhanced_vs_unenhanced": {
+        "form_recall_R_prod": {
+          "AIPW_ATE_pp": 42.76,
+          "ci95_pp": [
+            29.9,
+            55.84
+          ]
+        },
+        "form_recognition_R_rec": {
+          "AIPW_ATE_pp": 39.76,
+          "ci95_pp": [
+            26.81,
+            53.1
+          ]
+        }
+      }
+    },
+    "osf_renwd_collocations_ope": {
+      "corpus": "OSF:renwd Collocations Form Recall (36 learners x 15 items; 120 held-out test trials)",
+      "small_n_variance_warning": "Only 120 held-out trials across 8 learners; wide bootstrap CIs quantify finite-sample OPE uncertainty honestly.",
+      "policies": {
+        "Uniform-Static": {
+          "error_capture_rate": {
+            "cIPS": 0.54167,
+            "SNIPS": 0.54167,
+            "DM_twin": 0.54234,
+            "DR": 0.54167,
+            "DR_ci95": [
+              0.45833,
+              0.625
+            ]
+          },
+          "errors_per_sec": {
+            "cIPS": 0.01659,
+            "SNIPS": 0.01659,
+            "DM_twin": 0.01716,
+            "DR": 0.01659,
+            "DR_ci95": [
+              0.01253,
+              0.02044
+            ]
+          },
+          "diagnostics": {
+            "clip_M": 5.0,
+            "max_raw_weight": 1.0,
+            "frac_clipped": 0.0,
+            "ESS": 120.0,
+            "ESS_ratio": 1.0
+          }
+        },
+        "Item-EB-Only": {
+          "error_capture_rate": {
+            "cIPS": 0.66268,
+            "SNIPS": 0.66268,
+            "DM_twin": 0.59511,
+            "DR": 0.66268,
+            "DR_ci95": [
+              0.48575,
+              0.84186
+            ]
+          },
+          "errors_per_sec": {
+            "cIPS": 0.01717,
+            "SNIPS": 0.01717,
+            "DM_twin": 0.0142,
+            "DR": 0.01717,
+            "DR_ci95": [
+              0.0124,
+              0.02377
+            ]
+          },
+          "diagnostics": {
+            "clip_M": 5.0,
+            "max_raw_weight": 3.541,
+            "frac_clipped": 0.0,
+            "ESS": 54.8,
+            "ESS_ratio": 0.4563
+          }
+        },
+        "LexiChunk-v3-Priority": {
+          "error_capture_rate": {
+            "cIPS": 0.5814,
+            "SNIPS": 0.60532,
+            "DM_twin": 0.61214,
+            "DR": 0.61339,
+            "DR_ci95": [
+              0.39734,
+              0.86016
+            ]
+          },
+          "errors_per_sec": {
+            "cIPS": 0.01793,
+            "SNIPS": 0.01867,
+            "DM_twin": 0.02111,
+            "DR": 0.019,
+            "DR_ci95": [
+              0.01181,
+              0.02758
+            ]
+          },
+          "diagnostics": {
+            "clip_M": 5.0,
+            "max_raw_weight": 7.065,
+            "frac_clipped": 0.0333,
+            "ESS": 52.8,
+            "ESS_ratio": 0.4397
+          }
+        }
+      }
+    }
+  },
+  "honest_extrapolation_boundaries": "Offline Policy Evaluation (cIPS / SNIPS / DR) evaluates target item-prioritization policies strictly within the support of logged human psycholinguistic experiments (known uniform logging propensity pi_0=1/N and randomized TE=0.5). It validates prioritizing high-risk/low-time-cost MWEs on real human outcomes without simulator assumptions, while clipping (M=5/10) trades small finite-sample bias for variance reduction (explicitly quantified via ESS and frac_clipped). Novel interactive learning modes (PSER-Slot, ASP-SyntaxEdit, Prod-RT-Ladder) lie outside logged support and still require prospective human RCTs.",
+  "runtime_sec": 5.11
+}
