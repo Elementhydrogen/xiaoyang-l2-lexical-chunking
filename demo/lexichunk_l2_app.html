@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LexiChunk L2 · Xiaoyang-L2 离线外语词块学习应用 (Sprint-2)</title>
+<title>LexiChunk L2 v3.0 · Xiaoyang-L2 离线外语词块学习应用 (120 词块 · Web Speech · ASP-SyntaxEdit)</title>
 <style>
   :root {
     --bg: #060a14;
@@ -193,8 +193,8 @@
   <div class="brand">
     <div class="logo">L2</div>
     <div>
-      <h1>LexiChunk L2 · Xiaoyang-L2 离线外语词块学习应用</h1>
-      <div class="sub">内置 EnglishCue (CC-BY-4.0) 真实搭配/短语动词/习语词库 · 100% 离线零外链 · 严格遵循 KC-L2-01..07</div>
+      <h1>LexiChunk L2 v3.0 · Xiaoyang-L2 离线外语词块学习应用</h1>
+      <div class="sub">内置 120 条 EnglishCue (CC-BY-4.0) 真实词库 (A2–C1) · Web Speech 朗读/听写 · ASP-SyntaxEdit 漏字/多字抓虫 · 100% 离线零外链</div>
     </div>
   </div>
   <div class="pill-row">
@@ -210,17 +210,44 @@
     <div class="panel">
       <div class="panel-head">
         <div>
-          <h2>Xiaoyang-L2 双时间尺度词块调度内核（Sprint-2 Single-File App）</h2>
+          <h2>Xiaoyang-L2 双时间尺度词块调度内核（v3.0 · 120 词块离线应用）</h2>
           <p>
-            忠实嵌入 <code>Xiaoyang-L2</code> 透明度×结构度路由：<b>L2-P1 (PSER-Slot)</b> 渐进槽位擦除 + 动态变体帧（防僵化死块）、<b>L2-P4 (NMPH-MinimalPair)</b> 滞后中度共激活正对比（严禁同屏融合）、成熟度门控 <b>L2-P2 (ASP-Calque)</b> + <b>8 秒计费真理封尾</b>、<b>L2-P5 (Prod-RT-Ladder)</b> 限时主动拼写产出（<code>performance.now()</code>）与不透明习语 <b>W1 闭合 2-单纯形 + 域隔离 active_deck_cap</b>。永久剔除 <code>W4b</code>、睡眠 TMR 与 VARK。
+            忠实嵌入 <code>Xiaoyang-L2</code> 透明度×结构度路由：<b>L2-P1 (PSER-Slot)</b> 渐进槽位擦除 + 动态变体帧、<b>L2-P4 (NMPH-MinimalPair)</b> 滞后中度共激活正对比（严禁同屏融合）、成熟度门控 <b>L2-P2 (ASP-Calque)</b> 与 <b>ASP-SyntaxEdit（漏字/多字抓虫，针对真实 L2 语料 64.3% 遗漏/冗余错误）</b> + <b>8 秒计费真理封尾</b>、<b>L2-P5 (Prod-RT-Ladder)</b> 限时主动拼写/听写产出，以及不透明习语 <b>W1 2-单纯形 + 域隔离 active_deck_cap</b>。永久剔除 <code>W4b</code>、睡眠 TMR 与 VARK。
           </p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="btn active-seg" id="btnFilterAll">全透明度域</button>
-          <button class="btn" id="btnFilterTrans">透明搭配 (ω&lt;0.35)</button>
-          <button class="btn" id="btnFilterSemi">半透明短语动词</button>
-          <button class="btn" id="btnFilterOpaq">不透明习语 (ω≥0.70)</button>
+          <button class="btn" id="btnFilterTrans">透明搭配 (40)</button>
+          <button class="btn" id="btnFilterSemi">半透明短语动词 (40)</button>
+          <button class="btn" id="btnFilterOpaq">不透明习语 (40)</button>
           <button class="btn amber" id="btnNextDay">推进 +1 天</button>
+        </div>
+      </div>
+
+      <!-- CEFR Level Filter + Web Speech API Pronunciation & Dictation Bar -->
+      <div class="ctrl-bar" style="justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="small-note" style="font-weight:700;color:var(--cyan);">CEFR 等级：</span>
+          <button class="btn active-seg" id="btnCefrAll">全部 (A2–C1)</button>
+          <button class="btn" id="btnCefrA2">A2</button>
+          <button class="btn" id="btnCefrB1">B1</button>
+          <button class="btn" id="btnCefrB2">B2</button>
+          <button class="btn" id="btnCefrC1">C1</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn primary" id="btnSpeakChunk">🔊 朗读词块/例句</button>
+          <select id="selAccent" class="btn" style="padding:6px 8px;">
+            <option value="en-US">美音 (en-US)</option>
+            <option value="en-GB">英音 (en-GB)</option>
+          </select>
+          <label class="small-note" style="display:inline-flex;align-items:center;gap:4px;">
+            语速 <input type="range" id="rngRate" min="70" max="130" value="100" style="width:72px;" />
+            <span id="lblRate">1.0×</span>
+          </label>
+          <label class="small-note" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:var(--emerald);">
+            <input type="checkbox" id="chkDictation" /> 🎧 听写模式
+          </label>
+          <span class="pill" id="speechStatusPill">Web Speech: 检测中</span>
         </div>
       </div>
 
@@ -341,6 +368,7 @@
       <div class="metric-row"><span>睡眠 TMR / VARK / STC</span><span class="metric-val" style="color:var(--rose);">REJECT (0 命中)</span></div>
       <div class="metric-row"><span>Cowan 工作记忆上限</span><span class="metric-val" style="color:var(--emerald);">L ≤ 4 ENFORCED</span></div>
       <div class="metric-row"><span>ASP-Calque 成熟门控</span><span class="metric-val" style="color:var(--emerald);">GATED + 8s SEAL</span></div>
+      <div class="metric-row"><span>ASP-SyntaxEdit (漏/多字)</span><span class="metric-val" style="color:var(--emerald);">GATED + 8s SEAL</span></div>
       <div class="metric-row"><span>NMPH 反同屏融合护栏</span><span class="metric-val" style="color:var(--emerald);">a_comp ≤ 0.60</span></div>
       <div class="metric-row"><span>读/敲/封尾/静息计费</span><span class="metric-val" style="color:var(--emerald);">100% BILLED</span></div>
     </div>
@@ -366,334 +394,2737 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "lexichunk_l2_kernel_v2";
+  const STORAGE_KEY = "lexichunk_l2_kernel_v3";
   const $ = (id) => document.getElementById(id);
 
   // ==================== STARTER DECK (EnglishCue CC-BY-4.0, 24 items across 3 opacity regimes) ====================
   const STARTER_DECK = [
-    // --- 8 Transparent Collocations (omega = 0.15) ---
-    {
-      id: "C01", chunk: "pay attention", domain: "transparent", opacity: 0.15, level: "B1",
-      meaning: "to listen or watch carefully (集中注意力)",
-      example: "Pay attention to the road.",
-      variants: [
-        "Drivers must [___] attention to traffic signs in heavy fog.",
-        "She failed to [___] attention during the safety briefing."
-      ],
-      slotAnswer: "pay",
-      calqueLure: "give big attention to the road",
-      isTrueControl: false,
-      contrastId: "C02",
-      beliefFrame: "主动分配专注力 (pay attention) vs 投入照料 (give attention)",
-      confusable: true,
+  {
+    "id": "C01",
+    "chunk": "big decision",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "an important choice",
+    "example": "Moving abroad is a big decision.",
+    "variants": [
+      "Moving abroad is a [___] decision.",
+      "Please [___] decision carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "Moving abroad is a very big decision.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Moving abroad is a big decision.",
+      "explain": "洁净真命题：原句 “Moving abroad is a big decision.” 语法与搭配均自然地道。"
     },
-    {
-      id: "C02", chunk: "give attention", domain: "transparent", opacity: 0.15, level: "B1",
-      meaning: "to spend time and care on something (给予关注/照料)",
-      example: "The teacher gives attention to every student.",
-      variants: [
-        "The mentor tries to [___] attention to each junior researcher.",
-        "Clinicians must [___] attention to post-operative pain."
-      ],
-      slotAnswer: "give",
-      calqueLure: "The teacher gives attention to every student.",
-      isTrueControl: true,
-      contrastId: "C01",
-      beliefFrame: "向对象分配关怀与照料时间 (give attention)",
-      confusable: true,
+    "contrastId": "C02",
+    "beliefFrame": "透明搭配语用框架 (Decisions and problems)",
+    "confusable": true
+  },
+  {
+    "id": "C02",
+    "chunk": "big mistake",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "a serious error",
+    "example": "Leaving that job was a big mistake.",
+    "variants": [
+      "Leaving that job was a [___] mistake.",
+      "Please [___] mistake carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "Leaving that job was a very big mistake.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Leaving that job was big mistake.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “Leaving that job was a big mistake.”。"
     },
-    {
-      id: "C03", chunk: "draw attention to", domain: "transparent", opacity: 0.20, level: "B1",
-      meaning: "to make people notice something (引起对…的注意)",
-      example: "I'd like to draw attention to page five.",
-      variants: [
-        "The audit report aims to [___] attention to calibration bias.",
-        "Her question helped [___] attention to the missing control."
-      ],
-      slotAnswer: "draw",
-      calqueLure: "pull attention to page five",
-      isTrueControl: false,
-      contrastId: "C04",
-      beliefFrame: "主动引导他人视线指向某议题 (draw attention to)",
-      confusable: true,
+    "contrastId": "C01",
+    "beliefFrame": "透明搭配语用框架 (Decisions and problems)",
+    "confusable": false
+  },
+  {
+    "id": "C03",
+    "chunk": "big problem",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "a serious difficulty",
+    "example": "Noise is a big problem in our street.",
+    "variants": [
+      "Noise is a [___] problem in our street.",
+      "Please [___] problem carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "Noise is a big problem in our street.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Noise is a big about problem in our street.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Noise is a big problem in our street.”。"
     },
-    {
-      id: "C04", chunk: "attract attention", domain: "transparent", opacity: 0.15, level: "B1",
-      meaning: "to make people notice (吸引外界注意)",
-      example: "The protest attracted attention from the media.",
-      variants: [
-        "The unexpected result quickly began to [___] attention from reviewers.",
-        "Bright signage can [___] attention in crowded stations."
-      ],
-      slotAnswer: "attract",
-      calqueLure: "absorb attention from the media",
-      isTrueControl: false,
-      contrastId: "C03",
-      beliefFrame: "事件/事物自身产生吸引力 (attract attention)",
-      confusable: true,
+    "contrastId": "C04",
+    "beliefFrame": "透明搭配语用框架 (Decisions and problems)",
+    "confusable": true
+  },
+  {
+    "id": "C04",
+    "chunk": "big difference",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "an important change or contrast",
+    "example": "There's a big difference between the two schools.",
+    "variants": [
+      "There's a [___] difference between the two schools.",
+      "Please [___] difference carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "There's a very big difference between the two schools.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "There's a big difference between the two schools.",
+      "explain": "洁净真命题：原句 “There's a big difference between the two schools.” 语法与搭配均自然地道。"
     },
-    {
-      id: "C05", chunk: "focus your attention", domain: "transparent", opacity: 0.15, level: "B1",
-      meaning: "to concentrate on one thing (把注意力聚焦于)",
-      example: "Focus your attention on the main idea.",
-      variants: [
-        "Please [___] your attention on the causal mechanism first.",
-        "It helps to [___] your attention on one subtask at a time."
-      ],
-      slotAnswer: "focus",
-      calqueLure: "Focus your attention on the main idea.",
-      isTrueControl: true,
-      contrastId: "C06",
-      beliefFrame: "收束注意带宽至单一核心目标",
-      confusable: false,
+    "contrastId": "C03",
+    "beliefFrame": "透明搭配语用框架 (Decisions and problems)",
+    "confusable": false
+  },
+  {
+    "id": "C05",
+    "chunk": "big risk",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "a serious chance of losing something",
+    "example": "Starting a business is a big risk.",
+    "variants": [
+      "Starting a business is a [___] risk.",
+      "Please [___] risk carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "Starting a business is a very big risk.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Starting business is a big risk.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “Starting a business is a big risk.”。"
     },
-    {
-      id: "C06", chunk: "close attention", domain: "transparent", opacity: 0.15, level: "B1",
-      meaning: "very careful attention (密切注意)",
-      example: "Pay close attention to the spelling.",
-      variants: [
-        "Pay [___] attention to the error bars in Figure 2.",
-        "Auditors paid [___] attention to leakage checks."
-      ],
-      slotAnswer: "close",
-      calqueLure: "pay near attention to the spelling",
-      isTrueControl: false,
-      contrastId: "C05",
-      beliefFrame: "细致入微的审视程度 (close attention)",
-      confusable: false,
+    "contrastId": "C06",
+    "beliefFrame": "透明搭配语用框架 (Decisions and problems)",
+    "confusable": true
+  },
+  {
+    "id": "C06",
+    "chunk": "big day",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "an important day, like a wedding",
+    "example": "Tomorrow is the big day!",
+    "variants": [
+      "Tomorrow is the [___] day!",
+      "Please [___] day carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "Tomorrow is the big day!",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Tomorrow is about the big day!",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Tomorrow is the big day!”。"
     },
-    {
-      id: "C07", chunk: "medical attention", domain: "transparent", opacity: 0.15, level: "B1",
-      meaning: "care from a doctor or nurse (医疗救治/诊治)",
-      example: "She needed urgent medical attention.",
-      variants: [
-        "Seek immediate [___] attention if chest pain persists.",
-        "The injured hiker received prompt [___] attention."
-      ],
-      slotAnswer: "medical",
-      calqueLure: "She needed urgent hospital attention.",
-      isTrueControl: false,
-      contrastId: "C08",
-      beliefFrame: "临床专业医疗干预 (medical attention)",
-      confusable: false,
+    "contrastId": "C05",
+    "beliefFrame": "透明搭配语用框架 (Events)",
+    "confusable": false
+  },
+  {
+    "id": "C07",
+    "chunk": "big event",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "an important occasion",
+    "example": "The festival is the big event of the summer.",
+    "variants": [
+      "The festival is the [___] event of the summer.",
+      "Please [___] event carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "The festival is the very big event of the summer.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "The festival is big event of the summer.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `the`；正确原句为 “The festival is the big event of the summer.”。"
     },
-    {
-      id: "C08", chunk: "seek attention", domain: "transparent", opacity: 0.18, level: "B1",
-      meaning: "to try to make people notice you (寻求关注)",
-      example: "He's always seeking attention.",
-      variants: [
-        "Some online posts are designed merely to [___] attention.",
-        "Young children may act out simply to [___] attention."
-      ],
-      slotAnswer: "seek",
-      calqueLure: "He's always finding attention.",
-      isTrueControl: false,
-      contrastId: "C07",
-      beliefFrame: "刻意博取他人关注的行为意图",
-      confusable: false,
+    "contrastId": "C08",
+    "beliefFrame": "透明搭配语用框架 (Events)",
+    "confusable": true
+  },
+  {
+    "id": "C08",
+    "chunk": "big moment",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "an important point in time",
+    "example": "Winning the prize was a big moment for her.",
+    "variants": [
+      "Winning the prize was a [___] moment for her.",
+      "Please [___] moment carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "Winning the prize was a very big moment for her.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Winning the prize was a big moment for her.",
+      "explain": "洁净真命题：原句 “Winning the prize was a big moment for her.” 语法与搭配均自然地道。"
     },
-
-    // --- 8 Semi-Transparent Phrasal Verbs (omega = 0.50) ---
-    {
-      id: "P01", chunk: "add up", domain: "semi", opacity: 0.48, level: "B1",
-      meaning: "seem reasonable or make sense (合乎情理/说得通)",
-      example: "His story doesn't add up.",
-      variants: [
-        "The witness's timeline simply doesn't [___] up.",
-        "When we checked the logs, the totals didn't [___] up."
-      ],
-      slotAnswer: "add",
-      calqueLure: "His story doesn't sum up logically.",
-      isTrueControl: false,
-      contrastId: "P02",
-      beliefFrame: "逻辑拼图能否闭合验证 (make sense)",
-      confusable: true,
+    "contrastId": "C07",
+    "beliefFrame": "透明搭配语用框架 (Events)",
+    "confusable": false
+  },
+  {
+    "id": "C09",
+    "chunk": "big surprise",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "a very unexpected thing",
+    "example": "The party was a big surprise.",
+    "variants": [
+      "The party was a [___] surprise.",
+      "Please [___] surprise carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "The party was a big surprise.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "The party was about a big surprise.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “The party was a big surprise.”。"
     },
-    {
-      id: "P02", chunk: "back up", domain: "semi", opacity: 0.45, level: "B1",
-      meaning: "support someone or confirm their claim (支持/佐证)",
-      example: "My colleagues backed me up in the meeting.",
-      variants: [
-        "Empirical data must [___] up every theoretical claim.",
-        "Two teammates stepped in to [___] her up during review."
-      ],
-      slotAnswer: "back",
-      calqueLure: "My colleagues backed me up in the meeting.",
-      isTrueControl: true,
-      contrastId: "P01",
-      beliefFrame: "在背后提供论据或立场支撑 (support)",
-      confusable: true,
+    "contrastId": "C10",
+    "beliefFrame": "透明搭配语用框架 (Events)",
+    "confusable": true
+  },
+  {
+    "id": "C10",
+    "chunk": "big news",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "important information",
+    "example": "Have you heard the big news?",
+    "variants": [
+      "Have you heard the [___] news?",
+      "Please [___] news carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "Have you heard the very big news?",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Have you heard big news?",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `the`；正确原句为 “Have you heard the big news?”。"
     },
-    {
-      id: "P03", chunk: "blow up", domain: "semi", opacity: 0.52, level: "B1",
-      meaning: "suddenly become very angry (勃然大怒/爆发)",
-      example: "My dad blew up when he saw the bill.",
-      variants: [
-        "He tends to [___] up whenever deadlines slip unexpectedly.",
-        "Try not to [___] up before hearing the full explanation."
-      ],
-      slotAnswer: "blow",
-      calqueLure: "My dad fired up anger when he saw the bill.",
-      isTrueControl: false,
-      contrastId: "P04",
-      beliefFrame: "情绪高压容器瞬间爆裂 (lose temper)",
-      confusable: true,
+    "contrastId": "C09",
+    "beliefFrame": "透明搭配语用框架 (Events)",
+    "confusable": false
+  },
+  {
+    "id": "C11",
+    "chunk": "big fan",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "someone who likes something very much",
+    "example": "I'm a big fan of jazz.",
+    "variants": [
+      "I'm a [___] fan of jazz.",
+      "Please [___] fan carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "I'm a very big fan of jazz.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "I'm a big fan of jazz.",
+      "explain": "洁净真命题：原句 “I'm a big fan of jazz.” 语法与搭配均自然地道。"
     },
-    {
-      id: "P04", chunk: "break down", domain: "semi", opacity: 0.45, level: "B1",
-      meaning: "divide something into smaller parts to understand (拆解/分解)",
-      example: "Let's break down the problem into small steps.",
-      variants: [
-        "Good tutorials [___] down complex proofs into clear lemmas.",
-        "We should [___] down the budget by category."
-      ],
-      slotAnswer: "break",
-      calqueLure: "Let's cut down the problem into small steps.",
-      isTrueControl: false,
-      contrastId: "P05",
-      beliefFrame: "结构化拆解为可管理子单元 (divide)",
-      confusable: true,
+    "contrastId": "C12",
+    "beliefFrame": "透明搭配语用框架 (People)",
+    "confusable": true
+  },
+  {
+    "id": "C12",
+    "chunk": "big brother",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "an older brother",
+    "example": "My big brother taught me to swim.",
+    "variants": [
+      "My [___] brother taught me to swim.",
+      "Please [___] brother carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "My very big brother taught me to swim.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "My big brother taught me swim.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `to`；正确原句为 “My big brother taught me to swim.”。"
     },
-    {
-      id: "P05", chunk: "break into", domain: "semi", opacity: 0.50, level: "B1",
-      meaning: "enter a building or car illegally by force (强行闯入)",
-      example: "Someone broke into our car last night.",
-      variants: [
-        "Thieves tried to [___] into the warehouse after midnight.",
-        "Security cameras caught him attempting to [___] into the lab."
-      ],
-      slotAnswer: "break",
-      calqueLure: "Someone broke inside our car last night.",
-      isTrueControl: false,
-      contrastId: "P06",
-      beliefFrame: "破坏物理边界强制进入 (burgle)",
-      confusable: true,
+    "contrastId": "C11",
+    "beliefFrame": "透明搭配语用框架 (People)",
+    "confusable": false
+  },
+  {
+    "id": "C13",
+    "chunk": "big eater",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "someone who eats a lot",
+    "example": "My son is a big eater.",
+    "variants": [
+      "My son is a [___] eater.",
+      "Please [___] eater carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "My son is a big eater.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "My son is about a big eater.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “My son is a big eater.”。"
     },
-    {
-      id: "P06", chunk: "break out", domain: "semi", opacity: 0.52, level: "B2",
-      meaning: "start suddenly (fire, war, disease) (突发/爆发)",
-      example: "A fire broke out in the kitchen.",
-      variants: [
-        "A heated debate [___] out after the audit findings dropped.",
-        "Influenza can [___] out rapidly in crowded dormitories."
-      ],
-      slotAnswer: "break",
-      calqueLure: "A fire broke out in the kitchen.",
-      isTrueControl: true,
-      contrastId: "P05",
-      beliefFrame: "突发失控事件从内部涌出 (erupt)",
-      confusable: true,
+    "contrastId": "C14",
+    "beliefFrame": "透明搭配语用框架 (People)",
+    "confusable": true
+  },
+  {
+    "id": "C14",
+    "chunk": "big name",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "A2",
+    "meaning": "a famous person",
+    "example": "Several big names attended the premiere.",
+    "variants": [
+      "Several [___] names attended the premiere.",
+      "Please [___] name carefully in the new task."
+    ],
+    "slotAnswer": "big",
+    "calqueLure": "Several very big names attended the premiere.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Several big names attended the premiere.",
+      "explain": "洁净真命题：原句 “Several big names attended the premiere.” 语法与搭配均自然地道。"
     },
-    {
-      id: "P07", chunk: "ask out", domain: "semi", opacity: 0.42, level: "B1",
-      meaning: "invite someone on a date (约某人外出)",
-      example: "He finally asked her out.",
-      variants: [
-        "She gathered the courage to [___] him out for coffee.",
-        "Why didn't you [___] her out after the concert?"
-      ],
-      slotAnswer: "ask",
-      calqueLure: "He finally invited her out for dating.",
-      isTrueControl: false,
-      contrastId: "P08",
-      beliefFrame: "发出社交约会邀请",
-      confusable: false,
+    "contrastId": "C13",
+    "beliefFrame": "透明搭配语用框架 (People)",
+    "confusable": false
+  },
+  {
+    "id": "C15",
+    "chunk": "pay attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "to listen or watch carefully",
+    "example": "Pay attention to the road.",
+    "variants": [
+      "[___] attention to the road.",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "pay",
+    "calqueLure": "give attention to the road.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Pay attention the road.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `to`；正确原句为 “Pay attention to the road.”。"
     },
-    {
-      id: "P08", chunk: "turn attention to", domain: "semi", opacity: 0.40, level: "B1",
-      meaning: "start thinking about something new (将注意力转向)",
-      example: "Let's turn our attention to the next topic.",
-      variants: [
-        "Now let's [___] our attention to the ablation table.",
-        "Researchers began to [___] attention to real human logs."
-      ],
-      slotAnswer: "turn",
-      calqueLure: "Let's change our attention to the next topic.",
-      isTrueControl: false,
-      contrastId: "P07",
-      beliefFrame: "认知焦点平滑切换至新议题",
-      confusable: false,
+    "contrastId": "C16",
+    "beliefFrame": "透明搭配语用框架 (Giving attention)",
+    "confusable": true
+  },
+  {
+    "id": "C16",
+    "chunk": "give attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "to spend time and care on something",
+    "example": "The teacher gives attention to every student.",
+    "variants": [
+      "The teacher [___]s attention to every student.",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "give",
+    "calqueLure": "The teacher gives attention to every student.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "The teacher gives about attention to every student.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “The teacher gives attention to every student.”。"
     },
-
-    // --- 8 Opaque Idioms (omega = 0.85, W1 2-Simplex triads + domain-isolated active_deck_cap=6) ---
-    {
-      id: "I01", chunk: "blessing in disguise", domain: "opaque", opacity: 0.88, level: "B2",
-      meaning: "something that seems bad at first but turns out good (塞翁失马/因祸得福)",
-      example: "Missing the flight was a blessing in disguise.",
-      triadId: "T1", confusable: false,
-      calqueLure: "Missing the flight was a hidden blessing.",
-      isTrueControl: false,
-      beliefFrame: "表观坏事引发意外正向结果",
+    "contrastId": "C15",
+    "beliefFrame": "透明搭配语用框架 (Giving attention)",
+    "confusable": false
+  },
+  {
+    "id": "C17",
+    "chunk": "focus your attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "to concentrate on one thing",
+    "example": "Focus your attention on the main idea.",
+    "variants": [
+      "[___] your attention on the main idea.",
+      "Please [___] your attention carefully in the new task."
+    ],
+    "slotAnswer": "focus",
+    "calqueLure": "very focus your attention on the main idea.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Focus your attention the main idea.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `on`；正确原句为 “Focus your attention on the main idea.”。"
     },
-    {
-      id: "I02", chunk: "change of heart", domain: "opaque", opacity: 0.80, level: "B2",
-      meaning: "a change in what you think or feel about something (改变主意/回心转意)",
-      example: "He had a change of heart and decided to stay.",
-      triadId: "T1", confusable: false,
-      calqueLure: "He had a change of heart and decided to stay.",
-      isTrueControl: true,
-      beliefFrame: "立场或情感态度发生根本转向",
+    "contrastId": "C18",
+    "beliefFrame": "透明搭配语用框架 (Giving attention)",
+    "confusable": true
+  },
+  {
+    "id": "C18",
+    "chunk": "turn your attention to",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "to start thinking about something new",
+    "example": "Let's turn our attention to the next topic.",
+    "variants": [
+      "Let's [___] our attention to the next topic.",
+      "Please [___] your attention to carefully in the new task."
+    ],
+    "slotAnswer": "turn",
+    "calqueLure": "Let's change our attention to the next topic.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Let's turn our attention to the next topic.",
+      "explain": "洁净真命题：原句 “Let's turn our attention to the next topic.” 语法与搭配均自然地道。"
     },
-    {
-      id: "I03", chunk: "a dark horse", domain: "opaque", opacity: 0.86, level: "C1",
-      meaning: "a person who surprises others with hidden skills or success (黑马)",
-      example: "The new player is a dark horse. Nobody expected him to win.",
-      triadId: "T1", confusable: false,
-      calqueLure: "The new player is a black horse.",
-      isTrueControl: false,
-      beliefFrame: "低调但实力出人意料的竞争者",
+    "contrastId": "C17",
+    "beliefFrame": "透明搭配语用框架 (Giving attention)",
+    "confusable": false
+  },
+  {
+    "id": "C19",
+    "chunk": "full attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "complete concentration",
+    "example": "Can I have your full attention, please?",
+    "variants": [
+      "Can I have your [___] attention, please?",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "full",
+    "calqueLure": "Can I have your full attention, please?",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Can I have about your full attention, please?",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Can I have your full attention, please?”。"
     },
-    {
-      id: "I04", chunk: "a dime a dozen", domain: "opaque", opacity: 0.90, level: "C1",
-      meaning: "very common and not special (多如牛毛/司空见惯)",
-      example: "Coffee shops are a dime a dozen in this city.",
-      triadId: "T2", confusable: false,
-      calqueLure: "Coffee shops are ten cents twelve in this city.",
-      isTrueControl: false,
-      beliefFrame: "数量泛滥、缺乏稀缺价值",
+    "contrastId": "C20",
+    "beliefFrame": "透明搭配语用框架 (Giving attention)",
+    "confusable": true
+  },
+  {
+    "id": "C20",
+    "chunk": "close attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "very careful attention",
+    "example": "Pay close attention to the spelling.",
+    "variants": [
+      "Pay [___] attention to the spelling.",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "close",
+    "calqueLure": "Pay near attention to the spelling.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Pay close attention the spelling.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `to`；正确原句为 “Pay close attention to the spelling.”。"
     },
-    {
-      id: "I05", chunk: "a gray area", domain: "opaque", opacity: 0.78, level: "C1",
-      meaning: "a situation where the rules are not clear (灰色地带)",
-      example: "Using AI in homework is a gray area.",
-      triadId: "T2", confusable: false,
-      calqueLure: "Using AI in homework is a gray area.",
-      isTrueControl: true,
-      beliefFrame: "规则边界模糊的争议区间",
+    "contrastId": "C19",
+    "beliefFrame": "透明搭配语用框架 (Giving attention)",
+    "confusable": false
+  },
+  {
+    "id": "C21",
+    "chunk": "attract attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "to make people notice",
+    "example": "The protest attracted attention from the media.",
+    "variants": [
+      "The protest [___]ed attention from the media.",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "attract",
+    "calqueLure": "The protest very attracted attention from the media.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "The protest attracted attention from the media.",
+      "explain": "洁净真命题：原句 “The protest attracted attention from the media.” 语法与搭配均自然地道。"
     },
-    {
-      id: "I06", chunk: "a long shot", domain: "opaque", opacity: 0.85, level: "B2",
-      meaning: "something that is unlikely to succeed (希望渺茫的尝试)",
-      example: "It's a long shot, but maybe she'll say yes.",
-      triadId: "T2", confusable: false,
-      calqueLure: "It's a far shot, but maybe she'll say yes.",
-      isTrueControl: false,
-      beliefFrame: "低成功概率但值得一试的博弈",
+    "contrastId": "C22",
+    "beliefFrame": "透明搭配语用框架 (Getting attention)",
+    "confusable": true
+  },
+  {
+    "id": "C22",
+    "chunk": "draw attention to",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "to make people notice something",
+    "example": "I'd like to draw your attention to page five.",
+    "variants": [
+      "I'd like to [___] your attention to page five.",
+      "Please [___] attention to carefully in the new task."
+    ],
+    "slotAnswer": "draw",
+    "calqueLure": "I'd like to pull your attention to page five.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "I'd like draw your attention to page five.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `to`；正确原句为 “I'd like to draw your attention to page five.”。"
     },
-    {
-      id: "I07", chunk: "a cold fish", domain: "opaque", opacity: 0.88, level: "C1",
-      meaning: "an unfriendly person who does not show feelings (冷漠不近人情的人)",
-      example: "Her new colleague seems like a cold fish.",
-      triadId: null, confusable: true, contrastId: "I08",
-      calqueLure: "Her new colleague seems like an ice fish.",
-      isTrueControl: false,
-      beliefFrame: "情感表达极度冷淡的人格隐喻",
+    "contrastId": "C21",
+    "beliefFrame": "透明搭配语用框架 (Getting attention)",
+    "confusable": false
+  },
+  {
+    "id": "C23",
+    "chunk": "catch someone's attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "to make someone notice",
+    "example": "A loud noise caught my attention.",
+    "variants": [
+      "In context, you should [___] someone's attention.",
+      "Please [___] someone's attention carefully in the new task."
+    ],
+    "slotAnswer": "catch",
+    "calqueLure": "A loud noise caught my attention.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "A loud noise about caught my attention.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “A loud noise caught my attention.”。"
     },
-    {
-      id: "I08", chunk: "fish out of water", domain: "opaque", opacity: 0.84, level: "B2",
-      meaning: "a person who feels uncomfortable in a new situation (如坐针毡/格格不入)",
-      example: "I felt like a fish out of water at the formal gala.",
-      triadId: null, confusable: true, contrastId: "I07",
-      calqueLure: "I felt like a fish leaving water at the formal gala.",
-      isTrueControl: false,
-      beliefFrame: "脱离熟悉环境后的不适与拘束感",
+    "contrastId": "C24",
+    "beliefFrame": "透明搭配语用框架 (Getting attention)",
+    "confusable": true
+  },
+  {
+    "id": "C24",
+    "chunk": "get attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "to be noticed",
+    "example": "Children sometimes misbehave to get attention.",
+    "variants": [
+      "Children sometimes misbehave to [___] attention.",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "get",
+    "calqueLure": "Children sometimes misbehave to obtain attention.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Children sometimes misbehave to get attention.",
+      "explain": "洁净真命题：原句 “Children sometimes misbehave to get attention.” 语法与搭配均自然地道。"
     },
-  ];
+    "contrastId": "C23",
+    "beliefFrame": "透明搭配语用框架 (Getting attention)",
+    "confusable": false
+  },
+  {
+    "id": "C25",
+    "chunk": "seek attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "to try to make people notice you",
+    "example": "He's always seeking attention.",
+    "variants": [
+      "He's always [___]ing attention.",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "seek",
+    "calqueLure": "He's always very seeking attention.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "He's always about seeking attention.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “He's always seeking attention.”。"
+    },
+    "contrastId": "C26",
+    "beliefFrame": "透明搭配语用框架 (Getting attention)",
+    "confusable": true
+  },
+  {
+    "id": "C26",
+    "chunk": "hold someone's attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "to keep someone interested",
+    "example": "Short videos hold the students' attention.",
+    "variants": [
+      "Short videos [___] the students' attention.",
+      "Please [___] someone's attention carefully in the new task."
+    ],
+    "slotAnswer": "hold",
+    "calqueLure": "Short videos hold the students' attention.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Short videos hold about the students' attention.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Short videos hold the students' attention.”。"
+    },
+    "contrastId": "C25",
+    "beliefFrame": "透明搭配语用框架 (Getting attention)",
+    "confusable": false
+  },
+  {
+    "id": "C27",
+    "chunk": "media attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "interest from newspapers and TV",
+    "example": "The case got a lot of media attention.",
+    "variants": [
+      "The case got a lot of [___] attention.",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "media",
+    "calqueLure": "The case got a lot of very media attention.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "The case got lot of media attention.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “The case got a lot of media attention.”。"
+    },
+    "contrastId": "C28",
+    "beliefFrame": "透明搭配语用框架 (Kinds of attention)",
+    "confusable": true
+  },
+  {
+    "id": "C28",
+    "chunk": "medical attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "care from a doctor or nurse",
+    "example": "She needed urgent medical attention.",
+    "variants": [
+      "She needed urgent [___] attention.",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "medical",
+    "calqueLure": "She needed urgent very medical attention.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "She needed urgent medical attention.",
+      "explain": "洁净真命题：原句 “She needed urgent medical attention.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "C27",
+    "beliefFrame": "透明搭配语用框架 (Kinds of attention)",
+    "confusable": false
+  },
+  {
+    "id": "C29",
+    "chunk": "special attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "extra care",
+    "example": "Pay special attention to the last exercise.",
+    "variants": [
+      "Pay [___] attention to the last exercise.",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "special",
+    "calqueLure": "Pay special attention to the last exercise.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Pay special attention about to the last exercise.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Pay special attention to the last exercise.”。"
+    },
+    "contrastId": "C30",
+    "beliefFrame": "透明搭配语用框架 (Kinds of attention)",
+    "confusable": true
+  },
+  {
+    "id": "C30",
+    "chunk": "unwanted attention",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B1",
+    "meaning": "attention you do not want",
+    "example": "Celebrities get a lot of unwanted attention.",
+    "variants": [
+      "Celebrities get a lot of [___] attention.",
+      "Please [___] attention carefully in the new task."
+    ],
+    "slotAnswer": "unwanted",
+    "calqueLure": "Celebrities get a lot of very unwanted attention.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Celebrities get lot of unwanted attention.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “Celebrities get a lot of unwanted attention.”。"
+    },
+    "contrastId": "C29",
+    "beliefFrame": "透明搭配语用框架 (Kinds of attention)",
+    "confusable": false
+  },
+  {
+    "id": "C31",
+    "chunk": "deep sadness",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B2",
+    "meaning": "very strong sadness",
+    "example": "She felt deep sadness after the loss.",
+    "variants": [
+      "She felt [___] sadness after the loss.",
+      "Please [___] sadness carefully in the new task."
+    ],
+    "slotAnswer": "deep",
+    "calqueLure": "She felt tall sadness after the loss.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "She felt deep sadness after the loss.",
+      "explain": "洁净真命题：原句 “She felt deep sadness after the loss.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "C32",
+    "beliefFrame": "透明搭配语用框架 (Feelings)",
+    "confusable": true
+  },
+  {
+    "id": "C32",
+    "chunk": "deep regret",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B2",
+    "meaning": "strong sorrow about something you did",
+    "example": "He expressed deep regret for his words.",
+    "variants": [
+      "He expressed [___] regret for his words.",
+      "Please [___] regret carefully in the new task."
+    ],
+    "slotAnswer": "deep",
+    "calqueLure": "He expressed tall regret for his words.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "He expressed deep regret his words.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `for`；正确原句为 “He expressed deep regret for his words.”。"
+    },
+    "contrastId": "C31",
+    "beliefFrame": "透明搭配语用框架 (Feelings)",
+    "confusable": false
+  },
+  {
+    "id": "C33",
+    "chunk": "deep love",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B2",
+    "meaning": "very strong love",
+    "example": "They have a deep love for their country.",
+    "variants": [
+      "They have a [___] love for their country.",
+      "Please [___] love carefully in the new task."
+    ],
+    "slotAnswer": "deep",
+    "calqueLure": "They have a deep love for their country.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "They have a deep about love for their country.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “They have a deep love for their country.”。"
+    },
+    "contrastId": "C34",
+    "beliefFrame": "透明搭配语用框架 (Feelings)",
+    "confusable": true
+  },
+  {
+    "id": "C34",
+    "chunk": "deep respect",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B2",
+    "meaning": "great admiration",
+    "example": "I have deep respect for nurses.",
+    "variants": [
+      "I have [___] respect for nurses.",
+      "Please [___] respect carefully in the new task."
+    ],
+    "slotAnswer": "deep",
+    "calqueLure": "I have tall respect for nurses.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "I have deep respect for nurses.",
+      "explain": "洁净真命题：原句 “I have deep respect for nurses.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "C33",
+    "beliefFrame": "透明搭配语用框架 (Feelings)",
+    "confusable": false
+  },
+  {
+    "id": "C35",
+    "chunk": "deep concern",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B2",
+    "meaning": "serious worry",
+    "example": "Parents expressed deep concern about the changes.",
+    "variants": [
+      "Parents expressed [___] concern about the changes.",
+      "Please [___] concern carefully in the new task."
+    ],
+    "slotAnswer": "deep",
+    "calqueLure": "Parents expressed tall concern about the changes.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Parents expressed deep concern about changes.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `the`；正确原句为 “Parents expressed deep concern about the changes.”。"
+    },
+    "contrastId": "C36",
+    "beliefFrame": "透明搭配语用框架 (Feelings)",
+    "confusable": true
+  },
+  {
+    "id": "C36",
+    "chunk": "deep knowledge",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B2",
+    "meaning": "detailed understanding",
+    "example": "She has a deep knowledge of history.",
+    "variants": [
+      "She has a [___] knowledge of history.",
+      "Please [___] knowledge carefully in the new task."
+    ],
+    "slotAnswer": "deep",
+    "calqueLure": "She has a deep knowledge of history.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "She has a about deep knowledge of history.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “She has a deep knowledge of history.”。"
+    },
+    "contrastId": "C35",
+    "beliefFrame": "透明搭配语用框架 (Thinking and knowledge)",
+    "confusable": false
+  },
+  {
+    "id": "C37",
+    "chunk": "deep understanding",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B2",
+    "meaning": "a full and detailed understanding",
+    "example": "Good teachers have a deep understanding of their students.",
+    "variants": [
+      "Good teachers have a [___] understanding of their students.",
+      "Please [___] understanding carefully in the new task."
+    ],
+    "slotAnswer": "deep",
+    "calqueLure": "Good teachers have a tall understanding of their students.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Good teachers have deep understanding of their students.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “Good teachers have a deep understanding of their students.”。"
+    },
+    "contrastId": "C38",
+    "beliefFrame": "透明搭配语用框架 (Thinking and knowledge)",
+    "confusable": true
+  },
+  {
+    "id": "C38",
+    "chunk": "deep thought",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B2",
+    "meaning": "serious thinking",
+    "example": "He was lost in deep thought.",
+    "variants": [
+      "He was lost in [___] thought.",
+      "Please [___] thought carefully in the new task."
+    ],
+    "slotAnswer": "deep",
+    "calqueLure": "He was lost in tall thought.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "He was lost in deep thought.",
+      "explain": "洁净真命题：原句 “He was lost in deep thought.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "C37",
+    "beliefFrame": "透明搭配语用框架 (Thinking and knowledge)",
+    "confusable": false
+  },
+  {
+    "id": "C39",
+    "chunk": "deep conversation",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B2",
+    "meaning": "a serious, personal talk",
+    "example": "We had a deep conversation about life.",
+    "variants": [
+      "We had a [___] conversation about life.",
+      "Please [___] conversation carefully in the new task."
+    ],
+    "slotAnswer": "deep",
+    "calqueLure": "We had a deep conversation about life.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "We had a very deep conversation about life.",
+      "explain": "多字错误：冗余插入了 `very`；地道精简表达为 “We had a deep conversation about life.”。"
+    },
+    "contrastId": "C40",
+    "beliefFrame": "透明搭配语用框架 (Thinking and knowledge)",
+    "confusable": true
+  },
+  {
+    "id": "C40",
+    "chunk": "deep sleep",
+    "domain": "transparent",
+    "opacity": 0.16,
+    "level": "B2",
+    "meaning": "sleep from which it is hard to wake",
+    "example": "The baby fell into a deep sleep.",
+    "variants": [
+      "The baby fell into a [___] sleep.",
+      "Please [___] sleep carefully in the new task."
+    ],
+    "slotAnswer": "deep",
+    "calqueLure": "The baby fell into a tall sleep.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "The baby fell a deep sleep.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `into`；正确原句为 “The baby fell into a deep sleep.”。"
+    },
+    "contrastId": "C39",
+    "beliefFrame": "透明搭配语用框架 (Body and sleep)",
+    "confusable": false
+  },
+  {
+    "id": "P01",
+    "chunk": "call back",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "phone someone again, or phone someone who called you",
+    "example": "I'm busy now. Can I call you back?",
+    "variants": [
+      "I'm busy now. Can I [___] you back?",
+      "Under pressure, learners often [___] back."
+    ],
+    "slotAnswer": "call",
+    "calqueLure": "I'm busy now. Can I shout you back?",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "I'm busy now. Can I call you back?",
+      "explain": "洁净真命题：原句 “I'm busy now. Can I call you back?” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P02",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": true
+  },
+  {
+    "id": "P02",
+    "chunk": "check in",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "arrive and register at a hotel or airport",
+    "example": "We checked in at the hotel at three.",
+    "variants": [
+      "We [___]ed in at the hotel at three.",
+      "Under pressure, learners often [___] in."
+    ],
+    "slotAnswer": "check",
+    "calqueLure": "We very checked in at the hotel at three.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "We checked at the hotel at three.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `in`；正确原句为 “We checked in at the hotel at three.”。"
+    },
+    "contrastId": "P01",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": false
+  },
+  {
+    "id": "P03",
+    "chunk": "check out",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "pay your bill and leave a hotel",
+    "example": "We checked out at eleven and went to the airport.",
+    "variants": [
+      "We [___]ed out at eleven and went to the airport.",
+      "Under pressure, learners often [___] out."
+    ],
+    "slotAnswer": "check",
+    "calqueLure": "We checked out at eleven and went to the airport.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "We checked out at eleven about and went to the airport.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “We checked out at eleven and went to the airport.”。"
+    },
+    "contrastId": "P04",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P04",
+    "chunk": "clean up",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "make a place clean and tidy",
+    "example": "Let's clean up the kitchen before Mom gets home.",
+    "variants": [
+      "Let's [___] up the kitchen before Mom gets home.",
+      "Under pressure, learners often [___] up."
+    ],
+    "slotAnswer": "clean",
+    "calqueLure": "Let's very clean up the kitchen before Mom gets home.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Let's clean up the kitchen before Mom gets home.",
+      "explain": "洁净真命题：原句 “Let's clean up the kitchen before Mom gets home.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P03",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": false
+  },
+  {
+    "id": "P05",
+    "chunk": "come back",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "return to the place where you are now",
+    "example": "Come back soon!",
+    "variants": [
+      "[___] back soon!",
+      "Under pressure, learners often [___] back."
+    ],
+    "slotAnswer": "come",
+    "calqueLure": "arrive back soon!",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Come about back soon!",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Come back soon!”。"
+    },
+    "contrastId": "P06",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P06",
+    "chunk": "come on",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "used to encourage someone or to tell them to hurry",
+    "example": "Come on! We're going to be late.",
+    "variants": [
+      "[___] on! We're going to be late.",
+      "Under pressure, learners often [___] on."
+    ],
+    "slotAnswer": "come",
+    "calqueLure": "Come on! We're going to be late.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Come on! We're about going to be late.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Come on! We're going to be late.”。"
+    },
+    "contrastId": "P05",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": false
+  },
+  {
+    "id": "P07",
+    "chunk": "come over",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "visit someone at their home",
+    "example": "Do you want to come over for dinner?",
+    "variants": [
+      "Do you want to [___] over for dinner?",
+      "Under pressure, learners often [___] over."
+    ],
+    "slotAnswer": "come",
+    "calqueLure": "Do you want to arrive over for dinner?",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Do you want come over for dinner?",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `to`；正确原句为 “Do you want to come over for dinner?”。"
+    },
+    "contrastId": "P08",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P08",
+    "chunk": "cross out",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "draw a line through a word, usually because it is wrong",
+    "example": "Cross out the wrong answer.",
+    "variants": [
+      "[___] out the wrong answer.",
+      "Under pressure, learners often [___] out."
+    ],
+    "slotAnswer": "cross",
+    "calqueLure": "very cross out the wrong answer.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Cross out the wrong answer.",
+      "explain": "洁净真命题：原句 “Cross out the wrong answer.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P07",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": false
+  },
+  {
+    "id": "P09",
+    "chunk": "drop by",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "visit someone for a short time, without a plan",
+    "example": "Drop by any time.",
+    "variants": [
+      "[___] by any time.",
+      "Under pressure, learners often [___] by."
+    ],
+    "slotAnswer": "drop",
+    "calqueLure": "Drop by any time.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Drop by about any time.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Drop by any time.”。"
+    },
+    "contrastId": "P10",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P10",
+    "chunk": "drop off",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "take someone or something to a place and leave them there",
+    "example": "I drop off the kids at school at eight.",
+    "variants": [
+      "I [___] off the kids at school at eight.",
+      "Under pressure, learners often [___] off."
+    ],
+    "slotAnswer": "drop",
+    "calqueLure": "I very drop off the kids at school at eight.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "I drop the kids at school at eight.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `off`；正确原句为 “I drop off the kids at school at eight.”。"
+    },
+    "contrastId": "P09",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": false
+  },
+  {
+    "id": "P11",
+    "chunk": "eat out",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "eat at a restaurant instead of at home",
+    "example": "We eat out once a week.",
+    "variants": [
+      "We [___] out once a week.",
+      "Under pressure, learners often [___] out."
+    ],
+    "slotAnswer": "eat",
+    "calqueLure": "We very eat out once a week.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "We eat out once a week.",
+      "explain": "洁净真命题：原句 “We eat out once a week.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P12",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P12",
+    "chunk": "fill in",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "A2",
+    "meaning": "write information in the spaces on a form (British English; American English: fill out)",
+    "example": "Please fill in this form.",
+    "variants": [
+      "Please [___] in this form.",
+      "Under pressure, learners often [___] in."
+    ],
+    "slotAnswer": "fill",
+    "calqueLure": "Please very fill in this form.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Please fill this form.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `in`；正确原句为 “Please fill in this form.”。"
+    },
+    "contrastId": "P11",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": false
+  },
+  {
+    "id": "P13",
+    "chunk": "add up",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "calculate the total of several numbers",
+    "example": "Can you add up these numbers?",
+    "variants": [
+      "Can you [___] up these numbers?",
+      "Under pressure, learners often [___] up."
+    ],
+    "slotAnswer": "add",
+    "calqueLure": "Can you add up these numbers?",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Can you add about up these numbers?",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Can you add up these numbers?”。"
+    },
+    "contrastId": "P14",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": true
+  },
+  {
+    "id": "P14",
+    "chunk": "ask out",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "invite someone on a date",
+    "example": "He finally asked her out.",
+    "variants": [
+      "He finally [___]ed her out.",
+      "Under pressure, learners often [___] out."
+    ],
+    "slotAnswer": "ask",
+    "calqueLure": "He finally very asked her out.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "He finally asked her out.",
+      "explain": "洁净真命题：原句 “He finally asked her out.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P13",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": false
+  },
+  {
+    "id": "P15",
+    "chunk": "back up",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "make a copy of computer files so you don't lose them",
+    "example": "Always back up your files.",
+    "variants": [
+      "Always [___] up your files.",
+      "Under pressure, learners often [___] up."
+    ],
+    "slotAnswer": "back",
+    "calqueLure": "Always very back up your files.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Always back your files.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `up`；正确原句为 “Always back up your files.”。"
+    },
+    "contrastId": "P16",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": true
+  },
+  {
+    "id": "P16",
+    "chunk": "blow up",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "destroy something with an explosion; explode",
+    "example": "Soldiers blew the old bridge up in the war.",
+    "variants": [
+      "They had to [___] up during the session.",
+      "Under pressure, learners often [___] up."
+    ],
+    "slotAnswer": "blow",
+    "calqueLure": "Soldiers blew the old bridge up in the war.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Soldiers blew the old about bridge up in the war.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Soldiers blew the old bridge up in the war.”。"
+    },
+    "contrastId": "P15",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": false
+  },
+  {
+    "id": "P17",
+    "chunk": "break down",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "(of a machine or car) stop working",
+    "example": "Our car broke down on the highway.",
+    "variants": [
+      "They had to [___] down during the session.",
+      "Under pressure, learners often [___] down."
+    ],
+    "slotAnswer": "break",
+    "calqueLure": "cut down — Our car broke down on the highway.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Our car broke on the highway.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `down`；正确原句为 “Our car broke down on the highway.”。"
+    },
+    "contrastId": "P18",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P18",
+    "chunk": "break into",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "enter a building or car illegally, using force",
+    "example": "Someone broke into our car last night.",
+    "variants": [
+      "They had to [___] into during the session.",
+      "Under pressure, learners often [___] into."
+    ],
+    "slotAnswer": "break",
+    "calqueLure": "cut into — Someone broke into our car last night.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Someone broke into our car last night.",
+      "explain": "洁净真命题：原句 “Someone broke into our car last night.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P17",
+    "beliefFrame": "半透明短语动词构式 (inseparable)",
+    "confusable": false
+  },
+  {
+    "id": "P19",
+    "chunk": "break up",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "end a romantic relationship",
+    "example": "They broke up after five years.",
+    "variants": [
+      "They had to [___] up during the session.",
+      "Under pressure, learners often [___] up."
+    ],
+    "slotAnswer": "break",
+    "calqueLure": "They broke up after five years.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "They broke up about after five years.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “They broke up after five years.”。"
+    },
+    "contrastId": "P20",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P20",
+    "chunk": "bring back",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "return something",
+    "example": "Please bring back the books by Friday.",
+    "variants": [
+      "Please [___] back the books by Friday.",
+      "Under pressure, learners often [___] back."
+    ],
+    "slotAnswer": "bring",
+    "calqueLure": "Please carry back the books by Friday.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Please bring back books by Friday.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `the`；正确原句为 “Please bring back the books by Friday.”。"
+    },
+    "contrastId": "P19",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": false
+  },
+  {
+    "id": "P21",
+    "chunk": "bring up",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "care for a child until it is an adult",
+    "example": "She brought up three children on her own.",
+    "variants": [
+      "They had to [___] up during the session.",
+      "Under pressure, learners often [___] up."
+    ],
+    "slotAnswer": "bring",
+    "calqueLure": "carry up — She brought up three children on her own.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "She brought up three children on her own.",
+      "explain": "洁净真命题：原句 “She brought up three children on her own.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P22",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": true
+  },
+  {
+    "id": "P22",
+    "chunk": "bump into",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "meet someone by chance",
+    "example": "I bumped into an old friend at the airport.",
+    "variants": [
+      "I [___]ed into an old friend at the airport.",
+      "Under pressure, learners often [___] into."
+    ],
+    "slotAnswer": "bump",
+    "calqueLure": "I very bumped into an old friend at the airport.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "I bumped an old friend at the airport.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `into`；正确原句为 “I bumped into an old friend at the airport.”。"
+    },
+    "contrastId": "P21",
+    "beliefFrame": "半透明短语动词构式 (inseparable)",
+    "confusable": false
+  },
+  {
+    "id": "P23",
+    "chunk": "call off",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "cancel an event or plan",
+    "example": "They called off the match because of the rain.",
+    "variants": [
+      "They [___]ed off the match because of the rain.",
+      "Under pressure, learners often [___] off."
+    ],
+    "slotAnswer": "call",
+    "calqueLure": "They called off the match because of the rain.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "They called off the about match because of the rain.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “They called off the match because of the rain.”。"
+    },
+    "contrastId": "P24",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": true
+  },
+  {
+    "id": "P24",
+    "chunk": "calm down",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "become less angry, upset or excited",
+    "example": "Calm down! It's only a game.",
+    "variants": [
+      "[___] down! It's only a game.",
+      "Under pressure, learners often [___] down."
+    ],
+    "slotAnswer": "calm",
+    "calqueLure": "very calm down! It's only a game.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Calm down! It's only a game.",
+      "explain": "洁净真命题：原句 “Calm down! It's only a game.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P23",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": false
+  },
+  {
+    "id": "P25",
+    "chunk": "carry on",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "continue doing something",
+    "example": "Carry on. I'm listening.",
+    "variants": [
+      "[___] on. I'm listening.",
+      "Under pressure, learners often [___] on."
+    ],
+    "slotAnswer": "carry",
+    "calqueLure": "very carry on. I'm listening.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Carry I'm listening.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `on.`；正确原句为 “Carry on. I'm listening.”。"
+    },
+    "contrastId": "P26",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P26",
+    "chunk": "catch up",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "reach the same level or place as others",
+    "example": "You go ahead. I'll catch up with you.",
+    "variants": [
+      "You go ahead. I'll [___] up with you.",
+      "Under pressure, learners often [___] up."
+    ],
+    "slotAnswer": "catch",
+    "calqueLure": "You go ahead. I'll catch up with you.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "You go ahead. I'll about catch up with you.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “You go ahead. I'll catch up with you.”。"
+    },
+    "contrastId": "P25",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": false
+  },
+  {
+    "id": "P27",
+    "chunk": "cheer up",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "become happier",
+    "example": "Cheer up! It's not the end of the world.",
+    "variants": [
+      "[___] up! It's not the end of the world.",
+      "Under pressure, learners often [___] up."
+    ],
+    "slotAnswer": "cheer",
+    "calqueLure": "very cheer up! It's not the end of the world.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Cheer It's not the end of the world.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `up!`；正确原句为 “Cheer up! It's not the end of the world.”。"
+    },
+    "contrastId": "P28",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P28",
+    "chunk": "chill out",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B1",
+    "meaning": "relax completely (informal)",
+    "example": "We just chilled out at home all weekend.",
+    "variants": [
+      "We just [___]ed out at home all weekend.",
+      "Under pressure, learners often [___] out."
+    ],
+    "slotAnswer": "chill",
+    "calqueLure": "We just very chilled out at home all weekend.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "We just chilled out at home all weekend.",
+      "explain": "洁净真命题：原句 “We just chilled out at home all weekend.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P27",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": false
+  },
+  {
+    "id": "P29",
+    "chunk": "break out",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "(of something bad like a war, fire or disease) start suddenly",
+    "example": "A fire broke out in the kitchen.",
+    "variants": [
+      "They had to [___] out during the session.",
+      "Under pressure, learners often [___] out."
+    ],
+    "slotAnswer": "break",
+    "calqueLure": "A fire broke out in the kitchen.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "A fire broke about out in the kitchen.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “A fire broke out in the kitchen.”。"
+    },
+    "contrastId": "P30",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P30",
+    "chunk": "burn out",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "become very tired and stressed from working too hard",
+    "example": "If you work 80 hours a week, you'll burn out.",
+    "variants": [
+      "If you work 80 hours a week, you'll [___] out.",
+      "Under pressure, learners often [___] out."
+    ],
+    "slotAnswer": "burn",
+    "calqueLure": "If you work 80 hours a week, you'll very burn out.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "If you work 80 hours week, you'll burn out.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “If you work 80 hours a week, you'll burn out.”。"
+    },
+    "contrastId": "P29",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": false
+  },
+  {
+    "id": "P31",
+    "chunk": "carry out",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "do a task, a piece of research or an order",
+    "example": "The scientists carried out several tests.",
+    "variants": [
+      "They had to [___] out during the session.",
+      "Under pressure, learners often [___] out."
+    ],
+    "slotAnswer": "carry",
+    "calqueLure": "very carry out — The scientists carried out several tests.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "The scientists carried out several tests.",
+      "explain": "洁净真命题：原句 “The scientists carried out several tests.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P32",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": true
+  },
+  {
+    "id": "P32",
+    "chunk": "catch on",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "become popular",
+    "example": "The idea never really caught on.",
+    "variants": [
+      "They had to [___] on during the session.",
+      "Under pressure, learners often [___] on."
+    ],
+    "slotAnswer": "catch",
+    "calqueLure": "grab on — The idea never really caught on.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "The idea never about really caught on.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “The idea never really caught on.”。"
+    },
+    "contrastId": "P31",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": false
+  },
+  {
+    "id": "P33",
+    "chunk": "come down with",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "start to have an illness, usually not serious",
+    "example": "I think I'm coming down with a cold.",
+    "variants": [
+      "They had to [___] down with during the session.",
+      "Under pressure, learners often [___] down with."
+    ],
+    "slotAnswer": "come",
+    "calqueLure": "I think I'm coming down with a cold.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "I think I'm coming about down with a cold.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “I think I'm coming down with a cold.”。"
+    },
+    "contrastId": "P34",
+    "beliefFrame": "半透明短语动词构式 (inseparable)",
+    "confusable": true
+  },
+  {
+    "id": "P34",
+    "chunk": "cut back",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "spend or use less",
+    "example": "We need to cut back on spending.",
+    "variants": [
+      "We need to [___] back on spending.",
+      "Under pressure, learners often [___] back."
+    ],
+    "slotAnswer": "cut",
+    "calqueLure": "We need to very cut back on spending.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "We need to cut back on spending.",
+      "explain": "洁净真命题：原句 “We need to cut back on spending.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P33",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": false
+  },
+  {
+    "id": "P35",
+    "chunk": "die out",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "become less common and then disappear",
+    "example": "Dinosaurs died out millions of years ago.",
+    "variants": [
+      "Dinosaurs [___]d out millions of years ago.",
+      "Under pressure, learners often [___] out."
+    ],
+    "slotAnswer": "die",
+    "calqueLure": "Dinosaurs very died out millions of years ago.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Dinosaurs died millions of years ago.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `out`；正确原句为 “Dinosaurs died out millions of years ago.”。"
+    },
+    "contrastId": "P36",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": true
+  },
+  {
+    "id": "P36",
+    "chunk": "fall apart",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "break into pieces because it is old or badly made",
+    "example": "My old shoes are falling apart.",
+    "variants": [
+      "My old shoes are [___]ing apart.",
+      "Under pressure, learners often [___] apart."
+    ],
+    "slotAnswer": "fall",
+    "calqueLure": "My old shoes are falling apart.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "My old shoes about are falling apart.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “My old shoes are falling apart.”。"
+    },
+    "contrastId": "P35",
+    "beliefFrame": "半透明短语动词构式 (intransitive)",
+    "confusable": false
+  },
+  {
+    "id": "P37",
+    "chunk": "fall for",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "start to love someone",
+    "example": "He fell for her the moment they met.",
+    "variants": [
+      "They had to [___] for during the session.",
+      "Under pressure, learners often [___] for."
+    ],
+    "slotAnswer": "fall",
+    "calqueLure": "very fall for — He fell for her the moment they met.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "He fell her the moment they met.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `for`；正确原句为 “He fell for her the moment they met.”。"
+    },
+    "contrastId": "P38",
+    "beliefFrame": "半透明短语动词构式 (inseparable)",
+    "confusable": true
+  },
+  {
+    "id": "P38",
+    "chunk": "go without",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "live without something you need or want",
+    "example": "We went without heating for a week.",
+    "variants": [
+      "They had to [___] without during the session.",
+      "Under pressure, learners often [___] without."
+    ],
+    "slotAnswer": "go",
+    "calqueLure": "walk without — We went without heating for a week.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "We went without heating for a week.",
+      "explain": "洁净真命题：原句 “We went without heating for a week.” 语法与搭配均自然地道。"
+    },
+    "contrastId": "P37",
+    "beliefFrame": "半透明短语动词构式 (inseparable)",
+    "confusable": false
+  },
+  {
+    "id": "P39",
+    "chunk": "lay off",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "B2",
+    "meaning": "stop employing someone because there is no work or money",
+    "example": "The factory laid off 200 workers.",
+    "variants": [
+      "They had to [___] off during the session.",
+      "Under pressure, learners often [___] off."
+    ],
+    "slotAnswer": "lay",
+    "calqueLure": "The factory laid off 200 workers.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "The factory laid about off 200 workers.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “The factory laid off 200 workers.”。"
+    },
+    "contrastId": "P40",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": true
+  },
+  {
+    "id": "P40",
+    "chunk": "bring about",
+    "domain": "semi",
+    "opacity": 0.48,
+    "level": "C1",
+    "meaning": "make something happen, often a change",
+    "example": "The internet brought about huge changes in education.",
+    "variants": [
+      "They had to [___] about during the session.",
+      "Under pressure, learners often [___] about."
+    ],
+    "slotAnswer": "bring",
+    "calqueLure": "carry about — The internet brought about huge changes in education.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "The internet brought about huge changes education.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `in`；正确原句为 “The internet brought about huge changes in education.”。"
+    },
+    "contrastId": "P39",
+    "beliefFrame": "半透明短语动词构式 (separable)",
+    "confusable": false
+  },
+  {
+    "id": "I01",
+    "chunk": "a night owl",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "A2",
+    "meaning": "a person who likes to stay up late",
+    "example": "I'm a night owl. I do my best work after midnight.",
+    "triadId": "T1",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "I'm very a night owl. I do my best work after midnight.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "I'm a night owl. I do my best work after midnight.",
+      "explain": "洁净真命题：原句 “I'm a night owl. I do my best work after midnight.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (People and personality)"
+  },
+  {
+    "id": "I02",
+    "chunk": "a piece of cake",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "A2",
+    "meaning": "something very easy to do",
+    "example": "The test was a piece of cake.",
+    "triadId": "T1",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "The test wvery as a piece of cake.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "The test was piece of cake.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “The test was a piece of cake.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Food)"
+  },
+  {
+    "id": "I03",
+    "chunk": "a quick learner",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "A2",
+    "meaning": "a person who learns things fast",
+    "example": "She's a quick learner. She started speaking in a month.",
+    "triadId": "T1",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "She's a quick learner. She started speaking in a month.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "She's a quick learner. She about started speaking in a month.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “She's a quick learner. She started speaking in a month.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (School and learning)"
+  },
+  {
+    "id": "I04",
+    "chunk": "an early bird",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "A2",
+    "meaning": "a person who gets up early",
+    "example": "I'm an early bird. I'm up at 5 a.m.",
+    "triadId": "T2",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "I'm very an early bird. I'm up at 5 a.m.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "I'm an early bird. I'm up at 5 a.m.",
+      "explain": "洁净真命题：原句 “I'm an early bird. I'm up at 5 a.m.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (People and personality)"
+  },
+  {
+    "id": "I05",
+    "chunk": "be broke",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "A2",
+    "meaning": "have no money",
+    "example": "I can't come out tonight. I am broke.",
+    "triadId": "T2",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "very be broke — I can't come out tonight. I am broke.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "I can't come tonight. I am broke.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `out`；正确原句为 “I can't come out tonight. I am broke.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Money)"
+  },
+  {
+    "id": "I06",
+    "chunk": "better late than never",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "A2",
+    "meaning": "it is better to do something late than not to do it",
+    "example": "You finally got your driver's license! Better late than never.",
+    "triadId": "T2",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "You finally got your driver's license! Better late than never.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "You finally got your driver's about license! Better late than never.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “You finally got your driver's license! Better late than never.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Time)"
+  },
+  {
+    "id": "I07",
+    "chunk": "by heart",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "A2",
+    "meaning": "from memory",
+    "example": "I know the poem by heart.",
+    "triadId": "T3",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "I know the poem very by heart.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "I know poem by heart.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `the`；正确原句为 “I know the poem by heart.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Body)"
+  },
+  {
+    "id": "I08",
+    "chunk": "change your mind",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "A2",
+    "meaning": "make a different decision",
+    "example": "I was going to come, but I changed my mind.",
+    "triadId": "T3",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "I was going to come, but I very changed my mind.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "I was going to come, but I changed my mind.",
+      "explain": "洁净真命题：原句 “I was going to come, but I changed my mind.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Decisions and choices)"
+  },
+  {
+    "id": "I09",
+    "chunk": "a couch potato",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B1",
+    "meaning": "a person who watches a lot of TV and does little exercise",
+    "example": "My brother is a couch potato. He watches TV all weekend.",
+    "triadId": "T3",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "My brother is a couch potato. He watches TV all weekend.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "My brother is a couch about potato. He watches TV all weekend.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “My brother is a couch potato. He watches TV all weekend.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Food)"
+  },
+  {
+    "id": "I10",
+    "chunk": "a know-it-all",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B1",
+    "meaning": "a person who acts as if they know everything",
+    "example": "Don't be a know-it-all. Listen to others.",
+    "triadId": "T4",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "Don't be very a know-it-all. Listen to others.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Don't be know-it-all. Listen to others.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “Don't be a know-it-all. Listen to others.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (People and personality)"
+  },
+  {
+    "id": "I11",
+    "chunk": "a nine-to-five job",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B1",
+    "meaning": "a regular office job with normal working hours",
+    "example": "He quit a nine-to-five job to become a photographer.",
+    "triadId": "T4",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "He quit very a nine-to-five job to become a photographer.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "He quit a nine-to-five job to become a photographer.",
+      "explain": "洁净真命题：原句 “He quit a nine-to-five job to become a photographer.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Work)"
+  },
+  {
+    "id": "I12",
+    "chunk": "a people person",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B1",
+    "meaning": "someone who enjoys being with and working with people",
+    "example": "She's a people person, so sales is perfect for her.",
+    "triadId": "T4",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "She's very a people person, so sales is perfect for her.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "She's people person, so sales is perfect for her.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “She's a people person, so sales is perfect for her.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (People and personality)"
+  },
+  {
+    "id": "I13",
+    "chunk": "a ray of sunshine",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B1",
+    "meaning": "a person or thing that makes others happy",
+    "example": "Our new nurse is a ray of sunshine.",
+    "triadId": "T5",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "Our new nurse is a ray of sunshine.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Our new nurse is about a ray of sunshine.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Our new nurse is a ray of sunshine.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Weather)"
+  },
+  {
+    "id": "I14",
+    "chunk": "a rip-off",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B1",
+    "meaning": "something that costs much more than it should",
+    "example": "Ten dollars for a coffee? That's a rip-off.",
+    "triadId": "T5",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "Ten dollvery ars for a coffee? That's a rip-off.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Ten dollars for a coffee? That's a rip-off.",
+      "explain": "洁净真命题：原句 “Ten dollars for a coffee? That's a rip-off.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Money)"
+  },
+  {
+    "id": "I15",
+    "chunk": "a white lie",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B1",
+    "meaning": "a small lie told to be kind",
+    "example": "I told a white lie and said I loved the sweater.",
+    "triadId": "T5",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "I told very a white lie and said I loved the sweater.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "I told white lie and said I loved the sweater.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “I told a white lie and said I loved the sweater.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Colors)"
+  },
+  {
+    "id": "I16",
+    "chunk": "around the corner",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B1",
+    "meaning": "going to happen very soon",
+    "example": "Summer is just around the corner.",
+    "triadId": "T6",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "Summer is just around the corner.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Summer is just about around the corner.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Summer is just around the corner.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Time)"
+  },
+  {
+    "id": "I17",
+    "chunk": "back on your feet",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B1",
+    "meaning": "healthy or successful again after a difficult time",
+    "example": "After two weeks in bed, I'm finally back on my feet.",
+    "triadId": "T6",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "After two weeks in bed, I'm finally very back on my feet.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "After two weeks bed, I'm finally back on my feet.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `in`；正确原句为 “After two weeks in bed, I'm finally back on my feet.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Health)"
+  },
+  {
+    "id": "I18",
+    "chunk": "break a leg",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B1",
+    "meaning": "good luck, said before a performance",
+    "example": "Break a leg tonight! You'll be great.",
+    "triadId": "T6",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "cut a leg tonight! You'll be great.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Break a leg tonight! You'll be great.",
+      "explain": "洁净真命题：原句 “Break a leg tonight! You'll be great.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Body)"
+  },
+  {
+    "id": "I19",
+    "chunk": "a blessing in disguise",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "something that seems bad but turns out to be good",
+    "example": "Missing the flight was a blessing in disguise.",
+    "triadId": "T7",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "Missing the flight was a blessing in disguise.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Missing the flight was about a blessing in disguise.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Missing the flight was a blessing in disguise.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Success and failure)"
+  },
+  {
+    "id": "I20",
+    "chunk": "a change of heart",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "a change in what you think or feel about something",
+    "example": "He had a change of heart and decided to stay.",
+    "triadId": "T7",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "He hvery ad a change of heart and decided to stay.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "He had change of heart and decided to stay.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “He had a change of heart and decided to stay.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Decisions and choices)"
+  },
+  {
+    "id": "I21",
+    "chunk": "a heart-to-heart",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "an honest and private conversation about feelings",
+    "example": "We had a heart-to-heart about our future.",
+    "triadId": "T7",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "We hvery ad a heart-to-heart about our future.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "We had a heart-to-heart about our future.",
+      "explain": "洁净真命题：原句 “We had a heart-to-heart about our future.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Communication)"
+  },
+  {
+    "id": "I22",
+    "chunk": "a long shot",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "something that is unlikely to succeed",
+    "example": "It's a long shot, but maybe she'll say yes.",
+    "triadId": "T8",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "It's very a long shot, but maybe she'll say yes.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "It's long shot, but maybe she'll say yes.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “It's a long shot, but maybe she'll say yes.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Success and failure)"
+  },
+  {
+    "id": "I23",
+    "chunk": "a no-brainer",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "a very easy decision",
+    "example": "Free tickets? That's a no-brainer.",
+    "triadId": "T8",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "Free tickets? That's a no-brainer.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Free tickets? about That's a no-brainer.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Free tickets? That's a no-brainer.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Decisions and choices)"
+  },
+  {
+    "id": "I24",
+    "chunk": "a red flag",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "a warning sign of a problem",
+    "example": "Not answering your calls is a red flag.",
+    "triadId": "T8",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "Not very answering your calls is a red flag.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Not answering your calls is a red flag.",
+      "explain": "洁净真命题：原句 “Not answering your calls is a red flag.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Colors)"
+  },
+  {
+    "id": "I25",
+    "chunk": "a smart cookie",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "a clever person",
+    "example": "She figured it out quickly. She's a smart cookie.",
+    "triadId": "T9",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "She figured it out quickly. She's very a smart cookie.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "She figured it quickly. She's a smart cookie.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `out`；正确原句为 “She figured it out quickly. She's a smart cookie.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (People and personality)"
+  },
+  {
+    "id": "I26",
+    "chunk": "a social butterfly",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "a person who loves meeting and talking to lots of people",
+    "example": "My daughter is a social butterfly. She knows everyone.",
+    "triadId": "T9",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "My daughter is a social butterfly. She knows everyone.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "My daughter is a about social butterfly. She knows everyone.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “My daughter is a social butterfly. She knows everyone.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (People and personality)"
+  },
+  {
+    "id": "I27",
+    "chunk": "a stone's throw",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "a very short distance",
+    "example": "Our apartment is a stone's throw from the beach.",
+    "triadId": "T9",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "Our very apartment is a stone's throw from the beach.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Our apartment is stone's throw from the beach.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “Our apartment is a stone's throw from the beach.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Travel)"
+  },
+  {
+    "id": "I28",
+    "chunk": "against the clock",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "trying to do something before a time limit",
+    "example": "The team worked against the clock to finish the bridge.",
+    "triadId": "T10",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "The team worked very against the clock to finish the bridge.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "The team worked against the clock to finish the bridge.",
+      "explain": "洁净真命题：原句 “The team worked against the clock to finish the bridge.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Time)"
+  },
+  {
+    "id": "I29",
+    "chunk": "all over the map",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "everywhere; also, not organized or consistent",
+    "example": "Prices for flights are all over the map.",
+    "triadId": "T10",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "Prices for flights are all over the map.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Prices for flights are about all over the map.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Prices for flights are all over the map.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Travel)"
+  },
+  {
+    "id": "I30",
+    "chunk": "back to square one",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "B2",
+    "meaning": "back to the start after a failure",
+    "example": "The deal fell through, so we're back to square one.",
+    "triadId": "T10",
+    "confusable": false,
+    "contrastId": null,
+    "calqueLure": "The deal fell through, so we're very back to square one.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "The deal fell through, so we're back square one.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `to`；正确原句为 “The deal fell through, so we're back to square one.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Success and failure)"
+  },
+  {
+    "id": "I31",
+    "chunk": "a cold fish",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "C1",
+    "meaning": "an unfriendly person who does not show feelings",
+    "example": "Her new boyfriend seems like a cold fish.",
+    "triadId": null,
+    "confusable": true,
+    "contrastId": "I32",
+    "calqueLure": "Her new boyfriend seems like very a cold fish.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "Her new boyfriend seems like a cold fish.",
+      "explain": "洁净真命题：原句 “Her new boyfriend seems like a cold fish.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (People and personality)"
+  },
+  {
+    "id": "I32",
+    "chunk": "a dark horse",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "C1",
+    "meaning": "a person who surprises others with hidden skills or success",
+    "example": "The new player is a dark horse. Nobody expected him to win.",
+    "triadId": null,
+    "confusable": true,
+    "contrastId": "I31",
+    "calqueLure": "The new plvery ayer is a dark horse. Nobody expected him to win.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "The new player is dark horse. Nobody expected him to win.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “The new player is a dark horse. Nobody expected him to win.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Animals)"
+  },
+  {
+    "id": "I33",
+    "chunk": "a dime a dozen",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "C1",
+    "meaning": "very common and not special",
+    "example": "Coffee shops are a dime a dozen in this city.",
+    "triadId": null,
+    "confusable": true,
+    "contrastId": "I34",
+    "calqueLure": "Coffee shops are a dime a dozen in this city.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Coffee shops are a dime about a dozen in this city.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Coffee shops are a dime a dozen in this city.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Success and failure)"
+  },
+  {
+    "id": "I34",
+    "chunk": "a fair-weather friend",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "C1",
+    "meaning": "a friend who is there only when things are going well",
+    "example": "When I lost my job, I found out who was a fair-weather friend.",
+    "triadId": null,
+    "confusable": true,
+    "contrastId": "I33",
+    "calqueLure": "When I lost my job, I found out who wvery as a fair-weather friend.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "When I lost my job, I found out who was a fair-weather friend.",
+      "explain": "洁净真命题：原句 “When I lost my job, I found out who was a fair-weather friend.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Weather)"
+  },
+  {
+    "id": "I35",
+    "chunk": "a gray area",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "C1",
+    "meaning": "a situation where the rules are not clear",
+    "example": "Using AI in homework is a gray area.",
+    "triadId": null,
+    "confusable": true,
+    "contrastId": "I36",
+    "calqueLure": "Using very aI in homework is a gray area.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "Using AI homework is a gray area.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `in`；正确原句为 “Using AI in homework is a gray area.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Colors)"
+  },
+  {
+    "id": "I36",
+    "chunk": "a level playing field",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "C1",
+    "meaning": "a fair situation where everyone has the same chance",
+    "example": "New rules should create a level playing field for small shops.",
+    "triadId": null,
+    "confusable": true,
+    "contrastId": "I35",
+    "calqueLure": "New rules should create a level playing field for small shops.",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "New rules should create a about level playing field for small shops.",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “New rules should create a level playing field for small shops.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Sports)"
+  },
+  {
+    "id": "I37",
+    "chunk": "a nest egg",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "C1",
+    "meaning": "money saved for the future",
+    "example": "They've saved a nest egg for their retirement.",
+    "triadId": null,
+    "confusable": true,
+    "contrastId": "I38",
+    "calqueLure": "They've svery aved a nest egg for their retirement.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "They've saved nest egg for their retirement.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “They've saved a nest egg for their retirement.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Money)"
+  },
+  {
+    "id": "I38",
+    "chunk": "a steep learning curve",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "C1",
+    "meaning": "a lot of new things to learn quickly",
+    "example": "The new job has a steep learning curve.",
+    "triadId": null,
+    "confusable": true,
+    "contrastId": "I37",
+    "calqueLure": "The new job hvery as a steep learning curve.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "clean",
+      "sentence": "The new job has a steep learning curve.",
+      "explain": "洁净真命题：原句 “The new job has a steep learning curve.” 语法与搭配均自然地道。"
+    },
+    "beliefFrame": "不透明习语整体意象 (School and learning)"
+  },
+  {
+    "id": "I39",
+    "chunk": "a wet blanket",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "C1",
+    "meaning": "a person who spoils other people's fun",
+    "example": "Don't be a wet blanket. Come to the party!",
+    "triadId": null,
+    "confusable": true,
+    "contrastId": "I40",
+    "calqueLure": "Don't be a wet blanket. Come to the party!",
+    "isTrueControl": true,
+    "syntaxEdit": {
+      "type": "redundancy",
+      "sentence": "Don't be a wet about blanket. Come to the party!",
+      "explain": "多字错误：冗余插入了 `about`；地道精简表达为 “Don't be a wet blanket. Come to the party!”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (People and personality)"
+  },
+  {
+    "id": "I40",
+    "chunk": "a whirlwind romance",
+    "domain": "opaque",
+    "opacity": 0.85,
+    "level": "C1",
+    "meaning": "a love affair that develops very quickly",
+    "example": "They had a whirlwind romance and married after three months.",
+    "triadId": null,
+    "confusable": true,
+    "contrastId": "I39",
+    "calqueLure": "They hvery ad a whirlwind romance and married after three months.",
+    "isTrueControl": false,
+    "syntaxEdit": {
+      "type": "omission",
+      "sentence": "They had whirlwind romance and married after three months.",
+      "explain": "漏字错误：遗漏了关键功能词/介词 `a`；正确原句为 “They had a whirlwind romance and married after three months.”。"
+    },
+    "beliefFrame": "不透明习语整体意象 (Weather)"
+  }
+];
 
   // ==================== XIAOYANG-L2 DUAL-TIMESCALE KERNEL ====================
   class XiaoyangL2Kernel {
     constructor() {
-      this.version = "lexichunk-l2-sprint2";
+      this.version = "lexichunk-l2-v3.0-sprint3";
       this.prodCapRatio = 0.22; // W4a hard ceiling <= 22% (< 25%)
       this.restBlockK = 6;      // K=6 amortized 18s billed rest
       this.resetState(false);
@@ -726,6 +3157,7 @@
         lapses: 0,
         pser_drills: 0,
         asp_drills: 0,
+        syntax_drills: 0,
         nmph_drills: 0,
         prod_drills: 0,
         simplex_drills: 0,
@@ -742,6 +3174,7 @@
     resetState(clearStorage = true) {
       this.simDay = 1;
       this.domainFilter = "all"; // all | transparent | semi | opaque
+      this.cefrFilter = "all";   // all | A2 | B1 | B2 | C1
       this.budgetTotal = 900;
       this.activeSec = 0;
       this.restSec = 0;
@@ -760,7 +3193,8 @@
       this.ebPriorBeta = 3.0;
       this.customItems = [];
       this.deck = STARTER_DECK.map((c) => ({ ...c }));
-      this.opaqueActiveDeckCap = 6; // Domain-isolated cap ONLY for opaque idioms (omega >= 0.70)
+      const opaqInit = this.deck.filter((c) => c.domain === "opaque").length;
+      this.opaqueActiveDeckCap = Math.max(6, Math.round(0.75 * opaqInit)); // Domain-isolated cap ONLY for opaque idioms (omega >= 0.70)
       this.cardStates = {};
       this.deck.forEach((c) => { this.cardStates[c.id] = this.makeInitialState(c); });
       this.reviewLogs = [];
@@ -834,10 +3268,16 @@
       return ((this.dailyW4aCount + 1) / Math.max(1, this.dailyActions + 1)) <= this.prodCapRatio;
     }
 
+    getFilteredDeck() {
+      return this.deck.filter((c) => {
+        const okDom = this.domainFilter === "all" || c.domain === this.domainFilter;
+        const okCefr = this.cefrFilter === "all" || c.level === this.cefrFilter;
+        return okDom && okCefr;
+      });
+    }
+
     selectNextAction() {
-      const candidates = this.deck.filter((c) =>
-        this.domainFilter === "all" ? true : c.domain === this.domainFilter
-      );
+      const candidates = this.getFilteredDeck();
       if (candidates.length === 0) return null;
 
       const opaqueIntro = this.getOpaqueIntroducedCount();
@@ -897,6 +3337,19 @@
         // Errorless holistic first encounter (Boers et al. 2014 / TRAP-S2-01)
         mode = "S0_HOLISTIC_FIRST";
         billedActiveSec = Math.round(9 + 1.2 * Math.min(4, tokens) + w4aTax);
+      } else if (
+        !this.fatigueDownshift &&
+        picked.syntaxEdit &&
+        !this.exposedLures[picked.id + "_syn"] &&
+        st.reps >= 2 &&
+        st.s_slow >= 2.2 &&
+        st.syntax_drills < 1 &&
+        (st.asp_drills >= 1 || !picked.calqueLure || st.reps % 2 === 0)
+      ) {
+        // Maturity-gated ASP-SyntaxEdit (Omission / Redundancy bug-hunting + 8s billed truth seal)
+        mode = "L2_P2B_ASP_SYNTAX_EDIT";
+        billedActiveSec = 16;
+        sealSec = 8;
       } else if (
         !this.fatigueDownshift &&
         picked.calqueLure &&
@@ -982,6 +3435,11 @@
       } else if (mode === "L2_P2_ASP_CALQUE") {
         st.asp_drills += 1;
         if (!item.isTrueControl) this.exposedLures[item.id] = true;
+        slowTransfer = 0.22;
+        slowGrowth = 1.85;
+      } else if (mode === "L2_P2B_ASP_SYNTAX_EDIT") {
+        st.syntax_drills += 1;
+        if (item.syntaxEdit && item.syntaxEdit.type !== "clean") this.exposedLures[item.id + "_syn"] = true;
         slowTransfer = 0.22;
         slowGrowth = 1.85;
       } else if (mode === "L2_P4_NMPH_MINPAIR") {
@@ -1095,7 +3553,7 @@
           recN += 1;
           if (r.correct) recOk += 1;
         }
-        if (r.mode === "L2_P2_ASP_CALQUE") {
+        if (r.mode === "L2_P2_ASP_CALQUE" || r.mode === "L2_P2B_ASP_SYNTAX_EDIT") {
           aspN += 1;
           if (r.calque_missed) calqueErrN += 1;
         }
@@ -1254,6 +3712,7 @@
         exported_at: new Date().toISOString(),
         sim_day: this.simDay,
         domain_filter: this.domainFilter,
+        cefr_filter: this.cefrFilter,
         active_sec: this.activeSec,
         rest_sec: this.restSec,
         opaque_active_deck_cap: this.opaqueActiveDeckCap,
@@ -1275,6 +3734,7 @@
       }
       this.simDay = Number(parsed.sim_day) || 1;
       this.domainFilter = ["all", "transparent", "semi", "opaque"].includes(parsed.domain_filter) ? parsed.domain_filter : "all";
+      this.cefrFilter = ["all", "A2", "B1", "B2", "C1"].includes(parsed.cefr_filter) ? parsed.cefr_filter : "all";
       this.activeSec = Number(parsed.active_sec) || 0;
       this.restSec = Number(parsed.rest_sec) || 0;
       this.plattA = Number.isFinite(parsed.platt_a) ? parsed.platt_a : 1.0;
@@ -1315,6 +3775,39 @@
   let sealTimer = null;
   let restTimer = null;
   let answered = false;
+  const speechState = { supported: false, accent: "en-US", rate: 1.0, dictation: false };
+
+  function initSpeech() {
+    speechState.supported = typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+    const pill = $("speechStatusPill");
+    if (speechState.supported) {
+      pill.textContent = "Web Speech: 就绪";
+      pill.className = "pill green";
+    } else {
+      pill.textContent = "Web Speech: 无语音引擎 (文本降级)";
+      pill.className = "pill amber";
+      $("btnSpeakChunk").disabled = true;
+    }
+  }
+
+  function speakText(text) {
+    if (!speechState.supported || !text) return false;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text));
+      u.lang = speechState.accent;
+      u.rate = speechState.rate;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(speechState.accent.toLowerCase()));
+      if (match) u.voice = match;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (_) {
+      $("speechStatusPill").textContent = "Web Speech: 播放受限 (已降级)";
+      $("speechStatusPill").className = "pill amber";
+      return false;
+    }
+  }
 
   const fmtClock = (sec) => {
     const s = Math.max(0, Math.round(sec));
@@ -1349,12 +3842,15 @@
     else if (kernel.domainFilter === "transparent") $("btnFilterTrans").classList.add("active-seg");
     else if (kernel.domainFilter === "semi") $("btnFilterSemi").classList.add("active-seg");
     else $("btnFilterOpaq").classList.add("active-seg");
+    [$("btnCefrAll"), $("btnCefrA2"), $("btnCefrB1"), $("btnCefrB2"), $("btnCefrC1")].forEach((b) => b.classList.remove("active-seg"));
+    const cefrMap = { all: "btnCefrAll", A2: "btnCefrA2", B1: "btnCefrB1", B2: "btnCefrB2", C1: "btnCefrC1" };
+    if (cefrMap[kernel.cefrFilter]) $(cefrMap[kernel.cefrFilter]).classList.add("active-seg");
   }
 
   function renderDeckTable() {
     const tbody = $("l2DeckTbody");
     tbody.innerHTML = "";
-    const list = kernel.deck.filter((c) => kernel.domainFilter === "all" ? true : c.domain === kernel.domainFilter);
+    const list = kernel.getFilteredDeck();
     list.forEach((c) => {
       const st = kernel.cardStates[c.id];
       const tr = document.createElement("tr");
@@ -1463,22 +3959,23 @@
     $("l2PersistStatus").textContent = `已持久化至 localStorage（${kernel.reviewLogs.length} 条日志 · Platt a=${kernel.plattA.toFixed(2)}, b=${kernel.plattB.toFixed(2)}）`;
     logEvent(`${currentAction.item.id} [${currentAction.mode}] ${ok ? "PASS" : "FAIL"} RT=${entry.rt_ms}ms → D${entry.next_due_day}`, ok ? "good" : "warn");
 
-    // Mandatory 8-second billed truth-anchor seal for ASP-Calque (KC-L2-04)
-    if (currentAction.mode === "L2_P2_ASP_CALQUE") {
+    // Mandatory 8-second billed truth-anchor seal for ASP-Calque & ASP-SyntaxEdit (KC-L2-04)
+    if (currentAction.mode === "L2_P2_ASP_CALQUE" || currentAction.mode === "L2_P2B_ASP_SYNTAX_EDIT") {
       let left = 8;
       const box = $("l2TruthSealBox");
       box.style.display = "block";
-      box.innerHTML = `<b>KC-L2-04 强制真理封尾（+8s 已全额计费，剩余 ${left}s）：</b>请默念并确认地道表达 <code>${currentAction.item.chunk}</code> — “${currentAction.item.example}”`;
+      const tag = currentAction.mode === "L2_P2B_ASP_SYNTAX_EDIT" ? "ASP-SyntaxEdit 强制真理封尾" : "KC-L2-04 强制真理封尾";
+      box.innerHTML = `<b>${tag}（+8s 已全额计费，剩余 ${left}s）：</b>请默念并确认地道表达 <code>${currentAction.item.chunk}</code> — “${currentAction.item.example}”`;
       $("btnNextCard").disabled = true;
       clearInterval(sealTimer);
       sealTimer = setInterval(() => {
         left -= 1;
         if (left <= 0) {
           clearInterval(sealTimer);
-          box.innerHTML = `<b>✓ 8s 真理封尾完成：</b>地道搭配 <code>${currentAction.item.chunk}</code> 已封存，错误直译诱饵已终身锁定。`;
+          box.innerHTML = `<b>✓ 8s 真理封尾完成：</b>地道搭配 <code>${currentAction.item.chunk}</code> 已封存，错误诱饵已终身锁定。`;
           $("btnNextCard").disabled = false;
         } else {
-          box.innerHTML = `<b>KC-L2-04 强制真理封尾（+8s 已全额计费，剩余 ${left}s）：</b>请默念并确认地道表达 <code>${currentAction.item.chunk}</code> — “${currentAction.item.example}”`;
+          box.innerHTML = `<b>${tag}（+8s 已全额计费，剩余 ${left}s）：</b>请默念并确认地道表达 <code>${currentAction.item.chunk}</code> — “${currentAction.item.example}”`;
         }
       }, 1000);
     } else {
@@ -1545,15 +4042,49 @@
       });
       cWrap.appendChild(btn);
     } else if (mode === "L2_P5_PROD_RT_LADDER") {
-      $("l2CardContext").textContent = `L2-P5 限时主动拼写产出（目标自动提取窗 ≤ ${(deadlineMs / 1000).toFixed(1)}s${w4a ? " · 建议同步轻声朗读 W4a" : ""}）`;
-      $("l2CardPrompt").textContent = `请根据语义快速拼写完整目标英语词块：「${item.meaning}」`;
+      const dictMode = speechState.dictation && speechState.supported;
+      $("l2CardContext").textContent = `L2-P5 限时主动拼写${dictMode ? "/听写" : ""}产出（目标自动提取窗 ≤ ${(deadlineMs / 1000).toFixed(1)}s${w4a ? " · 建议同步轻声朗读 W4a" : ""}）`;
+      $("l2CardPrompt").textContent = dictMode
+        ? `🎧 听写模式：请根据语音朗读与释义快速拼写目标词块（「${item.meaning}」）`
+        : `请根据语义快速拼写完整目标英语词块：「${item.meaning}」`;
       const hintLetters = item.chunk.split(/\s+/).map((w) => w[0] + "_".repeat(Math.max(1, w.length - 1))).join(" ");
       $("l2ProdWrap").style.display = "block";
       $("l2ProdInput").value = "";
       $("l2ProdInput").disabled = false;
       $("btnProdSubmit").disabled = false;
-      $("l2ProdHint").textContent = `词块骨架提示（L=${tokens}）：${hintLetters} ｜ 语用框架：${item.beliefFrame}`;
+      $("l2ProdHint").textContent = dictMode
+        ? `🎧 听写已自动播报（可点击上方 🔊 重听）｜ 槽位数 L=${tokens}`
+        : `词块骨架提示（L=${tokens}）：${hintLetters} ｜ 语用框架：${item.beliefFrame}`;
+      if (dictMode) speakText(item.chunk);
       setTimeout(() => $("l2ProdInput").focus(), 40);
+    } else if (mode === "L2_P2B_ASP_SYNTAX_EDIT" && item.syntaxEdit) {
+      const se = item.syntaxEdit;
+      $("l2CardContext").textContent = `ASP-SyntaxEdit 漏字/多字句法抓虫（基于真实 L2 语料 64.3% 遗漏+冗余错误 · 成熟门控 + 8s 计费真理封尾）`;
+      $("l2CardPrompt").textContent = `请盲审以下例句是否存在「漏字（遗漏介词/冠词）」或「多字（冗余词）」错误：「${se.sentence}」`;
+      const opts = [
+        { txt: "✅ 地道无误（洁净真命题，放行）", ok: se.type === "clean" },
+        { txt: `🔎 漏字错误（遗漏功能词/介词，应补全为：${item.example}）`, ok: se.type === "omission" },
+        { txt: `✂️ 多字错误（存在冗余词，应精简为：${item.example}）`, ok: se.type === "redundancy" },
+      ];
+      opts.forEach((o) => {
+        const b = document.createElement("button");
+        b.className = "choice-card";
+        b.textContent = o.txt;
+        b.addEventListener("click", () => {
+          if (answered) return;
+          b.classList.add(o.ok ? "correct" : "wrong");
+          const missed = !o.ok && se.type !== "clean";
+          finishTrial(
+            o.ok,
+            performance.now() - presentedAt,
+            o.ok
+              ? `<b>✓ ASP-SyntaxEdit 精准定位！</b>${se.explain}`
+              : `<b>✗ 触发句法超校正纠偏：</b>${se.explain}`,
+            { calqueMissed: missed }
+          );
+        });
+        cWrap.appendChild(b);
+      });
     } else if (mode === "L2_P2_ASP_CALQUE") {
       $("l2CardContext").textContent = `L2-P2 成熟度门控母语负迁移抓虫（30% 地道真搭配 / 70% L1 直译诱饵 · 强制 +8s 真理封尾）`;
       $("l2CardPrompt").textContent = `请盲审以下表达是否地道：「${item.calqueLure}」`;
@@ -1662,6 +4193,29 @@
   $("btnFilterTrans").addEventListener("click", () => { kernel.domainFilter = "transparent"; kernel.saveToStorage(); presentNextCard(); });
   $("btnFilterSemi").addEventListener("click", () => { kernel.domainFilter = "semi"; kernel.saveToStorage(); presentNextCard(); });
   $("btnFilterOpaq").addEventListener("click", () => { kernel.domainFilter = "opaque"; kernel.saveToStorage(); presentNextCard(); });
+  $("btnCefrAll").addEventListener("click", () => { kernel.cefrFilter = "all"; kernel.saveToStorage(); presentNextCard(); });
+  $("btnCefrA2").addEventListener("click", () => { kernel.cefrFilter = "A2"; kernel.saveToStorage(); presentNextCard(); });
+  $("btnCefrB1").addEventListener("click", () => { kernel.cefrFilter = "B1"; kernel.saveToStorage(); presentNextCard(); });
+  $("btnCefrB2").addEventListener("click", () => { kernel.cefrFilter = "B2"; kernel.saveToStorage(); presentNextCard(); });
+  $("btnCefrC1").addEventListener("click", () => { kernel.cefrFilter = "C1"; kernel.saveToStorage(); presentNextCard(); });
+
+  $("btnSpeakChunk").addEventListener("click", () => {
+    if (!currentAction) return;
+    const txt = currentAction.mode === "L2_P5_PROD_RT_LADDER" && speechState.dictation
+      ? currentAction.item.chunk
+      : `${currentAction.item.chunk}. ${currentAction.item.example}`;
+    speakText(txt);
+  });
+  $("selAccent").addEventListener("change", (e) => { speechState.accent = e.target.value; });
+  $("rngRate").addEventListener("input", (e) => {
+    speechState.rate = Number(e.target.value) / 100;
+    $("lblRate").textContent = `${speechState.rate.toFixed(1)}×`;
+  });
+  $("chkDictation").addEventListener("change", (e) => {
+    speechState.dictation = e.target.checked;
+    logEvent(speechState.dictation ? "已开启 Web Speech 听写模式（无引擎时自动文本降级）" : "已关闭听写模式", "good");
+    presentNextCard();
+  });
   $("btnNextDay").addEventListener("click", () => {
     kernel.advanceDay();
     logEvent(`模拟推进至第 ${kernel.simDay} 天，到期词块重新进入调度队列`, "good");
@@ -1772,8 +4326,9 @@
   });
 
   // ==================== BOOT ====================
+  initSpeech();
   presentNextCard();
-  logEvent("LexiChunk L2 应用就绪（24 条 EnglishCue CC-BY-4.0 词块 / 0 外链 / W4b 已剔除）", "good");
+  logEvent("LexiChunk L2 v3.0 就绪（120 条 EnglishCue CC-BY-4.0 词块 A2–C1 / Web Speech / ASP-SyntaxEdit / 0 外链）", "good");
 })();
 </script>
 </body>
