@@ -8,6 +8,14 @@
 
 ---
 
+## Does a short-term advantage survive a month without practice?
+
+Prioritizing the least practiced items on the last four days raised day-30 production and reduced day-60 production in 48 of 48 paired simulations using the historical clock. Only 5 of 48 showed that pattern when the spacing calculation used time since the last practice instead of the nightly state update. Earlier S1–S3 and stress results use the historical clock.
+
+**Candidate protocol**. Rotate the least recently practiced chunks, vary slot completion and timed production, and correct literal translations after an error. With practice intervals, this improved day-60 production and transfer by 1.454 and 2.749 percentage points over v3. The production advantage reversed under the historical clock. These are simulations only.
+
+[Study, examples and reproduction commands (Chinese)](docs/delayed_retrieval.md) · [Paired trajectories](docs/reversal.png) · [Seed-level data](data/l2_delayed_retrieval.json)
+
 ## License & Notice
 
 - Licensed under **[MITNC-1.0](LICENSE)** (`MIT + NO CLAUDE License`, `SPDX-License-Identifier: LicenseRef-MITNC-1.0`).

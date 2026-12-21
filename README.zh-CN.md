@@ -8,6 +8,14 @@
 
 ---
 
+## 停练后谁还能说出来？
+
+在 48 个配对种子中，末四天优先补练次数最少的词块，历史计时下 48 次均出现 D30 产出上升、D60 下降。把夜间状态更新与实际练习分开计时后，仅 5 次符合该方向。此前 S1–S3 与压力实验均使用历史时钟。
+
+**候选方案**。优先轮换久未练习的词块，用新语境填空和限时产出练习，对上次直译错误单独纠错。按练习间隔计时，D60 产出比 v3 高 1.454 个百分点，迁移高 2.749 个百分点。换回历史时钟，产出优势消失。结果仅为仿真。
+
+[完整研究、复现命令与练习示例](docs/delayed_retrieval.md) · [逐词分解](docs/reversal_mechanism.md) · [评分敏感性](docs/reversal_sensitivity.md)
+
 ## 许可协议与使用说明
 
 - 许可协议：**[MITNC-1.0](LICENSE)**（`MIT + NO CLAUDE License`，`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。

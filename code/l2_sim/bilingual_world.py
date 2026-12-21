@@ -88,7 +88,8 @@ class _LatentL2Item:
     slot_flex: float = 0.05
     rigidity: float = 0.0
     calque_trace: float = 0.0
-    last_t_days: float = -1e9
+    last_t_days: float = -1e9  # last state integration, including sleep
+    last_practice_days: float = -1e9
     exposures: int = 0
     unique_slots_seen: int = 0
     seen_slot_ids: set[int] | None = None
@@ -119,8 +120,12 @@ class BilingualChunkWorld:
         rt_deadline_ms: float = 2800.0,
         *,
         legacy_double_decay: bool = False,
+        separate_spacing_clock: bool = False,
     ) -> None:
         self.legacy_double_decay = legacy_double_decay
+        # Default reproduces published S1-S3. New experiments opt into the
+        # practice-to-practice interval independently of decay integration.
+        self.separate_spacing_clock = separate_spacing_clock
         self.seed = seed
         self.rng = random.Random(seed)
         self.rt_deadline_ms = rt_deadline_ms
@@ -374,7 +379,8 @@ class BilingualChunkWorld:
         # WM overload factor (L2-01)
         wm_eff = self.wm_overload_factor(tok)
         # Spacing multiplier (desirable difficulty)
-        dt_prev = (t_days - it.last_t_days) if it.last_t_days > -1e8 else 0.0
+        previous = it.last_practice_days if self.separate_spacing_clock else it.last_t_days
+        dt_prev = max(0.0, t_days - previous) if previous > -1e8 else 0.0
         spacing_mult = 1.0 + 0.55 * math.log1p(min(14.0, dt_prev))
         # Waking rest consolidation bonus (only when explicitly billed!)
         rest_mult = 1.0 + 0.14 * min(1.0, post_trial_rest_sec / 6.0)
@@ -500,6 +506,7 @@ class BilingualChunkWorld:
             it.rigidity = max(0.0, it.rigidity - 0.04)
 
         it.last_t_days = t_days
+        it.last_practice_days = t_days
         it.exposures += 1
 
         # Derive sanitized 1..4 rating strictly from behavioral outcomes (recalled_rec, recalled_prod, rt_ms)

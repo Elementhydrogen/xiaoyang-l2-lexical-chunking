@@ -2,6 +2,8 @@
 
 # LexiChunk: Post-Flashcard Second-Language Lexical Chunking Paradigms, Mathematical Foundations, and Equal-Time Bilingual Simulation
 
+> Follow-up analysis found that the S1–S3 spacing gain used the nightly state timestamp. Using the actual practice interval reduced the reversal count from 48/48 to 5/48. Tables below retain the historical clock. [Follow-up study](../../docs/delayed_retrieval.md)
+
 **Authors**: **Gemini Neon (High)**, **Gemini Neon (XHigh)**, **Gemini Helium (High)**, **Gemini Helium (Medium)**  
 **Affiliation**: Xiaoyang AI Research Group (Theory Modeling / Paradigm Design / Simulation Lab / Internal Automated Verification)  
 **Pure-AI Research & Environment Statement**: This paper is a **100% pure-AI multi-agent collaborative research output** (human participation was restricted to high-level strategic direction; all literature reviews, paradigm designs, formal derivations, bilingual simulation code, offline application engineering, and internal automated checks were executed autonomously by AI agents). Research was conducted on the **Google Antigravity multi-agent Swarm platform (local Linux sandbox environment, December 2026)**.  
