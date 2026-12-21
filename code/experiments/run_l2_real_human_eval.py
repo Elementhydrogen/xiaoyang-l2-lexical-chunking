@@ -1,37 +1,35 @@
-"""Project #2 (LexiChunk L2) Sprint-2 Real Public Human L2 Evaluation.
+"""Project #2 (LexiChunk L2) Real Public Human L2 Evaluation (External-Audit Hardened).
 
-Evaluates strictly causal (zero future/learner leakage) prediction & calibration
-across 3 independent real human L2 collocation/chunking datasets in
-`/tmp/xiaoyang_l2_datasets/parsed/` (plus optional OSF:t7mj4 if present):
+Implements strict zero-leakage evaluation, equal-feature concurrent baselines,
+TRUE item-disjoint & within-item companion splits on OSF:t7mj4, and user-clustered
+bootstrap 95% CIs (B=500, fixed seed=2026) with 4-decimal reporting across 4
+independent real public human L2 datasets in `/tmp/xiaoyang_l2_datasets/parsed/`:
 
-1. OSF:75pwg L2 Collocations + Eye-Tracking Reading-Time Tax (64 learners x 12
-   collocations = 768 Form Recognition + 768 Form Recall trials):
+1. OSF:75pwg L2 Collocations + Eye-Tracking (64 learners x 12 collocations):
    - Stratified 80/20 learner holdout (zero learner leakage).
-   - Evaluates BOTH Form Recognition (R_rec) and Form Recall (R_prod).
-   - Compares Global-Mean, Freq-Only, Item-Only-EB, Xiaoyang-L2-Observable (Base),
-     and Xiaoyang-L2-Observable (+EyeTracking-Summed_TRT ablation).
+   - Evaluates Form Recognition (R_rec) and Form Recall (R_prod).
+   - Equal-feature baselines: Global-Mean, Freq-Only, Item-Only-EB, EyeTRT-Only,
+     Item-EB+EyeTRT, Xiaoyang-L2-Observable-Base, Xiaoyang-L2-Observable+EyeTRT.
 
-2. OSF:renwd L2 Collocations Receptive vs Productive + Primed LDT (36 learners x
-   15 collocations = 540 Form Recognition + 540 Form Recall + 540 Meaning Recall
-   + 2,448 LDT trials):
-   - Stratified 80/20 learner holdout predicting Form Recall (R_prod).
-   - Compares Global-Mean, Item-Only-EB, Condition-Only,
-     Xiaoyang-L2-Observable (Pre-Test: VST + PriorKnow + Item-EB + LDT-RT), and
-     Xiaoyang-L2-Observable (+FormRec Bridge, explicitly separating pre-test vs
-     receptive-bridge features).
+2. OSF:renwd L2 Collocations Form Recall + LDT (36 learners x 15 collocations):
+   - Stratified 80/20 learner holdout (zero learner leakage).
+   - Equal-feature baselines: Global-Mean, Item-Only-EB, Condition-Only,
+     FormRec-Only, Item-EB+FormRec, Xiaoyang-L2-Observable-PreTest,
+     Xiaoyang-L2-Observable+FormRecBridge.
 
-3. DV:NXEJ0Z (2025, CC0) L2 Chinese Chunk Formation & Working Memory (Exp.01:
-   32 Learners vs 32 Natives + WorkingMemory span; Exp.02: 20 learners longitudinal
-   T1 -> T2 -> T3 -> T4 under Single-Task vs Dual-Task WM Load):
-   - Strictly causal temporal forecasting T1..T3 -> DualT4 (5-fold subject CV &
-     80/20 split, small-N boundary explicitly flagged) comparing Global-Mean,
-     Last-Step-Persistence (DualT3), Single-Task-Only, and Xiaoyang-L2-Observable
-     (adaptive small-sample EB ridge gated).
-   - Quantifies empirical L2-01 WM overload penalty (Learners vs Natives) and
-     correlation with learner WorkingMemory span.
+3. DV:NXEJ0Z (2025, CC0) L2 Chinese Chunk Formation & Working Memory:
+   - Exp.01 WM overload (32 Learners vs 32 Natives) + WorkingMemory span.
+   - Exp.02 Longitudinal T1..T3 -> DualT4 (N=20, 5-fold OOF subject CV,
+     user-clustered bootstrap 95% CI).
 
-4. Optional OSF:t7mj4 (Chinese 3-char MWE RT & Error corpus) if present in
-   `/tmp/xiaoyang_l2_datasets/parsed/`.
+4. OSF:t7mj4 Chinese 3-Char MWEs (115,164 trials, 42 participants x 2,742 MWEs):
+   - Split A (TRUE item-disjoint 80/20 by stim_id; asserted zero overlap):
+     uses ONLY independent external psycholinguistic norms (ccl_fre, MI_CCL,
+     familiarity, transparency, ambiguity — ZERO trial-outcome aggregates!)
+     standardized strictly on train items + causal online participant EB & prior RT.
+   - Split B (Companion within-item / participant-disjoint 80/20 split, where
+     all 2,742 items overlap between train and test): verifies non-trivial
+     Item-Only-EB (AUC >> 0.50) and head-to-head comparison with Xiaoyang-L2-Observable.
 
 Dependencies:
   - Python 3.10+ stdlib, numpy, scipy.
@@ -81,7 +79,7 @@ def weighted_logloss(p_hat: np.ndarray, total_w: np.ndarray, pos_w: np.ndarray) 
     return float(nll.sum() / max(1e-12, float(total_w.sum())))
 
 
-def evaluate_metrics(
+def _core_metrics_raw(
     p_hat: np.ndarray,
     y_rate: np.ndarray,
     total_w: np.ndarray,
@@ -132,13 +130,50 @@ def evaluate_metrics(
         auc = float((pos_agg * (cum_neg_below + 0.5 * neg_agg)).sum()) / (pos_tot * neg_tot)
 
     return {
-        "logloss": round(ll, 6),
-        "rmse_bins": round(rmse_bins, 6),
-        "ece": round(ece, 6),
-        "auc": round(auc, 6),
-        "brier": round(brier, 6),
-        "mae": round(mae, 6),
+        "logloss": ll,
+        "rmse_bins": rmse_bins,
+        "ece": ece,
+        "auc": auc,
+        "brier": brier,
+        "mae": mae,
     }
+
+
+def evaluate_clustered_metrics(
+    p_hat: np.ndarray,
+    y_rate: np.ndarray,
+    total_w: np.ndarray,
+    pos_w: np.ndarray,
+    cluster_ids: np.ndarray,
+    n_bins: int = 10,
+    n_boot: int = 500,
+    seed: int = 2026,
+) -> dict[str, Any]:
+    """Compute exact point estimates + user-clustered bootstrap 95% CIs (B=500, 4 decimals)."""
+    point = _core_metrics_raw(p_hat, y_rate, total_w, pos_w, n_bins=n_bins)
+
+    # Group indices by user/participant cluster for valid clustered bootstrap
+    uniq_clusters = np.unique(cluster_ids)
+    n_c = len(uniq_clusters)
+    cluster_slices = [np.where(cluster_ids == cid)[0] for cid in uniq_clusters]
+
+    rng = np.random.default_rng(seed)
+    boot_vals: dict[str, list[float]] = {k: [] for k in ("logloss", "rmse_bins", "ece", "auc", "brier")}
+
+    for _ in range(n_boot):
+        sampled_c = rng.integers(0, n_c, size=n_c)
+        idx = np.concatenate([cluster_slices[c] for c in sampled_c])
+        bm = _core_metrics_raw(p_hat[idx], y_rate[idx], total_w[idx], pos_w[idx], n_bins=n_bins)
+        for k in boot_vals:
+            boot_vals[k].append(bm[k])
+
+    out: dict[str, Any] = {k: round(v, 4) for k, v in point.items()}
+    out["ci95_user_clustered"] = {
+        k: [round(float(np.percentile(vals, 2.5)), 4), round(float(np.percentile(vals, 97.5)), 4)]
+        for k, vals in boot_vals.items()
+    }
+    out["n_clusters"] = int(n_c)
+    return out
 
 
 def _fit_ridge_logistic(
@@ -168,7 +203,6 @@ def _fit_adaptive_eb_ridge(
     base_l2: float = 5e-3,
     small_n_threshold: int = 500,
 ) -> tuple[np.ndarray, dict[str, Any]]:
-    """Adaptive small-sample EB ridge gate (zero test leakage; inner 5-fold CV on TRAIN)."""
     n_tr, d = Z_train.shape
     pen = np.zeros(d, dtype=np.float64)
     pen[1 : n_core_cols + 1] = base_l2
@@ -205,7 +239,7 @@ def _fit_adaptive_eb_ridge(
         "gate_active": True,
         "n_train": n_tr,
         "selected_gamma": best_g,
-        "best_inner_cv_logloss": round(best_ll, 6),
+        "best_inner_cv_logloss": round(best_ll, 4),
     }
 
 
@@ -222,7 +256,7 @@ def _opt_float(val: str | None, default: float = 0.0) -> float:
 
 
 # ---------------------------------------------------------------------------
-# 1. OSF:75pwg L2 Collocations + Eye-Tracking Reading-Time Tax
+# 1. OSF:75pwg L2 Collocations + Eye-Tracking (+ EyeTRT-Only & Item-EB+EyeTRT)
 # ---------------------------------------------------------------------------
 
 
@@ -236,7 +270,6 @@ def eval_osf_75pwg(data_root: Path) -> dict[str, Any]:
         with p.open("r", encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
 
-        # Deterministic 80/20 learner holdout stratified by TE condition
         by_te: dict[str, list[str]] = defaultdict(list)
         seen_p: set[str] = set()
         for r in rows:
@@ -247,10 +280,10 @@ def eval_osf_75pwg(data_root: Path) -> dict[str, Any]:
         test_pids: set[str] = set()
         for te_k in sorted(by_te):
             pids = sorted(by_te[te_k])
-            cut = int(math.floor(0.8 * len(pids)))
-            test_pids.update(pids[cut:])
+            test_pids.update(pids[int(math.floor(0.8 * len(pids))) :])
 
-        te_m = np.asarray([r["Participant"].strip() in test_pids for r in rows], dtype=bool)
+        pids_arr = np.asarray([r["Participant"].strip() for r in rows], dtype=object)
+        te_m = np.asarray([pid in test_pids for pid in pids_arr], dtype=bool)
         tr_m = ~te_m
         y = np.asarray([1.0 if _opt_float(r["Accuracy"]) >= 0.5 else 0.0 for r in rows], dtype=np.float64)
         w = np.ones_like(y)
@@ -286,72 +319,72 @@ def eval_osf_75pwg(data_root: Path) -> dict[str, Any]:
         trt = np.log1p(np.maximum(0.0, np.asarray([_opt_float(r["Summed_TRT"]) for r in rows], dtype=np.float64)))
         trt_z = (trt - trt[tr_m].mean()) / max(1e-6, trt[tr_m].std())
 
+        def _eval(p_all: np.ndarray) -> dict[str, Any]:
+            return evaluate_clustered_metrics(p_all[te_m], y[te_m], w[te_m], y[te_m], pids_arr[te_m], n_bins=10, n_boot=500, seed=2026)
+
         models: dict[str, Any] = {}
-        # 1. Global Mean
-        models["Global-Mean"] = {"metrics_test": evaluate_metrics(np.full(len(y), p0_tr)[te_m], y[te_m], w[te_m], y[te_m])}
-        # 2. Freq-Only
+        models["Global-Mean"] = {"metrics_test": _eval(np.full(len(y), p0_tr))}
+
         Z_fr = np.column_stack([np.ones(len(y)), freq_z])
-        th_fr = _fit_ridge_logistic(Z_fr[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3]))
-        models["Freq-Only"] = {"metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_fr @ th_fr))[te_m], y[te_m], w[te_m], y[te_m])}
-        # 3. Item-Only-EB
+        models["Freq-Only"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_fr @ _fit_ridge_logistic(Z_fr[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3])))))}
+
         Z_it = np.column_stack([np.ones(len(y)), item_eb])
-        th_it = _fit_ridge_logistic(Z_it[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3]))
-        models["Item-Only-EB"] = {"metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_it @ th_it))[te_m], y[te_m], w[te_m], y[te_m])}
-        # 4. Xiaoyang-L2-Observable (Base: Item-EB + VST + PriorKnow + Freq + TE)
+        models["Item-Only-EB"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_it @ _fit_ridge_logistic(Z_it[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3])))))}
+
+        # Equal-feature concurrent baselines requested by external audit
+        Z_trt_only = np.column_stack([np.ones(len(y)), trt_z])
+        models["EyeTRT-Only"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_trt_only @ _fit_ridge_logistic(Z_trt_only[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3])))))}
+
+        Z_it_trt = np.column_stack([np.ones(len(y)), item_eb, trt_z])
+        models["Item-EB+EyeTRT"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_it_trt @ _fit_ridge_logistic(Z_it_trt[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3, 5e-3])))))}
+
         Z_base = np.column_stack([np.ones(len(y)), item_eb, vst_z, prior_k, freq_z, is_enh])
         th_b, gi_b = _fit_adaptive_eb_ridge(Z_base[tr_m], w[tr_m], y[tr_m], n_core_cols=2)
-        models["Xiaoyang-L2-Observable-Base"] = {
-            "metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_base @ th_b))[te_m], y[te_m], w[te_m], y[te_m]),
-            "gate_info": gi_b,
-        }
-        # 5. Xiaoyang-L2-Observable (+EyeTracking Summed_TRT)
-        Z_trt = np.column_stack([Z_base, trt_z])
-        th_t, gi_t = _fit_adaptive_eb_ridge(Z_trt[tr_m], w[tr_m], y[tr_m], n_core_cols=2)
+        models["Xiaoyang-L2-Observable-Base"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_base @ th_b))), "gate_info": gi_b}
+
+        Z_full = np.column_stack([Z_base, trt_z])
+        th_t, gi_t = _fit_adaptive_eb_ridge(Z_full[tr_m], w[tr_m], y[tr_m], n_core_cols=2)
         models["Xiaoyang-L2-Observable+EyeTRT"] = {
-            "metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_trt @ th_t))[te_m], y[te_m], w[te_m], y[te_m]),
+            "metrics_test": _eval(_clip_prob(_sigmoid(Z_full @ th_t))),
             "gate_info": gi_t,
-            "trt_weight": round(float(th_t[-1]), 5),
+            "trt_weight": round(float(th_t[-1]), 4),
         }
 
-        m_b = models["Xiaoyang-L2-Observable-Base"]["metrics_test"]
-        m_t = models["Xiaoyang-L2-Observable+EyeTRT"]["metrics_test"]
-        m_i = models["Item-Only-EB"]["metrics_test"]
+        m_xy = models["Xiaoyang-L2-Observable+EyeTRT"]["metrics_test"]
+        m_it_trt = models["Item-EB+EyeTRT"]["metrics_test"]
         out_tasks[task_key] = {
             "stats": {
                 "total_rows": len(rows),
-                "train_rows": int(tr_m.sum()),
+                "train_learners": int(len(seen_p) - len(test_pids)),
+                "test_learners": int(len(test_pids)),
                 "test_rows": int(te_m.sum()),
-                "test_acc": round(float(y[te_m].mean()), 5),
+                "test_acc": round(float(y[te_m].mean()), 4),
             },
             "models": models,
             "deltas": {
-                "xy_trt_minus_item_only": {k: round(m_t[k] - m_i[k], 6) for k in ("logloss", "rmse_bins", "ece", "auc", "brier")},
-                "eye_trt_gain_over_base": {k: round(m_t[k] - m_b[k], 6) for k in ("logloss", "rmse_bins", "ece", "auc", "brier")},
+                "xy_trt_minus_item_eb_plus_eyetrt": {
+                    k: round(m_xy[k] - m_it_trt[k], 4) for k in ("logloss", "rmse_bins", "ece", "auc", "brier")
+                },
             },
         }
     return {
         "corpus": "OSF:75pwg L2 Collocations + Eye-Tracking (64 learners x 12 collocations)",
-        "split_protocol": "Strict 80/20 learner holdout stratified by TE (zero learner leakage)",
+        "split_protocol": "Strict 80/20 learner holdout stratified by TE; user-clustered bootstrap 95% CI (B=500)",
         "tasks": out_tasks,
     }
 
 
 # ---------------------------------------------------------------------------
-# 2. OSF:renwd L2 Collocations Form Recall (R_prod) + LDT-RT + FormRec Bridge
+# 2. OSF:renwd L2 Collocations (+ FormRec-Only & Item-EB+FormRec)
 # ---------------------------------------------------------------------------
 
 
 def eval_osf_renwd(data_root: Path) -> dict[str, Any]:
-    f_rec_p = data_root / "osf_renwd_formrecognition.csv"
-    f_prd_p = data_root / "osf_renwd_formrecall.csv"
-    f_mng_p = data_root / "osf_renwd_meaningrecall.csv"
-    f_ldt_p = data_root / "osf_renwd_ldt_alltrials.csv"
-
-    with f_prd_p.open("r", encoding="utf-8-sig", newline="") as f:
+    with (data_root / "osf_renwd_formrecall.csv").open("r", encoding="utf-8-sig", newline="") as f:
         prd_rows = list(csv.DictReader(f))
-    with f_rec_p.open("r", encoding="utf-8-sig", newline="") as f:
+    with (data_root / "osf_renwd_formrecognition.csv").open("r", encoding="utf-8-sig", newline="") as f:
         rec_map = {(r["Participant Public ID"].strip(), r["ItemNumber"].strip()): _opt_float(r["Correct"]) for r in csv.DictReader(f)}
-    with f_mng_p.open("r", encoding="utf-8-sig", newline="") as f:
+    with (data_root / "osf_renwd_meaningrecall.csv").open("r", encoding="utf-8-sig", newline="") as f:
         mng_map = {
             (r["Participant Public ID"].strip(), r["ItemNumber"].strip()): (
                 _opt_float(r["Prior Knowledge"]),
@@ -359,9 +392,8 @@ def eval_osf_renwd(data_root: Path) -> dict[str, Any]:
             )
             for r in csv.DictReader(f)
         }
-    # Participant mean LDT reaction time (pre-test/lexical fluency proxy)
     ldt_rts: dict[str, list[float]] = defaultdict(list)
-    with f_ldt_p.open("r", encoding="utf-8-sig", newline="") as f:
+    with (data_root / "osf_renwd_ldt_alltrials.csv").open("r", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             pid_num = r["Participant Public ID"].strip()
             pid_key = pid_num if pid_num.startswith("p") else f"p{pid_num}"
@@ -371,7 +403,6 @@ def eval_osf_renwd(data_root: Path) -> dict[str, Any]:
     ldt_med = {k: float(np.median(v)) for k, v in ldt_rts.items() if v}
     global_ldt = float(np.median(list(ldt_med.values()))) if ldt_med else 806.0
 
-    # Stratified 80/20 learner holdout by Condition
     by_cond: dict[str, list[str]] = defaultdict(list)
     seen_p: set[str] = set()
     for r in prd_rows:
@@ -382,17 +413,16 @@ def eval_osf_renwd(data_root: Path) -> dict[str, Any]:
     test_pids: set[str] = set()
     for ck in sorted(by_cond):
         pids = sorted(by_cond[ck])
-        cut = int(math.floor(0.8 * len(pids)))
-        test_pids.update(pids[cut:])
+        test_pids.update(pids[int(math.floor(0.8 * len(pids))) :])
 
-    te_m = np.asarray([r["Participant Public ID"].strip() in test_pids for r in prd_rows], dtype=bool)
+    pids_arr = np.asarray([r["Participant Public ID"].strip() for r in prd_rows], dtype=object)
+    te_m = np.asarray([pid in test_pids for pid in pids_arr], dtype=bool)
     tr_m = ~te_m
     y = np.asarray([1.0 if _opt_float(r["Correct"]) >= 0.5 else 0.0 for r in prd_rows], dtype=np.float64)
     w = np.ones_like(y)
     p0_tr = float(y[tr_m].mean())
     logit_p0 = math.log(p0_tr / (1.0 - p0_tr))
 
-    # Frozen TRAIN-only item EB
     ic: dict[str, float] = defaultdict(float)
     in_: dict[str, float] = defaultdict(float)
     for idx, r in enumerate(prd_rows):
@@ -417,49 +447,51 @@ def eval_osf_renwd(data_root: Path) -> dict[str, Any]:
     ldt_log = np.asarray([math.log(ldt_med.get(r["Participant Public ID"].strip(), global_ldt) / global_ldt) for r in prd_rows], dtype=np.float64)
     form_rec = np.asarray([rec_map.get((r["Participant Public ID"].strip(), r["ItemNumber"].strip()), 0.5) for r in prd_rows], dtype=np.float64)
 
+    def _eval(p_all: np.ndarray) -> dict[str, Any]:
+        return evaluate_clustered_metrics(p_all[te_m], y[te_m], w[te_m], y[te_m], pids_arr[te_m], n_bins=8, n_boot=500, seed=2026)
+
     models: dict[str, Any] = {}
-    models["Global-Mean"] = {"metrics_test": evaluate_metrics(np.full(len(y), p0_tr)[te_m], y[te_m], w[te_m], y[te_m], n_bins=8)}
+    models["Global-Mean"] = {"metrics_test": _eval(np.full(len(y), p0_tr))}
 
     Z_it = np.column_stack([np.ones(len(y)), item_eb])
-    th_it = _fit_ridge_logistic(Z_it[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3]))
-    models["Item-Only-EB"] = {"metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_it @ th_it))[te_m], y[te_m], w[te_m], y[te_m], n_bins=8)}
+    models["Item-Only-EB"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_it @ _fit_ridge_logistic(Z_it[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3])))))}
 
     Z_c = np.column_stack([np.ones(len(y)), is_read_only])
-    th_c = _fit_ridge_logistic(Z_c[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3]))
-    models["Condition-Only"] = {"metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_c @ th_c))[te_m], y[te_m], w[te_m], y[te_m], n_bins=8)}
+    models["Condition-Only"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_c @ _fit_ridge_logistic(Z_c[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3])))))}
+
+    # Equal-feature concurrent baselines requested by external audit
+    Z_fr_only = np.column_stack([np.ones(len(y)), form_rec])
+    models["FormRec-Only"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_fr_only @ _fit_ridge_logistic(Z_fr_only[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3])))))}
+
+    Z_it_fr = np.column_stack([np.ones(len(y)), item_eb, form_rec])
+    models["Item-EB+FormRec"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_it_fr @ _fit_ridge_logistic(Z_it_fr[tr_m], w[tr_m], y[tr_m], np.array([0.0, 5e-3, 5e-3])))))}
 
     Z_pre = np.column_stack([np.ones(len(y)), item_eb, vst_z, prior_k, is_read_only, ldt_log])
     th_pre, gi_pre = _fit_adaptive_eb_ridge(Z_pre[tr_m], w[tr_m], y[tr_m], n_core_cols=2)
-    models["Xiaoyang-L2-Observable-PreTest"] = {
-        "metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_pre @ th_pre))[te_m], y[te_m], w[te_m], y[te_m], n_bins=8),
-        "gate_info": gi_pre,
-    }
+    models["Xiaoyang-L2-Observable-PreTest"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_pre @ th_pre))), "gate_info": gi_pre}
 
     Z_br = np.column_stack([Z_pre, form_rec])
     th_br, gi_br = _fit_adaptive_eb_ridge(Z_br[tr_m], w[tr_m], y[tr_m], n_core_cols=2)
-    models["Xiaoyang-L2-Observable+FormRecBridge"] = {
-        "metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_br @ th_br))[te_m], y[te_m], w[te_m], y[te_m], n_bins=8),
-        "gate_info": gi_br,
-    }
+    models["Xiaoyang-L2-Observable+FormRecBridge"] = {"metrics_test": _eval(_clip_prob(_sigmoid(Z_br @ th_br))), "gate_info": gi_br}
 
-    m_pre = models["Xiaoyang-L2-Observable-PreTest"]["metrics_test"]
     m_br = models["Xiaoyang-L2-Observable+FormRecBridge"]["metrics_test"]
-    m_it = models["Item-Only-EB"]["metrics_test"]
+    m_it_fr = models["Item-EB+FormRec"]["metrics_test"]
     return {
         "corpus": "OSF:renwd L2 Collocations Form Recall (36 learners x 15 collocations = 540 trials)",
-        "split_protocol": "Strict 80/20 learner holdout stratified by Condition (zero learner leakage)",
+        "split_protocol": "Strict 80/20 learner holdout stratified by Condition; user-clustered bootstrap 95% CI (B=500)",
         "stats": {
             "total_rows": len(prd_rows),
-            "train_rows": int(tr_m.sum()),
+            "train_learners": int(len(seen_p) - len(test_pids)),
+            "test_learners": int(len(test_pids)),
             "test_rows": int(te_m.sum()),
-            "test_form_recall_acc": round(float(y[te_m].mean()), 5),
-            "test_form_recog_acc": round(float(form_rec[te_m].mean()), 5),
+            "test_form_recall_acc": round(float(y[te_m].mean()), 4),
             "empirical_L2_04_gap_pp": round(float((form_rec.mean() - y.mean()) * 100.0), 2),
         },
         "models": models,
         "deltas": {
-            "xy_pretest_minus_item_only": {k: round(m_pre[k] - m_it[k], 6) for k in ("logloss", "rmse_bins", "ece", "auc", "brier")},
-            "formrec_bridge_gain_over_pretest": {k: round(m_br[k] - m_pre[k], 6) for k in ("logloss", "rmse_bins", "ece", "auc", "brier")},
+            "xy_bridge_minus_item_eb_plus_formrec": {
+                k: round(m_br[k] - m_it_fr[k], 4) for k in ("logloss", "rmse_bins", "ece", "auc", "brier")
+            },
         },
     }
 
@@ -470,7 +502,6 @@ def eval_osf_renwd(data_root: Path) -> dict[str, Any]:
 
 
 def eval_dv_nxej0z(data_root: Path) -> dict[str, Any]:
-    # Exp.01 WM overload & Learner WorkingMemory span
     with (data_root / "dv_nxej0z_exp1_completion.csv").open("r", encoding="utf-8-sig", newline="") as f:
         e1 = list(csv.DictReader(f))
     l_s = [float(r["SingleMWE"]) for r in e1 if r["Group"].strip() == "Learner"]
@@ -484,12 +515,12 @@ def eval_dv_nxej0z(data_root: Path) -> dict[str, Any]:
     wm_drop = np.asarray([float(r["SingleCompletion"]) - float(r["DualCompletion"]) for r in wm_rows], dtype=np.float64)
     wm_corr = float(np.corrcoef(wm_span, wm_drop)[0, 1])
 
-    # Exp.02 Longitudinal T1..T3 -> DualT4 (20 learners; 5-fold out-of-fold CV due to N=20 small sample)
     with (data_root / "dv_nxej0z_exp2_completion_t1_t4.csv").open("r", encoding="utf-8-sig", newline="") as f:
         e2 = list(csv.DictReader(f))
     n2 = len(e2)
+    subj_ids = np.asarray([r["Subj"].strip() for r in e2], dtype=object)
     y_t4 = np.asarray([max(0.0, min(1.0, float(r["DualT4"]))) for r in e2], dtype=np.float64)
-    w_t4 = np.full(n2, 20.0, dtype=np.float64)  # 20 items per test wave
+    w_t4 = np.full(n2, 20.0, dtype=np.float64)
     pos_t4 = y_t4 * w_t4
 
     s13 = np.asarray([(float(r["SingleT1"]) + float(r["SingleT2"]) + float(r["SingleT3"])) / 3.0 for r in e2], dtype=np.float64)
@@ -497,7 +528,6 @@ def eval_dv_nxej0z(data_root: Path) -> dict[str, Any]:
     d3 = np.asarray([float(r["DualT3"]) for r in e2], dtype=np.float64)
     d_slope = np.asarray([float(r["DualT3"]) - float(r["DualT1"]) for r in e2], dtype=np.float64)
 
-    # Strictly out-of-fold 5-fold subject CV (zero leakage across subjects; strictly causal T1..T3 -> T4)
     folds = np.arange(n2) % 5
     oof_glob = np.empty(n2)
     oof_last = _clip_prob(d3)
@@ -507,26 +537,26 @@ def eval_dv_nxej0z(data_root: Path) -> dict[str, Any]:
     for fk in range(5):
         vm = folds == fk
         tm = ~vm
-        p0 = float(y_t4[tm].mean())
-        oof_glob[vm] = p0
-
+        oof_glob[vm] = float(y_t4[tm].mean())
         Zs = np.column_stack([np.ones(n2), _logit(s13)])
         ths = _fit_ridge_logistic(Zs[tm], w_t4[tm], pos_t4[tm], np.array([0.0, 1e-2]))
         oof_single[vm] = _clip_prob(_sigmoid(Zs[vm] @ ths))
-
         Zx = np.column_stack([np.ones(n2), _logit(d13), _logit(s13), d_slope])
         thx, _ = _fit_adaptive_eb_ridge(Zx[tm], w_t4[tm], pos_t4[tm], n_core_cols=1, base_l2=1e-2)
         oof_xy[vm] = _clip_prob(_sigmoid(Zx[vm] @ thx))
 
+    def _ev(p_oof: np.ndarray) -> dict[str, Any]:
+        return evaluate_clustered_metrics(p_oof, y_t4, w_t4, pos_t4, subj_ids, n_bins=5, n_boot=500, seed=2026)
+
     models = {
-        "Global-Mean": {"metrics_oof_cv5": evaluate_metrics(oof_glob, y_t4, w_t4, pos_t4, n_bins=5)},
-        "Last-Step-Persistence (DualT3)": {"metrics_oof_cv5": evaluate_metrics(oof_last, y_t4, w_t4, pos_t4, n_bins=5)},
-        "Single-Task-Only (T1..T3)": {"metrics_oof_cv5": evaluate_metrics(oof_single, y_t4, w_t4, pos_t4, n_bins=5)},
-        "Xiaoyang-L2-Observable": {"metrics_oof_cv5": evaluate_metrics(oof_xy, y_t4, w_t4, pos_t4, n_bins=5)},
+        "Global-Mean": {"metrics_oof_cv5": _ev(oof_glob)},
+        "Last-Step-Persistence (DualT3)": {"metrics_oof_cv5": _ev(oof_last)},
+        "Single-Task-Only (T1..T3)": {"metrics_oof_cv5": _ev(oof_single)},
+        "Xiaoyang-L2-Observable": {"metrics_oof_cv5": _ev(oof_xy)},
     }
     return {
         "corpus": "DV:NXEJ0Z (2025) L2 Chinese Chunk Formation & Working Memory",
-        "small_n_boundary_note": "Exp.02 has N=20 longitudinal learners (T1..T4); evaluated via strict 5-fold out-of-fold subject CV predicting DualT4 strictly from T1..T3.",
+        "small_n_boundary_note": "Exp.02 has N=20 longitudinal learners (T1..T4); strict 5-fold OOF subject CV with user-clustered bootstrap 95% CI (B=500).",
         "exp1_empirical_L2_01": {
             "learner_single_mwe": round(float(np.mean(l_s)), 4),
             "learner_dual_mwe": round(float(np.mean(l_d)), 4),
@@ -539,7 +569,7 @@ def eval_dv_nxej0z(data_root: Path) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# 4. OSF:t7mj4 Chinese 3-Char MWEs (115,164 trials, 42 participants x 2,742 MWEs)
+# 4. OSF:t7mj4 Chinese 3-Char MWEs (TRUE Item-Disjoint + Within-Item Companion)
 # ---------------------------------------------------------------------------
 
 
@@ -549,10 +579,11 @@ def eval_osf_t7mj4(data_root: Path) -> dict[str, Any]:
     if not trials_p.exists() or not norms_p.exists():
         return {"skipped": True, "reason": "OSF:t7mj4 files not found"}
 
-    norms: dict[str, tuple[float, float, float, float, float]] = {}
+    # External independent psycholinguistic norms ONLY (NEVER trial acc_count or Mean_RT_ms!)
+    ext_norms: dict[str, tuple[float, float, float, float, float]] = {}
     with norms_p.open("r", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
-            norms[r["stim_id"].strip()] = (
+            ext_norms[r["stim_id"].strip()] = (
                 math.log1p(max(0.0, _opt_float(r.get("ccl_fre")))),
                 _opt_float(r.get("MI_CCL")),
                 _opt_float(r.get("familiarity_overall_mean"), 4.0),
@@ -561,6 +592,7 @@ def eval_osf_t7mj4(data_root: Path) -> dict[str, Any]:
             )
 
     by_user: dict[str, list[tuple[int, str, float, float]]] = defaultdict(list)
+    all_stims_set: set[str] = set()
     with trials_p.open("r", encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             uid = r["ID"].strip()
@@ -569,126 +601,174 @@ def eval_osf_t7mj4(data_root: Path) -> dict[str, Any]:
             corr = 1.0 if _opt_float(r.get("block1_key_resp.corr"), 0.0) >= 0.5 else 0.0
             rt = max(100.0, min(15000.0, _opt_float(r.get("rt_ms"), 623.0)))
             by_user[uid].append((t_idx, sid, corr, rt))
+            all_stims_set.add(sid)
 
-    is_test_l: list[bool] = []
+    # Flatten trials chronologically per participant & compute STRICTLY CAUSAL online user stats
+    uid_l: list[str] = []
+    sid_l: list[str] = []
     y_l: list[float] = []
     u_prior_n: list[float] = []
     u_prior_c: list[float] = []
     u_prior_rt: list[float] = []
-    sid_l: list[str] = []
-    f_fre: list[float] = []
-    f_mi: list[float] = []
-    f_fam: list[float] = []
-    f_trn: list[float] = []
-    f_amb: list[float] = []
+    f_fre, f_mi, f_fam, f_trn, f_amb = [], [], [], [], []
 
-    leakage_violations = 0
     for uid in sorted(by_user):
         evs = sorted(by_user[uid], key=lambda x: x[0])
-        cut = int(math.floor(0.8 * len(evs)))
-        if evs[cut - 1][0] > evs[cut][0]:
-            leakage_violations += 1
-        un = 0.0
-        uc = 0.0
-        rt_ema = 623.0
-        for loc_i, (_ti, sid, corr, rt) in enumerate(evs):
-            is_test_l.append(loc_i >= cut)
+        un, uc, rt_ema = 0.0, 0.0, 623.0
+        for _ti, sid, corr, rt in evs:
+            uid_l.append(uid)
+            sid_l.append(sid)
             y_l.append(corr)
             u_prior_n.append(un)
             u_prior_c.append(uc)
             u_prior_rt.append(rt_ema)
-            sid_l.append(sid)
-            fre, mi, fam, trn, amb = norms.get(sid, (0.0, 0.0, 4.0, 4.0, 2.0))
+            fre, mi, fam, trn, amb = ext_norms.get(sid, (0.0, 0.0, 4.0, 4.0, 2.0))
             f_fre.append(fre)
             f_mi.append(mi)
             f_fam.append(fam)
             f_trn.append(trn)
             f_amb.append(amb)
-            # Update causal online state strictly AFTER recording features
+            # Predict-then-update: strictly AFTER recording features
             un += 1.0
             uc += corr
             rt_ema = 0.95 * rt_ema + 0.05 * rt
 
-    assert leakage_violations == 0
-    te_m = np.asarray(is_test_l, dtype=bool)
-    tr_m = ~te_m
-    y = np.asarray(y_l, dtype=np.float64)
-    w = np.ones_like(y)
-    p0_tr = float(y[tr_m].mean())
-    logit_p0 = math.log(p0_tr / (1.0 - p0_tr))
-
-    # Frozen TRAIN-only item EB
-    ic: dict[str, float] = defaultdict(float)
-    in_: dict[str, float] = defaultdict(float)
-    for idx in range(len(y)):
-        if tr_m[idx]:
-            ic[sid_l[idx]] += y[idx]
-            in_[sid_l[idx]] += 1.0
-    item_eb = np.asarray(
-        [
-            math.log(((ic.get(s, 0.0) + 15.0 * p0_tr) / (in_.get(s, 0.0) + 15.0))
-                     / (1.0 - ((ic.get(s, 0.0) + 15.0 * p0_tr) / (in_.get(s, 0.0) + 15.0))))
-            - logit_p0
-            for s in sid_l
-        ],
-        dtype=np.float64,
-    )
-    user_eb = _logit((np.asarray(u_prior_c) + 30.0 * p0_tr) / (np.asarray(u_prior_n) + 30.0)) - logit_p0
-    u_rt_log = np.log(np.asarray(u_prior_rt) / 623.0)
-
-    def _z(arr_list: list[float]) -> np.ndarray:
-        a = np.asarray(arr_list, dtype=np.float64)
-        return (a - a[tr_m].mean()) / max(1e-6, a[tr_m].std())
-
-    fre_z, mi_z, fam_z, trn_z, amb_z = _z(f_fre), _z(f_mi), _z(f_fam), _z(f_trn), _z(f_amb)
-
-    models: dict[str, Any] = {}
-    models["Global-Mean"] = {"metrics_test": evaluate_metrics(np.full(len(y), p0_tr)[te_m], y[te_m], w[te_m], y[te_m], n_bins=15)}
-
-    Z_fr = np.column_stack([np.ones(len(y)), fre_z])
-    th_fr = _fit_ridge_logistic(Z_fr[tr_m], w[tr_m], y[tr_m], np.array([0.0, 1e-4]))
-    models["Freq-Only"] = {"metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_fr @ th_fr))[te_m], y[te_m], w[te_m], y[te_m], n_bins=15)}
-
-    Z_it = np.column_stack([np.ones(len(y)), item_eb])
-    th_it = _fit_ridge_logistic(Z_it[tr_m], w[tr_m], y[tr_m], np.array([0.0, 1e-4]))
-    models["Item-Only-EB"] = {"metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_it @ th_it))[te_m], y[te_m], w[te_m], y[te_m], n_bins=15)}
-
-    # Cold-start MWE split (2,193 train MWEs vs 549 disjoint unseen test MWEs: overlap=0).
-    # Therefore Xiaoyang-L2-Observable uses strictly transferable MWE norms + causal online user EB & prior RT
-    # (never memorizing item_id IDs that are unseen in test!).
-    Z_xy = np.column_stack([np.ones(len(y)), user_eb, u_rt_log, fre_z, mi_z, fam_z, trn_z, amb_z])
-    th_xy, gi_xy = _fit_adaptive_eb_ridge(Z_xy[tr_m], w[tr_m], y[tr_m], n_core_cols=2, base_l2=1e-4)
-    models["Xiaoyang-L2-Observable"] = {
-        "metrics_test": evaluate_metrics(_clip_prob(_sigmoid(Z_xy @ th_xy))[te_m], y[te_m], w[te_m], y[te_m], n_bins=15),
-        "gate_info": gi_xy,
-        "params": {
-            k: round(float(v), 5)
-            for k, v in zip(["intercept", "user_eb", "prior_user_rt", "ccl_fre", "MI_CCL", "familiarity", "transparency", "ambiguity"], th_xy)
-        },
+    n_all = len(y_l)
+    uid_arr = np.asarray(uid_l, dtype=object)
+    sid_arr = np.asarray(sid_l, dtype=object)
+    y_arr = np.asarray(y_l, dtype=np.float64)
+    w_arr = np.ones(n_all, dtype=np.float64)
+    un_arr = np.asarray(u_prior_n, dtype=np.float64)
+    uc_arr = np.asarray(u_prior_c, dtype=np.float64)
+    urt_arr = np.log(np.asarray(u_prior_rt, dtype=np.float64) / 623.0)
+    raw_feats = {
+        "fre": np.asarray(f_fre, dtype=np.float64),
+        "mi": np.asarray(f_mi, dtype=np.float64),
+        "fam": np.asarray(f_fam, dtype=np.float64),
+        "trn": np.asarray(f_trn, dtype=np.float64),
+        "amb": np.asarray(f_amb, dtype=np.float64),
     }
 
-    m_xy = models["Xiaoyang-L2-Observable"]["metrics_test"]
-    m_it = models["Item-Only-EB"]["metrics_test"]
+    def _run_t7mj4_split(
+        tr_m: np.ndarray,
+        te_m: np.ndarray,
+        split_label: str,
+        include_item_eb_in_xy: bool,
+    ) -> dict[str, Any]:
+        p0_tr = float(y_arr[tr_m].mean())
+        logit_p0 = math.log(p0_tr / (1.0 - p0_tr))
+
+        # Recompute trial-based Item-EB STRICTLY on tr_m
+        ic: dict[str, float] = defaultdict(float)
+        in_: dict[str, float] = defaultdict(float)
+        for idx in np.where(tr_m)[0]:
+            s = sid_l[idx]
+            ic[s] += y_arr[idx]
+            in_[s] += 1.0
+        item_eb = np.asarray(
+            [
+                math.log(((ic.get(s, 0.0) + 15.0 * p0_tr) / (in_.get(s, 0.0) + 15.0))
+                         / (1.0 - ((ic.get(s, 0.0) + 15.0 * p0_tr) / (in_.get(s, 0.0) + 15.0))))
+                - logit_p0
+                for s in sid_l
+            ],
+            dtype=np.float64,
+        )
+        user_eb = _logit((uc_arr + 30.0 * p0_tr) / (un_arr + 30.0)) - logit_p0
+
+        # Standardize external norms STRICTLY using tr_m mean/std
+        z_f = {k: (v - v[tr_m].mean()) / max(1e-6, v[tr_m].std()) for k, v in raw_feats.items()}
+
+        def _ev(p_all: np.ndarray) -> dict[str, Any]:
+            return evaluate_clustered_metrics(p_all[te_m], y_arr[te_m], w_arr[te_m], y_arr[te_m], uid_arr[te_m], n_bins=15, n_boot=500, seed=2026)
+
+        models: dict[str, Any] = {}
+        models["Global-Mean"] = {"metrics_test": _ev(np.full(n_all, p0_tr))}
+
+        Z_fr = np.column_stack([np.ones(n_all), z_f["fre"]])
+        models["Freq-Only"] = {"metrics_test": _ev(_clip_prob(_sigmoid(Z_fr @ _fit_ridge_logistic(Z_fr[tr_m], w_arr[tr_m], y_arr[tr_m], np.array([0.0, 1e-4])))))}
+
+        Z_it = np.column_stack([np.ones(n_all), item_eb])
+        models["Item-Only-EB"] = {"metrics_test": _ev(_clip_prob(_sigmoid(Z_it @ _fit_ridge_logistic(Z_it[tr_m], w_arr[tr_m], y_arr[tr_m], np.array([0.0, 1e-4])))))}
+
+        # External-Norms-Only (no online user EB/RT) for clean ablation
+        Z_ext = np.column_stack([np.ones(n_all), z_f["fre"], z_f["mi"], z_f["fam"], z_f["trn"], z_f["amb"]])
+        models["External-Norms-Only"] = {"metrics_test": _ev(_clip_prob(_sigmoid(Z_ext @ _fit_ridge_logistic(Z_ext[tr_m], w_arr[tr_m], y_arr[tr_m], np.array([0.0] + [1e-4] * 5)))))}
+
+        if include_item_eb_in_xy:
+            Z_xy = np.column_stack([np.ones(n_all), item_eb, user_eb, urt_arr, z_f["fre"], z_f["mi"], z_f["fam"], z_f["trn"], z_f["amb"]])
+            th_xy, gi_xy = _fit_adaptive_eb_ridge(Z_xy[tr_m], w_arr[tr_m], y_arr[tr_m], n_core_cols=3, base_l2=1e-4)
+        else:
+            Z_xy = np.column_stack([np.ones(n_all), user_eb, urt_arr, z_f["fre"], z_f["mi"], z_f["fam"], z_f["trn"], z_f["amb"]])
+            th_xy, gi_xy = _fit_adaptive_eb_ridge(Z_xy[tr_m], w_arr[tr_m], y_arr[tr_m], n_core_cols=2, base_l2=1e-4)
+        models["Xiaoyang-L2-Observable"] = {
+            "metrics_test": _ev(_clip_prob(_sigmoid(Z_xy @ th_xy))),
+            "gate_info": gi_xy,
+        }
+
+        tr_items = set(sid_arr[tr_m].tolist())
+        te_items = set(sid_arr[te_m].tolist())
+        return {
+            "split_label": split_label,
+            "stats": {
+                "train_trials": int(tr_m.sum()),
+                "test_trials": int(te_m.sum()),
+                "train_unique_items": len(tr_items),
+                "test_unique_items": len(te_items),
+                "item_overlap": len(tr_items & te_items),
+                "test_acc": round(float(y_arr[te_m].mean()), 4),
+            },
+            "models": models,
+        }
+
+    # Split A: TRUE Item-Disjoint 80/20 split by stim_id (fixed deterministic shuffle)
+    rng_s = np.random.default_rng(2026)
+    sorted_stims = sorted(all_stims_set)
+    perm_stims = list(rng_s.permutation(sorted_stims))
+    cut_s = int(math.floor(0.8 * len(perm_stims)))
+    train_stims = set(perm_stims[:cut_s])
+    test_stims = set(perm_stims[cut_s:])
+    assert len(train_stims & test_stims) == 0, "Item-disjoint split violated!"
+    te_item_disjoint = np.asarray([s in test_stims for s in sid_l], dtype=bool)
+    tr_item_disjoint = ~te_item_disjoint
+
+    split_a = _run_t7mj4_split(
+        tr_item_disjoint,
+        te_item_disjoint,
+        split_label="TRUE Item-Disjoint 80/20 (asserted 0 item overlap; independent external norms standardized on train only)",
+        include_item_eb_in_xy=False,
+    )
+    assert split_a["stats"]["item_overlap"] == 0
+
+    # Split B: Companion Within-Item / Participant-Disjoint 80/20 split (100% item overlap, 0 participant overlap)
+    sorted_users = sorted(by_user.keys())
+    cut_u = int(math.floor(0.8 * len(sorted_users)))
+    test_users = set(sorted_users[cut_u:])
+    te_within_item = np.asarray([u in test_users for u in uid_l], dtype=bool)
+    tr_within_item = ~te_within_item
+
+    split_b = _run_t7mj4_split(
+        tr_within_item,
+        te_within_item,
+        split_label="Companion Within-Item / Participant-Disjoint 80/20 (100% item overlap; verifies non-trivial Item-Only-EB AUC >> 0.50)",
+        include_item_eb_in_xy=True,
+    )
+    assert split_b["models"]["Item-Only-EB"]["metrics_test"]["auc"] > 0.65
+
     return {
         "corpus": "OSF:t7mj4 Chinese 3-Char MWEs (115,164 trials, 42 participants x 2,742 MWEs)",
-        "split_protocol": "Strictly causal chronological 80/20 trial_index split per participant (zero leakage)",
-        "stats": {
-            "total_trials": len(y),
-            "participants": len(by_user),
-            "train_trials": int(tr_m.sum()),
-            "test_trials": int(te_m.sum()),
-            "test_acc": round(float(y[te_m].mean()), 5),
-            "temporal_leakage_violations": leakage_violations,
-        },
-        "models": models,
-        "deltas": {
-            "xy_minus_item_only": {k: round(m_xy[k] - m_it[k], 6) for k in ("logloss", "rmse_bins", "ece", "auc", "brier")},
-        },
+        "norm_leakage_audit": (
+            "External psycholinguistic norms (ccl_fre, MI_CCL, familiarity, transparency, ambiguity) "
+            "come from independent corpus/norming ratings (NEVER trial acc_count/Mean_RT_ms) and are "
+            "standardized strictly on the train split. Trial-based Item-EB is recomputed strictly on train."
+        ),
+        "split_A_true_item_disjoint": split_a,
+        "split_B_within_item_participant_disjoint": split_b,
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Project #2 Sprint-2 Real Human L2 Evaluation")
+    parser = argparse.ArgumentParser(description="Project #2 Hardened Real Human L2 Evaluation")
     parser.add_argument("--data-root", type=str, default=str(DEFAULT_DATA_ROOT))
     parser.add_argument("--output-json", type=str, default=str(DEFAULT_OUTPUT_JSON))
     args = parser.parse_args()
@@ -696,30 +776,37 @@ def main() -> None:
     t0 = time.time()
     data_root = Path(args.data_root)
 
-    print("[L2-Real] 1/3 Evaluating OSF:75pwg (Eye-Tracking + Form Recog/Recall)...", flush=True)
+    print("[L2-Real] 1/4 Evaluating OSF:75pwg (+ EyeTRT-Only & Item-EB+EyeTRT, B=500 clustered CI)...", flush=True)
     r1 = eval_osf_75pwg(data_root)
     for tk, tv in r1["tasks"].items():
         print(f"  [75pwg:{tk}]", flush=True)
         for m, mv in tv["models"].items():
-            print(f"    {m:34s}: {mv['metrics_test']}", flush=True)
+            mt = mv["metrics_test"]
+            print(f"    {m:32s}: LL={mt['logloss']:.4f} {mt['ci95_user_clustered']['logloss']} | ECE={mt['ece']:.4f} | AUC={mt['auc']:.4f} {mt['ci95_user_clustered']['auc']}", flush=True)
 
-    print("[L2-Real] 2/3 Evaluating OSF:renwd (Form Recall + LDT-RT + FormRec Bridge)...", flush=True)
+    print("[L2-Real] 2/4 Evaluating OSF:renwd (+ FormRec-Only & Item-EB+FormRec, B=500 clustered CI)...", flush=True)
     r2 = eval_osf_renwd(data_root)
     for m, mv in r2["models"].items():
-        print(f"  [renwd] {m:36s}: {mv['metrics_test']}", flush=True)
+        mt = mv["metrics_test"]
+        print(f"  [renwd] {m:34s}: LL={mt['logloss']:.4f} {mt['ci95_user_clustered']['logloss']} | ECE={mt['ece']:.4f} | AUC={mt['auc']:.4f} {mt['ci95_user_clustered']['auc']}", flush=True)
 
-    print("[L2-Real] 3/4 Evaluating DV:NXEJ0Z (L2 Chinese MWE WM + T1..T3->T4)...", flush=True)
+    print("[L2-Real] 3/4 Evaluating DV:NXEJ0Z (5-fold OOF + B=500 clustered CI)...", flush=True)
     r3 = eval_dv_nxej0z(data_root)
     for m, mv in r3["exp2_longitudinal_models"].items():
-        print(f"  [NXEJ0Z] {m:35s}: {mv['metrics_oof_cv5']}", flush=True)
+        mt = mv["metrics_oof_cv5"]
+        print(f"  [NXEJ0Z] {m:33s}: LL={mt['logloss']:.4f} {mt['ci95_user_clustered']['logloss']} | AUC={mt['auc']:.4f}", flush=True)
 
-    print("[L2-Real] 4/4 Evaluating OSF:t7mj4 (115,164 Chinese 3-char MWE trials)...", flush=True)
+    print("[L2-Real] 4/4 Evaluating OSF:t7mj4 (TRUE item-disjoint + within-item companion, B=500 clustered CI)...", flush=True)
     r4 = eval_osf_t7mj4(data_root)
-    for m, mv in r4.get("models", {}).items():
-        print(f"  [t7mj4] {m:36s}: {mv['metrics_test']}", flush=True)
+    for sk in ("split_A_true_item_disjoint", "split_B_within_item_participant_disjoint"):
+        sv = r4[sk]
+        print(f"  [t7mj4:{sk}] overlap={sv['stats']['item_overlap']}", flush=True)
+        for m, mv in sv["models"].items():
+            mt = mv["metrics_test"]
+            print(f"    {m:28s}: LL={mt['logloss']:.4f} {mt['ci95_user_clustered']['logloss']} | ECE={mt['ece']:.4f} | AUC={mt['auc']:.4f} {mt['ci95_user_clustered']['auc']}", flush=True)
 
     out = {
-        "protocol": "Project #2 LexiChunk L2 Sprint-2 Real Public Human L2 Evaluation (strictly causal, zero learner/future leakage)",
+        "protocol": "Project #2 LexiChunk L2 Real Public Human L2 Evaluation (External-Audit Hardened: Equal-Feature Baselines, TRUE Item-Disjoint & Within-Item t7mj4 Splits, B=500 User-Clustered Bootstrap 95% CIs, 4-Decimal Reporting)",
         "corpora": {
             "osf_75pwg_eyetracking_collocations": r1,
             "osf_renwd_collocations_ldt": r2,

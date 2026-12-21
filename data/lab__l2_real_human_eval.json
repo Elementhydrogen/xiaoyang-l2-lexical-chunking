@@ -1,56 +1,215 @@
 {
-  "protocol": "Project #2 LexiChunk L2 Sprint-2 Real Public Human L2 Evaluation (strictly causal, zero learner/future leakage)",
+  "protocol": "Project #2 LexiChunk L2 Real Public Human L2 Evaluation (External-Audit Hardened: Equal-Feature Baselines, TRUE Item-Disjoint & Within-Item t7mj4 Splits, B=500 User-Clustered Bootstrap 95% CIs, 4-Decimal Reporting)",
   "corpora": {
     "osf_75pwg_eyetracking_collocations": {
       "corpus": "OSF:75pwg L2 Collocations + Eye-Tracking (64 learners x 12 collocations)",
-      "split_protocol": "Strict 80/20 learner holdout stratified by TE (zero learner leakage)",
+      "split_protocol": "Strict 80/20 learner holdout stratified by TE; user-clustered bootstrap 95% CI (B=500)",
       "tasks": {
         "form_recognition_R_rec": {
           "stats": {
             "total_rows": 768,
-            "train_rows": 600,
+            "train_learners": 50,
+            "test_learners": 14,
             "test_rows": 168,
-            "test_acc": 0.67262
+            "test_acc": 0.6726
           },
           "models": {
             "Global-Mean": {
               "metrics_test": {
-                "logloss": 0.635974,
-                "rmse_bins": 0.272331,
-                "ece": 0.040952,
+                "logloss": 0.636,
+                "rmse_bins": 0.2723,
+                "ece": 0.041,
                 "auc": 0.5,
-                "brier": 0.22188,
-                "mae": 0.454544
+                "brier": 0.2219,
+                "mae": 0.4545,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.5508,
+                    0.7404
+                  ],
+                  "rmse_bins": [
+                    0.1664,
+                    0.3115
+                  ],
+                  "ece": [
+                    0.0052,
+                    0.2115
+                  ],
+                  "auc": [
+                    0.5,
+                    0.5
+                  ],
+                  "brier": [
+                    0.1803,
+                    0.2729
+                  ]
+                },
+                "n_clusters": 14
               }
             },
             "Freq-Only": {
               "metrics_test": {
-                "logloss": 0.631791,
-                "rmse_bins": 0.105034,
-                "ece": 0.040949,
-                "auc": 0.557442,
-                "brier": 0.220156,
-                "mae": 0.448861
+                "logloss": 0.6318,
+                "rmse_bins": 0.105,
+                "ece": 0.0409,
+                "auc": 0.5574,
+                "brier": 0.2202,
+                "mae": 0.4489,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.5406,
+                    0.7422
+                  ],
+                  "rmse_bins": [
+                    0.089,
+                    0.2335
+                  ],
+                  "ece": [
+                    0.0169,
+                    0.2115
+                  ],
+                  "auc": [
+                    0.49,
+                    0.6488
+                  ],
+                  "brier": [
+                    0.1764,
+                    0.273
+                  ]
+                },
+                "n_clusters": 14
               }
             },
             "Item-Only-EB": {
               "metrics_test": {
-                "logloss": 0.621122,
-                "rmse_bins": 0.127506,
-                "ece": 0.040951,
-                "auc": 0.591231,
-                "brier": 0.215054,
-                "mae": 0.434375
+                "logloss": 0.6211,
+                "rmse_bins": 0.1275,
+                "ece": 0.041,
+                "auc": 0.5912,
+                "brier": 0.2151,
+                "mae": 0.4344,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.5191,
+                    0.7393
+                  ],
+                  "rmse_bins": [
+                    0.0941,
+                    0.241
+                  ],
+                  "ece": [
+                    0.0356,
+                    0.2139
+                  ],
+                  "auc": [
+                    0.5388,
+                    0.7028
+                  ],
+                  "brier": [
+                    0.1677,
+                    0.2701
+                  ]
+                },
+                "n_clusters": 14
+              }
+            },
+            "EyeTRT-Only": {
+              "metrics_test": {
+                "logloss": 0.493,
+                "rmse_bins": 0.1582,
+                "ece": 0.0995,
+                "auc": 0.7414,
+                "brier": 0.1541,
+                "mae": 0.3016,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.3837,
+                    0.6412
+                  ],
+                  "rmse_bins": [
+                    0.109,
+                    0.2859
+                  ],
+                  "ece": [
+                    0.0464,
+                    0.2028
+                  ],
+                  "auc": [
+                    0.4622,
+                    0.8398
+                  ],
+                  "brier": [
+                    0.1089,
+                    0.2134
+                  ]
+                },
+                "n_clusters": 14
+              }
+            },
+            "Item-EB+EyeTRT": {
+              "metrics_test": {
+                "logloss": 0.471,
+                "rmse_bins": 0.1037,
+                "ece": 0.0921,
+                "auc": 0.8475,
+                "brier": 0.1451,
+                "mae": 0.2795,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.3486,
+                    0.6359
+                  ],
+                  "rmse_bins": [
+                    0.0776,
+                    0.2477
+                  ],
+                  "ece": [
+                    0.0597,
+                    0.1971
+                  ],
+                  "auc": [
+                    0.7205,
+                    0.9156
+                  ],
+                  "brier": [
+                    0.1016,
+                    0.2041
+                  ]
+                },
+                "n_clusters": 14
               }
             },
             "Xiaoyang-L2-Observable-Base": {
               "metrics_test": {
-                "logloss": 0.505251,
-                "rmse_bins": 0.139087,
-                "ece": 0.093971,
-                "auc": 0.781657,
-                "brier": 0.167923,
-                "mae": 0.348256
+                "logloss": 0.5053,
+                "rmse_bins": 0.1391,
+                "ece": 0.094,
+                "auc": 0.7817,
+                "brier": 0.1679,
+                "mae": 0.3483,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.4079,
+                    0.6195
+                  ],
+                  "rmse_bins": [
+                    0.1091,
+                    0.2655
+                  ],
+                  "ece": [
+                    0.0612,
+                    0.2027
+                  ],
+                  "auc": [
+                    0.6732,
+                    0.8755
+                  ],
+                  "brier": [
+                    0.1258,
+                    0.2176
+                  ]
+                },
+                "n_clusters": 14
               },
               "gate_info": {
                 "gate_active": false,
@@ -60,84 +219,259 @@
             },
             "Xiaoyang-L2-Observable+EyeTRT": {
               "metrics_test": {
-                "logloss": 0.409391,
-                "rmse_bins": 0.088656,
-                "ece": 0.054038,
-                "auc": 0.879807,
-                "brier": 0.126825,
-                "mae": 0.248773
+                "logloss": 0.4094,
+                "rmse_bins": 0.0887,
+                "ece": 0.054,
+                "auc": 0.8798,
+                "brier": 0.1268,
+                "mae": 0.2488,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.291,
+                    0.547
+                  ],
+                  "rmse_bins": [
+                    0.0578,
+                    0.2156
+                  ],
+                  "ece": [
+                    0.042,
+                    0.1509
+                  ],
+                  "auc": [
+                    0.7663,
+                    0.9423
+                  ],
+                  "brier": [
+                    0.0847,
+                    0.1797
+                  ]
+                },
+                "n_clusters": 14
               },
               "gate_info": {
                 "gate_active": false,
                 "n_train": 600,
                 "selected_gamma": 0.0
               },
-              "trt_weight": 1.53251
+              "trt_weight": 1.5325
             }
           },
           "deltas": {
-            "xy_trt_minus_item_only": {
-              "logloss": -0.211731,
-              "rmse_bins": -0.03885,
-              "ece": 0.013087,
-              "auc": 0.288576,
-              "brier": -0.088229
-            },
-            "eye_trt_gain_over_base": {
-              "logloss": -0.09586,
-              "rmse_bins": -0.050431,
-              "ece": -0.039933,
-              "auc": 0.09815,
-              "brier": -0.041098
+            "xy_trt_minus_item_eb_plus_eyetrt": {
+              "logloss": -0.0616,
+              "rmse_bins": -0.015,
+              "ece": -0.0381,
+              "auc": 0.0323,
+              "brier": -0.0183
             }
           }
         },
         "form_recall_R_prod": {
           "stats": {
             "total_rows": 768,
-            "train_rows": 600,
+            "train_learners": 50,
+            "test_learners": 14,
             "test_rows": 168,
-            "test_acc": 0.50595
+            "test_acc": 0.506
           },
           "models": {
             "Global-Mean": {
               "metrics_test": {
-                "logloss": 0.704212,
-                "rmse_bins": 0.307561,
-                "ece": 0.074286,
+                "logloss": 0.7042,
+                "rmse_bins": 0.3076,
+                "ece": 0.0743,
                 "auc": 0.5,
-                "brier": 0.255483,
-                "mae": 0.500813
+                "brier": 0.2555,
+                "mae": 0.5008,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.6518,
+                    0.7517
+                  ],
+                  "rmse_bins": [
+                    0.1811,
+                    0.3309
+                  ],
+                  "ece": [
+                    0.0088,
+                    0.2469
+                  ],
+                  "auc": [
+                    0.5,
+                    0.5
+                  ],
+                  "brier": [
+                    0.2295,
+                    0.2791
+                  ]
+                },
+                "n_clusters": 14
               }
             },
             "Freq-Only": {
               "metrics_test": {
-                "logloss": 0.697272,
-                "rmse_bins": 0.138458,
-                "ece": 0.074285,
-                "auc": 0.568462,
-                "brier": 0.251924,
-                "mae": 0.494517
+                "logloss": 0.6973,
+                "rmse_bins": 0.1385,
+                "ece": 0.0743,
+                "auc": 0.5685,
+                "brier": 0.2519,
+                "mae": 0.4945,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.6465,
+                    0.7439
+                  ],
+                  "rmse_bins": [
+                    0.0882,
+                    0.2968
+                  ],
+                  "ece": [
+                    0.0207,
+                    0.2469
+                  ],
+                  "auc": [
+                    0.5288,
+                    0.6249
+                  ],
+                  "brier": [
+                    0.227,
+                    0.2748
+                  ]
+                },
+                "n_clusters": 14
               }
             },
             "Item-Only-EB": {
               "metrics_test": {
-                "logloss": 0.658728,
-                "rmse_bins": 0.110432,
-                "ece": 0.074294,
-                "auc": 0.670659,
-                "brier": 0.23262,
-                "mae": 0.446936
+                "logloss": 0.6587,
+                "rmse_bins": 0.1104,
+                "ece": 0.0743,
+                "auc": 0.6707,
+                "brier": 0.2326,
+                "mae": 0.4469,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.611,
+                    0.7225
+                  ],
+                  "rmse_bins": [
+                    0.071,
+                    0.2704
+                  ],
+                  "ece": [
+                    0.0332,
+                    0.2469
+                  ],
+                  "auc": [
+                    0.5954,
+                    0.766
+                  ],
+                  "brier": [
+                    0.2129,
+                    0.2589
+                  ]
+                },
+                "n_clusters": 14
+              }
+            },
+            "EyeTRT-Only": {
+              "metrics_test": {
+                "logloss": 0.5927,
+                "rmse_bins": 0.2033,
+                "ece": 0.1295,
+                "auc": 0.6702,
+                "brier": 0.2028,
+                "mae": 0.3881,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.3732,
+                    0.8445
+                  ],
+                  "rmse_bins": [
+                    0.1768,
+                    0.3371
+                  ],
+                  "ece": [
+                    0.0797,
+                    0.2387
+                  ],
+                  "auc": [
+                    0.4058,
+                    0.8483
+                  ],
+                  "brier": [
+                    0.123,
+                    0.2894
+                  ]
+                },
+                "n_clusters": 14
+              }
+            },
+            "Item-EB+EyeTRT": {
+              "metrics_test": {
+                "logloss": 0.5247,
+                "rmse_bins": 0.1318,
+                "ece": 0.1243,
+                "auc": 0.8543,
+                "brier": 0.1588,
+                "mae": 0.309,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.2971,
+                    0.8394
+                  ],
+                  "rmse_bins": [
+                    0.0995,
+                    0.2748
+                  ],
+                  "ece": [
+                    0.0861,
+                    0.2404
+                  ],
+                  "auc": [
+                    0.7257,
+                    0.9591
+                  ],
+                  "brier": [
+                    0.0888,
+                    0.2457
+                  ]
+                },
+                "n_clusters": 14
               }
             },
             "Xiaoyang-L2-Observable-Base": {
               "metrics_test": {
-                "logloss": 0.54514,
-                "rmse_bins": 0.113498,
-                "ece": 0.09324,
-                "auc": 0.793125,
-                "brier": 0.185087,
-                "mae": 0.375733
+                "logloss": 0.5451,
+                "rmse_bins": 0.1135,
+                "ece": 0.0932,
+                "auc": 0.7931,
+                "brier": 0.1851,
+                "mae": 0.3757,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.4867,
+                    0.5958
+                  ],
+                  "rmse_bins": [
+                    0.0894,
+                    0.2384
+                  ],
+                  "ece": [
+                    0.0765,
+                    0.2095
+                  ],
+                  "auc": [
+                    0.7396,
+                    0.8534
+                  ],
+                  "brier": [
+                    0.1607,
+                    0.2065
+                  ]
+                },
+                "n_clusters": 14
               },
               "gate_info": {
                 "gate_active": false,
@@ -147,35 +481,51 @@
             },
             "Xiaoyang-L2-Observable+EyeTRT": {
               "metrics_test": {
-                "logloss": 0.47168,
-                "rmse_bins": 0.108232,
-                "ece": 0.078903,
-                "auc": 0.875549,
-                "brier": 0.143349,
-                "mae": 0.285168
+                "logloss": 0.4717,
+                "rmse_bins": 0.1082,
+                "ece": 0.0789,
+                "auc": 0.8755,
+                "brier": 0.1433,
+                "mae": 0.2852,
+                "ci95_user_clustered": {
+                  "logloss": [
+                    0.2757,
+                    0.7368
+                  ],
+                  "rmse_bins": [
+                    0.0722,
+                    0.229
+                  ],
+                  "ece": [
+                    0.0601,
+                    0.2001
+                  ],
+                  "auc": [
+                    0.7616,
+                    0.9618
+                  ],
+                  "brier": [
+                    0.0812,
+                    0.2196
+                  ]
+                },
+                "n_clusters": 14
               },
               "gate_info": {
                 "gate_active": false,
                 "n_train": 600,
                 "selected_gamma": 0.0
               },
-              "trt_weight": 1.52145
+              "trt_weight": 1.5215
             }
           },
           "deltas": {
-            "xy_trt_minus_item_only": {
-              "logloss": -0.187048,
-              "rmse_bins": -0.0022,
-              "ece": 0.004609,
-              "auc": 0.20489,
-              "brier": -0.089271
-            },
-            "eye_trt_gain_over_base": {
-              "logloss": -0.07346,
-              "rmse_bins": -0.005266,
-              "ece": -0.014337,
-              "auc": 0.082424,
-              "brier": -0.041738
+            "xy_trt_minus_item_eb_plus_eyetrt": {
+              "logloss": -0.053,
+              "rmse_bins": -0.0236,
+              "ece": -0.0454,
+              "auc": 0.0212,
+              "brier": -0.0155
             }
           }
         }
@@ -183,99 +533,273 @@
     },
     "osf_renwd_collocations_ldt": {
       "corpus": "OSF:renwd L2 Collocations Form Recall (36 learners x 15 collocations = 540 trials)",
-      "split_protocol": "Strict 80/20 learner holdout stratified by Condition (zero learner leakage)",
+      "split_protocol": "Strict 80/20 learner holdout stratified by Condition; user-clustered bootstrap 95% CI (B=500)",
       "stats": {
         "total_rows": 540,
-        "train_rows": 420,
+        "train_learners": 28,
+        "test_learners": 8,
         "test_rows": 120,
-        "test_form_recall_acc": 0.45833,
-        "test_form_recog_acc": 0.71667,
+        "test_form_recall_acc": 0.4583,
         "empirical_L2_04_gap_pp": 27.04
       },
       "models": {
         "Global-Mean": {
           "metrics_test": {
-            "logloss": 0.689811,
-            "rmse_bins": 0.252763,
-            "ece": 0.008333,
+            "logloss": 0.6898,
+            "rmse_bins": 0.2528,
+            "ece": 0.0083,
             "auc": 0.5,
-            "brier": 0.248333,
-            "mae": 0.497222
+            "brier": 0.2483,
+            "mae": 0.4972,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.6653,
+                0.7126
+              ],
+              "rmse_bins": [
+                0.1472,
+                0.3153
+              ],
+              "ece": [
+                0.0,
+                0.2
+              ],
+              "auc": [
+                0.5,
+                0.5
+              ],
+              "brier": [
+                0.2361,
+                0.2597
+              ]
+            },
+            "n_clusters": 8
           }
         },
         "Item-Only-EB": {
           "metrics_test": {
-            "logloss": 0.652876,
-            "rmse_bins": 0.077323,
-            "ece": 0.023003,
-            "auc": 0.658881,
-            "brier": 0.230401,
-            "mae": 0.46254
+            "logloss": 0.6529,
+            "rmse_bins": 0.0773,
+            "ece": 0.023,
+            "auc": 0.6589,
+            "brier": 0.2304,
+            "mae": 0.4625,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.6066,
+                0.7042
+              ],
+              "rmse_bins": [
+                0.0795,
+                0.2554
+              ],
+              "ece": [
+                0.0258,
+                0.2
+              ],
+              "auc": [
+                0.5642,
+                0.7608
+              ],
+              "brier": [
+                0.2085,
+                0.2548
+              ]
+            },
+            "n_clusters": 8
           }
         },
         "Condition-Only": {
           "metrics_test": {
-            "logloss": 0.659651,
-            "rmse_bins": 0.182589,
-            "ece": 0.090291,
-            "auc": 0.638462,
-            "brier": 0.233339,
-            "mae": 0.478701
+            "logloss": 0.6597,
+            "rmse_bins": 0.1826,
+            "ece": 0.0903,
+            "auc": 0.6385,
+            "brier": 0.2333,
+            "mae": 0.4787,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.6147,
+                0.7009
+              ],
+              "rmse_bins": [
+                0.1163,
+                0.282
+              ],
+              "ece": [
+                0.0317,
+                0.2483
+              ],
+              "auc": [
+                0.5253,
+                0.7304
+              ],
+              "brier": [
+                0.211,
+                0.2538
+              ]
+            },
+            "n_clusters": 8
+          }
+        },
+        "FormRec-Only": {
+          "metrics_test": {
+            "logloss": 0.5475,
+            "rmse_bins": 0.0762,
+            "ece": 0.0367,
+            "auc": 0.728,
+            "brier": 0.1867,
+            "mae": 0.3899,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.425,
+                0.644
+              ],
+              "rmse_bins": [
+                0.0686,
+                0.1743
+              ],
+              "ece": [
+                0.0148,
+                0.1174
+              ],
+              "auc": [
+                0.5946,
+                0.8307
+              ],
+              "brier": [
+                0.138,
+                0.2248
+              ]
+            },
+            "n_clusters": 8
+          }
+        },
+        "Item-EB+FormRec": {
+          "metrics_test": {
+            "logloss": 0.5252,
+            "rmse_bins": 0.0487,
+            "ece": 0.0382,
+            "auc": 0.8071,
+            "brier": 0.1762,
+            "mae": 0.3631,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.4016,
+                0.6294
+              ],
+              "rmse_bins": [
+                0.0718,
+                0.2036
+              ],
+              "ece": [
+                0.0389,
+                0.1455
+              ],
+              "auc": [
+                0.6992,
+                0.8937
+              ],
+              "brier": [
+                0.1276,
+                0.2181
+              ]
+            },
+            "n_clusters": 8
           }
         },
         "Xiaoyang-L2-Observable-PreTest": {
           "metrics_test": {
-            "logloss": 0.71054,
-            "rmse_bins": 0.155933,
-            "ece": 0.101547,
-            "auc": 0.56014,
-            "brier": 0.256795,
-            "mae": 0.479257
+            "logloss": 0.7105,
+            "rmse_bins": 0.1559,
+            "ece": 0.1015,
+            "auc": 0.5601,
+            "brier": 0.2568,
+            "mae": 0.4793,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.6377,
+                0.7893
+              ],
+              "rmse_bins": [
+                0.0954,
+                0.3189
+              ],
+              "ece": [
+                0.0606,
+                0.2512
+              ],
+              "auc": [
+                0.4416,
+                0.7423
+              ],
+              "brier": [
+                0.2234,
+                0.2919
+              ]
+            },
+            "n_clusters": 8
           },
           "gate_info": {
             "gate_active": true,
             "n_train": 420,
             "selected_gamma": 0.0,
-            "best_inner_cv_logloss": 0.623619
+            "best_inner_cv_logloss": 0.6236
           }
         },
         "Xiaoyang-L2-Observable+FormRecBridge": {
           "metrics_test": {
-            "logloss": 0.561682,
-            "rmse_bins": 0.088156,
-            "ece": 0.071469,
-            "auc": 0.783776,
-            "brier": 0.189655,
-            "mae": 0.383658
+            "logloss": 0.5617,
+            "rmse_bins": 0.0882,
+            "ece": 0.0715,
+            "auc": 0.7838,
+            "brier": 0.1897,
+            "mae": 0.3837,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.441,
+                0.6677
+              ],
+              "rmse_bins": [
+                0.0851,
+                0.2315
+              ],
+              "ece": [
+                0.0531,
+                0.1802
+              ],
+              "auc": [
+                0.693,
+                0.8824
+              ],
+              "brier": [
+                0.139,
+                0.2309
+              ]
+            },
+            "n_clusters": 8
           },
           "gate_info": {
             "gate_active": true,
             "n_train": 420,
             "selected_gamma": 0.0,
-            "best_inner_cv_logloss": 0.487523
+            "best_inner_cv_logloss": 0.4875
           }
         }
       },
       "deltas": {
-        "xy_pretest_minus_item_only": {
-          "logloss": 0.057664,
-          "rmse_bins": 0.07861,
-          "ece": 0.078544,
-          "auc": -0.098741,
-          "brier": 0.026394
-        },
-        "formrec_bridge_gain_over_pretest": {
-          "logloss": -0.148858,
-          "rmse_bins": -0.067777,
-          "ece": -0.030078,
-          "auc": 0.223636,
-          "brier": -0.06714
+        "xy_bridge_minus_item_eb_plus_formrec": {
+          "logloss": 0.0365,
+          "rmse_bins": 0.0395,
+          "ece": 0.0333,
+          "auc": -0.0233,
+          "brier": 0.0135
         }
       }
     },
     "dv_nxej0z_chinese_mwe_wm": {
       "corpus": "DV:NXEJ0Z (2025) L2 Chinese Chunk Formation & Working Memory",
-      "small_n_boundary_note": "Exp.02 has N=20 longitudinal learners (T1..T4); evaluated via strict 5-fold out-of-fold subject CV predicting DualT4 strictly from T1..T3.",
+      "small_n_boundary_note": "Exp.02 has N=20 longitudinal learners (T1..T4); strict 5-fold OOF subject CV with user-clustered bootstrap 95% CI (B=500).",
       "exp1_empirical_L2_01": {
         "learner_single_mwe": 0.7473,
         "learner_dual_mwe": 0.5682,
@@ -286,124 +810,508 @@
       "exp2_longitudinal_models": {
         "Global-Mean": {
           "metrics_oof_cv5": {
-            "logloss": 0.391677,
-            "rmse_bins": 0.053192,
+            "logloss": 0.3917,
+            "rmse_bins": 0.0532,
             "ece": 0.0,
-            "auc": 0.398754,
-            "brier": 0.114439,
-            "mae": 0.07636
+            "auc": 0.3988,
+            "brier": 0.1144,
+            "mae": 0.0764,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.3254,
+                0.4585
+              ],
+              "rmse_bins": [
+                0.0317,
+                0.0861
+              ],
+              "ece": [
+                0.0008,
+                0.0427
+              ],
+              "auc": [
+                0.3084,
+                0.4876
+              ],
+              "brier": [
+                0.0886,
+                0.1404
+              ]
+            },
+            "n_clusters": 20
           }
         },
         "Last-Step-Persistence (DualT3)": {
           "metrics_oof_cv5": {
-            "logloss": 0.386641,
-            "rmse_bins": 0.085645,
-            "ece": 0.080783,
-            "auc": 0.665939,
-            "brier": 0.116263,
-            "mae": 0.080783
+            "logloss": 0.3866,
+            "rmse_bins": 0.0856,
+            "ece": 0.0808,
+            "auc": 0.6659,
+            "brier": 0.1163,
+            "mae": 0.0808,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.3175,
+                0.4542
+              ],
+              "rmse_bins": [
+                0.064,
+                0.119
+              ],
+              "ece": [
+                0.0584,
+                0.1063
+              ],
+              "auc": [
+                0.5865,
+                0.7348
+              ],
+              "brier": [
+                0.0897,
+                0.1429
+              ]
+            },
+            "n_clusters": 20
           }
         },
         "Single-Task-Only (T1..T3)": {
           "metrics_oof_cv5": {
-            "logloss": 0.372044,
-            "rmse_bins": 0.038716,
-            "ece": 3.6e-05,
-            "auc": 0.638798,
-            "brier": 0.110317,
-            "mae": 0.044885
+            "logloss": 0.372,
+            "rmse_bins": 0.0387,
+            "ece": 0.0,
+            "auc": 0.6388,
+            "brier": 0.1103,
+            "mae": 0.0449,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.3052,
+                0.4397
+              ],
+              "rmse_bins": [
+                0.0216,
+                0.0658
+              ],
+              "ece": [
+                0.0004,
+                0.0303
+              ],
+              "auc": [
+                0.5487,
+                0.7059
+              ],
+              "brier": [
+                0.0846,
+                0.136
+              ]
+            },
+            "n_clusters": 20
           }
         },
         "Xiaoyang-L2-Observable": {
           "metrics_oof_cv5": {
-            "logloss": 0.369248,
-            "rmse_bins": 0.017136,
-            "ece": 0.004102,
-            "auc": 0.661317,
-            "brier": 0.109715,
-            "mae": 0.041192
+            "logloss": 0.3692,
+            "rmse_bins": 0.0171,
+            "ece": 0.0041,
+            "auc": 0.6613,
+            "brier": 0.1097,
+            "mae": 0.0412,
+            "ci95_user_clustered": {
+              "logloss": [
+                0.2999,
+                0.4373
+              ],
+              "rmse_bins": [
+                0.0151,
+                0.0517
+              ],
+              "ece": [
+                0.0008,
+                0.0295
+              ],
+              "auc": [
+                0.5892,
+                0.7251
+              ],
+              "brier": [
+                0.0836,
+                0.1351
+              ]
+            },
+            "n_clusters": 20
           }
         }
       }
     },
     "osf_t7mj4_chinese_mwe_115k": {
       "corpus": "OSF:t7mj4 Chinese 3-Char MWEs (115,164 trials, 42 participants x 2,742 MWEs)",
-      "split_protocol": "Strictly causal chronological 80/20 trial_index split per participant (zero leakage)",
-      "stats": {
-        "total_trials": 115164,
-        "participants": 42,
-        "train_trials": 92106,
-        "test_trials": 23058,
-        "test_acc": 0.94232,
-        "temporal_leakage_violations": 0
-      },
-      "models": {
-        "Global-Mean": {
-          "metrics_test": {
-            "logloss": 0.220682,
-            "rmse_bins": 0.013265,
-            "ece": 0.003873,
-            "auc": 0.5,
-            "brier": 0.054369,
-            "mae": 0.105281
-          }
+      "norm_leakage_audit": "External psycholinguistic norms (ccl_fre, MI_CCL, familiarity, transparency, ambiguity) come from independent corpus/norming ratings (NEVER trial acc_count/Mean_RT_ms) and are standardized strictly on the train split. Trial-based Item-EB is recomputed strictly on train.",
+      "split_A_true_item_disjoint": {
+        "split_label": "TRUE Item-Disjoint 80/20 (asserted 0 item overlap; independent external norms standardized on train only)",
+        "stats": {
+          "train_trials": 92106,
+          "test_trials": 23058,
+          "train_unique_items": 2193,
+          "test_unique_items": 549,
+          "item_overlap": 0,
+          "test_acc": 0.9448
         },
-        "Freq-Only": {
-          "metrics_test": {
-            "logloss": 0.21062,
-            "rmse_bins": 0.01625,
-            "ece": 0.006257,
-            "auc": 0.671132,
-            "brier": 0.053058,
-            "mae": 0.102061
-          }
-        },
-        "Item-Only-EB": {
-          "metrics_test": {
-            "logloss": 0.223273,
-            "rmse_bins": 0.020146,
-            "ece": 0.01565,
-            "auc": 0.5,
-            "brier": 0.054598,
-            "mae": 0.094863
-          }
-        },
-        "Xiaoyang-L2-Observable": {
-          "metrics_test": {
-            "logloss": 0.172864,
-            "rmse_bins": 0.005936,
-            "ece": 0.002437,
-            "auc": 0.831346,
-            "brier": 0.045963,
-            "mae": 0.091673
+        "models": {
+          "Global-Mean": {
+            "metrics_test": {
+              "logloss": 0.2135,
+              "rmse_bins": 0.0104,
+              "ece": 0.0007,
+              "auc": 0.5,
+              "brier": 0.0521,
+              "mae": 0.1036,
+              "ci95_user_clustered": {
+                "logloss": [
+                  0.1938,
+                  0.2387
+                ],
+                "rmse_bins": [
+                  0.0092,
+                  0.0189
+                ],
+                "ece": [
+                  0.0002,
+                  0.0097
+                ],
+                "auc": [
+                  0.5,
+                  0.5
+                ],
+                "brier": [
+                  0.046,
+                  0.06
+                ]
+              },
+              "n_clusters": 42
+            }
           },
-          "gate_info": {
-            "gate_active": false,
-            "n_train": 92106,
-            "selected_gamma": 0.0
+          "Freq-Only": {
+            "metrics_test": {
+              "logloss": 0.2043,
+              "rmse_bins": 0.0129,
+              "ece": 0.0034,
+              "auc": 0.6635,
+              "brier": 0.0511,
+              "mae": 0.1011,
+              "ci95_user_clustered": {
+                "logloss": [
+                  0.1857,
+                  0.2277
+                ],
+                "rmse_bins": [
+                  0.0107,
+                  0.0193
+                ],
+                "ece": [
+                  0.0021,
+                  0.0103
+                ],
+                "auc": [
+                  0.6478,
+                  0.6772
+                ],
+                "brier": [
+                  0.0452,
+                  0.0586
+                ]
+              },
+              "n_clusters": 42
+            }
           },
-          "params": {
-            "intercept": 3.45042,
-            "user_eb": 1.02353,
-            "prior_user_rt": 0.02031,
-            "ccl_fre": 0.13887,
-            "MI_CCL": -0.22876,
-            "familiarity": 1.02829,
-            "transparency": 0.26979,
-            "ambiguity": -0.2024
+          "Item-Only-EB": {
+            "metrics_test": {
+              "logloss": 0.2152,
+              "rmse_bins": 0.0163,
+              "ece": 0.0125,
+              "auc": 0.5,
+              "brier": 0.0523,
+              "mae": 0.0931,
+              "ci95_user_clustered": {
+                "logloss": [
+                  0.1938,
+                  0.2427
+                ],
+                "rmse_bins": [
+                  0.0116,
+                  0.0263
+                ],
+                "ece": [
+                  0.0057,
+                  0.0214
+                ],
+                "auc": [
+                  0.5,
+                  0.5
+                ],
+                "brier": [
+                  0.046,
+                  0.0604
+                ]
+              },
+              "n_clusters": 42
+            }
+          },
+          "External-Norms-Only": {
+            "metrics_test": {
+              "logloss": 0.174,
+              "rmse_bins": 0.0092,
+              "ece": 0.0058,
+              "auc": 0.8046,
+              "brier": 0.0452,
+              "mae": 0.0896,
+              "ci95_user_clustered": {
+                "logloss": [
+                  0.1577,
+                  0.1958
+                ],
+                "rmse_bins": [
+                  0.0078,
+                  0.0187
+                ],
+                "ece": [
+                  0.005,
+                  0.0113
+                ],
+                "auc": [
+                  0.7859,
+                  0.8222
+                ],
+                "brier": [
+                  0.0403,
+                  0.0518
+                ]
+              },
+              "n_clusters": 42
+            }
+          },
+          "Xiaoyang-L2-Observable": {
+            "metrics_test": {
+              "logloss": 0.168,
+              "rmse_bins": 0.0054,
+              "ece": 0.0046,
+              "auc": 0.8236,
+              "brier": 0.0439,
+              "mae": 0.0871,
+              "ci95_user_clustered": {
+                "logloss": [
+                  0.1525,
+                  0.1874
+                ],
+                "rmse_bins": [
+                  0.0043,
+                  0.0117
+                ],
+                "ece": [
+                  0.003,
+                  0.0088
+                ],
+                "auc": [
+                  0.8021,
+                  0.8404
+                ],
+                "brier": [
+                  0.0393,
+                  0.05
+                ]
+              },
+              "n_clusters": 42
+            },
+            "gate_info": {
+              "gate_active": false,
+              "n_train": 92106,
+              "selected_gamma": 0.0
+            }
           }
         }
       },
-      "deltas": {
-        "xy_minus_item_only": {
-          "logloss": -0.050409,
-          "rmse_bins": -0.01421,
-          "ece": -0.013213,
-          "auc": 0.331346,
-          "brier": -0.008635
+      "split_B_within_item_participant_disjoint": {
+        "split_label": "Companion Within-Item / Participant-Disjoint 80/20 (100% item overlap; verifies non-trivial Item-Only-EB AUC >> 0.50)",
+        "stats": {
+          "train_trials": 90486,
+          "test_trials": 24678,
+          "train_unique_items": 2742,
+          "test_unique_items": 2742,
+          "item_overlap": 2742,
+          "test_acc": 0.9448
+        },
+        "models": {
+          "Global-Mean": {
+            "metrics_test": {
+              "logloss": 0.2135,
+              "rmse_bins": 0.0165,
+              "ece": 0.0008,
+              "auc": 0.5,
+              "brier": 0.0521,
+              "mae": 0.1036,
+              "ci95_user_clustered": {
+                "logloss": [
+                  0.168,
+                  0.2601
+                ],
+                "rmse_bins": [
+                  0.0131,
+                  0.0248
+                ],
+                "ece": [
+                  0.0003,
+                  0.0185
+                ],
+                "auc": [
+                  0.5,
+                  0.5
+                ],
+                "brier": [
+                  0.0379,
+                  0.0667
+                ]
+              },
+              "n_clusters": 9
+            }
+          },
+          "Freq-Only": {
+            "metrics_test": {
+              "logloss": 0.2011,
+              "rmse_bins": 0.0121,
+              "ece": 0.0054,
+              "auc": 0.6872,
+              "brier": 0.0506,
+              "mae": 0.1008,
+              "ci95_user_clustered": {
+                "logloss": [
+                  0.159,
+                  0.2426
+                ],
+                "rmse_bins": [
+                  0.0107,
+                  0.0271
+                ],
+                "ece": [
+                  0.0037,
+                  0.0185
+                ],
+                "auc": [
+                  0.6673,
+                  0.7093
+                ],
+                "brier": [
+                  0.0371,
+                  0.0641
+                ]
+              },
+              "n_clusters": 9
+            }
+          },
+          "Item-Only-EB": {
+            "metrics_test": {
+              "logloss": 0.1678,
+              "rmse_bins": 0.0143,
+              "ece": 0.0077,
+              "auc": 0.8138,
+              "brier": 0.0431,
+              "mae": 0.082,
+              "ci95_user_clustered": {
+                "logloss": [
+                  0.132,
+                  0.2045
+                ],
+                "rmse_bins": [
+                  0.0086,
+                  0.0363
+                ],
+                "ece": [
+                  0.0051,
+                  0.02
+                ],
+                "auc": [
+                  0.7846,
+                  0.845
+                ],
+                "brier": [
+                  0.033,
+                  0.0536
+                ]
+              },
+              "n_clusters": 9
+            }
+          },
+          "External-Norms-Only": {
+            "metrics_test": {
+              "logloss": 0.172,
+              "rmse_bins": 0.0085,
+              "ece": 0.0064,
+              "auc": 0.8157,
+              "brier": 0.045,
+              "mae": 0.0893,
+              "ci95_user_clustered": {
+                "logloss": [
+                  0.1361,
+                  0.2066
+                ],
+                "rmse_bins": [
+                  0.0079,
+                  0.0302
+                ],
+                "ece": [
+                  0.0058,
+                  0.0188
+                ],
+                "auc": [
+                  0.787,
+                  0.8496
+                ],
+                "brier": [
+                  0.0336,
+                  0.0564
+                ]
+              },
+              "n_clusters": 9
+            }
+          },
+          "Xiaoyang-L2-Observable": {
+            "metrics_test": {
+              "logloss": 0.1624,
+              "rmse_bins": 0.0145,
+              "ece": 0.0086,
+              "auc": 0.8369,
+              "brier": 0.042,
+              "mae": 0.0791,
+              "ci95_user_clustered": {
+                "logloss": [
+                  0.1243,
+                  0.2003
+                ],
+                "rmse_bins": [
+                  0.0058,
+                  0.0265
+                ],
+                "ece": [
+                  0.0051,
+                  0.0147
+                ],
+                "auc": [
+                  0.8015,
+                  0.869
+                ],
+                "brier": [
+                  0.031,
+                  0.0528
+                ]
+              },
+              "n_clusters": 9
+            },
+            "gate_info": {
+              "gate_active": false,
+              "n_train": 90486,
+              "selected_gamma": 0.0
+            }
+          }
         }
       }
     }
   },
-  "runtime_sec": 3.9
+  "runtime_sec": 40.32
 }
