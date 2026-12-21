@@ -5,7 +5,7 @@
     "scipy": "scipy.optimize.brentq"
   },
   "status": "ALL_PASS",
-  "runtime_sec": 0.014,
+  "runtime_sec": 0.023,
   "theorem_1_optimal_chunk_length": {
     "K_wm_nominal": 4,
     "t_base_sec": 4.5,
