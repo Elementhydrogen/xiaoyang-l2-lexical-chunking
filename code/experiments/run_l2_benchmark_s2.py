@@ -1,4 +1,6 @@
-"""Project #2 (LexiChunk L2) Sprint-2 Iso-Time Benchmark Runner (M=15, pure stdlib).
+"""Historical replay. Legacy sampling and nominal time budget.
+
+Project #2 (LexiChunk L2) Sprint-2 Iso-Time Benchmark Runner (M=15, pure stdlib).
 
 Implements approved Sprint-2 upgrades (`#104 [APPROVED]` with mandatory C1-C4):
   1. MUPS-Router (Marginal Utility Per Billed Second over 4D observable deficit
@@ -14,7 +16,7 @@ Implements approved Sprint-2 upgrades (`#104 [APPROVED]` with mandatory C1-C4):
      vs Xiaoyang-L2-v2 (full, +0.8s slot tax billed) vs Xiaoyang-L2-v2-ZeroSlotTax
      vs Xiaoyang-L2-v2-Ncap180, compared against Sprint-1 baselines, L2-P1..P5,
      Xiaoyang-L2-Core, and all 3 anti-cheat negative controls.
-  4. C4 Exact Oracle-Saturated Physical Ceiling on unmodified bilingual_world.py.
+  4. C4 Exact Oracle-Saturated Physical Ceiling using the original sleep model.
   5. Equal-time 6.0h distributed sensitivity slice (360s/d x 60d + 30d blackout).
 
 Output:
@@ -384,12 +386,12 @@ class XiaoyangL2V2Policy(_BaseL2FSRS6Policy):
             st.due_day = t_days + ivl
 
 
-def compute_exact_physical_ceiling(seeds: list[int]) -> dict[str, dict[str, float]]:
-    """C4: Measure exact oracle-saturated physical ceiling on unmodified bilingual_world.py."""
+def compute_exact_physical_ceiling(seeds: list[int], *, legacy_double_decay: bool = True) -> dict[str, dict[str, float]]:
+    """C4: Measure exact oracle-saturated physical ceiling using the original sleep model."""
     d60_list: list[dict[str, float]] = []
     d90_list: list[dict[str, float]] = []
     for s in seeds:
-        w = BilingualChunkWorld(seed=s)
+        w = BilingualChunkWorld(seed=s, legacy_double_decay=legacy_double_decay)
         for it in w.items.values():
             it.h_rec = 1.60
             it.c_rec = 1.40
@@ -432,7 +434,7 @@ def _policy_factories_s2(train_days: int = 30) -> list[tuple[str, Callable[[], _
 
 def _run_episode_s2(args: tuple[str, int, int, int, float]) -> dict[str, Any]:
     pname, seed, train_days, total_days, daily_budget = args
-    world = BilingualChunkWorld(seed=seed)
+    world = BilingualChunkWorld(seed=seed, legacy_double_decay=True)
     policy = dict(_policy_factories_s2(train_days=train_days))[pname]()
     policy.reset(
         item_ids=world.item_ids,
@@ -544,6 +546,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Project #2 Sprint-2 L2 Benchmark (Xiaoyang-L2-v2)")
     parser.add_argument("--output-json", type=str, default=str(_REPO_ROOT / "data" / "lab__l2_benchmark_s2.json"))
     args = parser.parse_args()
+    print("Historical replay: legacy double decay and nominal daily budget.")
 
     t0 = time.time()
     seeds = list(range(101, 116))  # M=15
@@ -585,7 +588,7 @@ def main() -> None:
 
     out = {
         "config": {
-            "protocol": "Project #2 LexiChunk L2 Sprint-2 Strict Iso-Time Benchmark (6.0h, unmodified bilingual_world.py)",
+            "protocol": "Historical Sprint-2 replay: legacy double decay, nominal 720s/day (overruns possible)",
             "conditions_enforced": ["C1 (+0.8s direct slot tax billed & 0s side-by-side)", "C2 (MUPS-Only no freeze vs Deck+Horizon-Only)", "C3 (ASP upper guard d_calq<=0.70)", "C4 (exact physical ceiling reported)"],
             "seeds": seeds,
             "single_mode_baselines_horizon_freeze": False,

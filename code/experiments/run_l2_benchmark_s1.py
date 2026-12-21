@@ -1,7 +1,9 @@
-"""Sprint-1 Iso-Time-Budget L2 Chunking Benchmark Runner (M=15 seeds, pure stdlib).
+"""Historical replay. Legacy sampling and nominal time budget.
+
+Sprint-1 Iso-Time-Budget L2 Chunking Benchmark Runner (M=15 seeds, pure stdlib).
 
 Evaluates 12 policies on BilingualChunkWorld (180 framed L2 words/collocations +
-60 opaque idioms = 240 units; 6.0h strict iso-time budget = 720s/day x 30 days,
+60 opaque idioms = 240 units; 6.0h nominal budget = 720s/day x 30 days,
 zero study Days 30->90; 100% reading/production/rest time billing; strictly
 sanitized L2PublicObservation with zero latent state leakage):
 
@@ -529,7 +531,7 @@ def _policy_factories() -> list[tuple[str, Callable[[], _BaseL2FSRS6Policy]]]:
 
 def _run_episode(args: tuple[str, int, int, int, float]) -> dict[str, Any]:
     pname, seed, train_days, total_days, daily_budget = args
-    world = BilingualChunkWorld(seed=seed)
+    world = BilingualChunkWorld(seed=seed, legacy_double_decay=True)
     policy = dict(_policy_factories())[pname]()
     policy.reset(
         item_ids=world.item_ids,
@@ -602,10 +604,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Project #2 Sprint-1 L2 Chunking Iso-Time Benchmark")
     parser.add_argument("--output-json", type=str, default=str(_REPO_ROOT / "data" / "lab__l2_benchmark_s1.json"))
     args = parser.parse_args()
+    print("Historical replay: legacy double decay and nominal daily budget.")
 
     t0 = time.time()
     seeds = list(range(101, 116))  # M=15
-    train_days, total_days, daily_budget = 30, 90, 720.0  # 6.0h strict iso-time budget
+    train_days, total_days, daily_budget = 30, 90, 720.0  # 6.0h nominal budget
     policies = _policy_factories()
     max_workers = min(8, os.cpu_count() or 4)
 
@@ -654,7 +657,7 @@ def main() -> None:
 
     out = {
         "config": {
-            "protocol": "Project #2 LexiChunk L2 Sprint-1 Strict Iso-Time Benchmark (6.0h = 720s/day x 30d, eval D30/D60/D90)",
+            "protocol": "Historical Sprint-1 replay: legacy double decay, nominal 720s/day (overruns possible)",
             "workload": {"n_transparent": 120, "n_phrasal": 60, "n_idioms": 60, "total_units": 240, "n_frames": 12},
             "seeds": seeds,
             "policies": [p[0] for p in policies],

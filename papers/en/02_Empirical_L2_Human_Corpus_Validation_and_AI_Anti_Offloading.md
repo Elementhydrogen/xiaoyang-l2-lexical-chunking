@@ -12,16 +12,15 @@
 
 ---
 
+The Xiaoyang AI Research Group used GPT-6.3 Astra in Codex on local Linux for this AI reanalysis. Original credits refer to the first edition.
+
 ## Abstract
 
-Second-language (L2) formulaic-language instruction ("lexical chunking") is frequently discussed without billed reading-time accounting, equal-feature empirical baselines, or user-clustered uncertainty intervals. This paper reports the SLA literature review, six-corpus parameter recalibration, four-corpus human L2 predictive validation with equal-feature controls and `B=500` user-clustered bootstrap 95% confidence intervals (CIs), three-corpus off-policy evaluation (OPE), and 365-day assumption-consistency simulations for `LexiChunk L2` (Project #2):
+Second-language (L2) formulaic-language instruction ("lexical chunking") is frequently discussed without billed reading-time accounting, equal-feature empirical baselines, or user-clustered uncertainty intervals. This paper reports the SLA literature review, six-corpus parameter recalibration, four-corpus human L2 predictive validation with equal-feature controls and `B=500` user-clustered bootstrap 95% confidence intervals (CIs), retrospective ranking on three corpora, and 365-day assumption-consistency simulations for `LexiChunk L2` (Project #2):
 
 1. **2020–2026 SLA Evidence Review & Design Constraints (`KC-L2-01..07`)**: Summarizes published empirical anchors and internal automated checks prohibiting VARK, passive sleep learning, binaural beats/40 Hz entrainment, ungated L1 calque exposure, and unbilled chunking time costs across four L2 failure modes (`L2-01..04`).
-2. **Six-Corpus Empirical Recalibration of Model Propositions 1–4 (`data/theory__l2_empirical_calibration.json`, `0.425 s`)**: Auditing analytical assumptions against six real human L2 datasets (`OSF:75pwg`, `DV:NXEJ0Z`, `OSF:renwd`, `Lang8-HSK`, `OSF:t7mj4`, and `DV:38OJR6`) confirms directional consistency of `L2-01..04` and `L* in {2,3,4}`, while exposing four quantitative deviations (linear reading cost overstated `3.15x`, static WM missed `-86.43%` T1->T4 compression, oral `2.5 s` deadline understated typed recall RT `~10x`, and omission/redundancy edits comprise `64.31%` vs `34.92%` substitution calques).
-3. **Four-Corpus Human L2 Evaluation with Equal-Feature Baselines (`data/lab__l2_real_human_eval.json`, `40.32 s`, 4-decimal precision, `B=500` user-clustered 95% CIs)**:
-   - On `OSF:75pwg`, equal-feature **`Item-EB+EyeTRT`** already captures ~80% of the gain over `Item-Only-EB` (`R_rec AUC=0.8475`, `R_prod AUC=0.8543`); `Xiaoyang+EyeTRT` edges ahead (`0.8798` / `0.8755`) with heavily overlapping 14-learner CIs.
-   - On `OSF:renwd` (`N_train=28` learners), **equal-feature `Item-EB+FormRec` decisively beats `Xiaoyang+FormRecBridge`** on every primary metric (`LL=0.5252` vs `0.5617`, `ECE=0.0382` vs `0.0715`, `AUC=0.8071` vs `0.7838`), demonstrating overfitting of extra pre-test covariates at small `N`.
-   - On `OSF:t7mj4` (`115,164` trials), **Split A (TRUE item-disjoint, `item_overlap=0`)** shows `External-Norms-Only` achieves `AUC=0.8046` vs `Xiaoyang` `0.8236`, while **Split B (within-item, `item_overlap=2,742`, 9 test clusters)** confirms `Item-Only-EB` is non-trivial (`AUC=0.8138`) vs `Xiaoyang` `0.8369` with overlapping CIs and a slight `ECE` lag (`0.0086` vs `0.0077`).
+2. **Six-Corpus Empirical Recalibration of Model Propositions 1–4 (`data/theory__l2_empirical_calibration.json`, `0.426 s`)**: Auditing analytical assumptions against six real human L2 datasets (`OSF:75pwg`, `DV:NXEJ0Z`, `OSF:renwd`, `Lang8-HSK`, `OSF:t7mj4`, and `DV:38OJR6`) confirms directional consistency of `L2-01..04` and `L* in {2,3,4}`, while exposing four quantitative deviations (linear reading cost overstated `3.15x`, static WM missed `-86.43%` T1->T4 compression, oral `2.5 s` deadline understated typed recall RT `~10x`, and omission/redundancy edits comprise `64.31%` vs `34.92%` substitution calques).
+3. On t7mj4, AUC rose from 0.8046 for norms alone to 0.8224 on held-out items, and from 0.8138 for the item baseline to 0.8500 on held-out learners. On 75pwg and renwd the paired log loss and AUC intervals against feature-matched controls included zero. When selecting the top 20% per learner, dividing estimated risk by predicted duration yielded no clear gain over ranking by risk alone. Paired intervals for the difference in errors per second included zero on all three datasets.
 4. **365-Day Assumption-Consistency Simulations (`data/frontier__l2_c1_c4_365d.json`, `M=15`)**: Reports synthetic bounds for `L2-C1..C4` including a code sanity check verifying `0.0000 pp` sensitivity to unused random VARK tags (a deterministic property of the code rather than an empirical refutation of VARK), `L2-C2` dual-verifier cascade bounds, `L2-C3` Benjamini–Yekutieli (`BY`) FDR control on `Hybrid-Partial`, and `L2-C4` compression sensitivity at `FP in {0%, 5%, 15%}`.
 
 ---
@@ -45,7 +44,7 @@ Seven platforms (GitHub, OSF, Harvard Dataverse, HuggingFace, Zenodo/Figshare, S
 
 ## 3. Six-Corpus Empirical Recalibration of Propositions 1–4 (`data/theory__l2_empirical_calibration.json`)
 
-Running `code/theory/verify_l2_empirical_calibration.py` (`0.425 s`) checked each analytical parameter against real human L2 data without hiding deviations:
+Running `code/theory/verify_l2_empirical_calibration.py` (`0.426 s`) checked each analytical parameter against real human L2 data without hiding deviations:
 
 | Corpus & Target Proposition | Confirmed Direction | Quantitative Deviation Exposed | Recalibration Result |
 | :--- | :--- | :--- | :--- |
@@ -58,66 +57,102 @@ Running `code/theory/verify_l2_empirical_calibration.py` (`0.425 s`) checked eac
 
 ---
 
-## 4. Four-Corpus Human L2 Evaluation with Equal-Feature Baselines (`data/lab__l2_real_human_eval.json`)
+## 4. Prediction and paired comparisons across four corpora
 
-Executed via `code/experiments/run_l2_real_human_eval.py` (`40.32 s`). All metrics are rounded to **4 decimal places** with **`B=500` user-clustered bootstrap 95% CIs**.
+Models share test rows within each task. Training item encodings exclude the current learner. Test encodings use training data only. We resampled learners with replacement 500 times (seed 2026), pairing predictions on the same draw for each difference. Percentile 95% intervals condition on fixed predictions and omit refitting, split and item sampling variability. No multiplicity correction was applied. LL denotes log loss. RMSE measures binned calibration error, preserving tied scores. See the [audit](../../docs/empirical_reaudit.md) and [results](../../data/lab__l2_real_human_eval.json).
 
-### 4.1 `OSF:75pwg` Eye-Tracking + Collocations (`64` learners x `12` items, `14` test clusters)
+### 4.1 OSF 75pwg eye tracking and collocations
 
-| Task / Model | LogLoss `[95% CI]` ↓ | RMSE ↓ | ECE ↓ | AUC `[95% CI]` ↑ | Brier ↓ |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **`R_rec`**: `Item-Only-EB` | `0.6211 [0.5191, 0.7393]` | `0.1275` | **`0.0410`** | `0.5912 [0.5388, 0.7028]` | `0.2151` |
-| **`R_rec`**: `EyeTRT-Only` | `0.4930 [0.3837, 0.6412]` | `0.1582` | `0.0995` | `0.7414 [0.4622, 0.8398]` | `0.1541` |
-| **`R_rec`**: `Item-EB+EyeTRT` *(equal-feature)* | `0.4710 [0.3486, 0.6359]` | `0.1037` | `0.0921` | `0.8475 [0.7205, 0.9156]` | `0.1451` |
-| **`R_rec`**: `Xiaoyang-L2-Base` (no EyeTRT) | `0.5053 [0.4079, 0.6195]` | `0.1391` | `0.0940` | `0.7817 [0.6732, 0.8755]` | `0.1679` |
-| **`R_rec`**: `Xiaoyang-L2+EyeTRT` | **`0.4094 [0.2910, 0.5470]`** | **`0.0887`** | `0.0540` | **`0.8798 [0.7663, 0.9423]`** | **`0.1268`** |
-| **`R_prod`**: `Item-Only-EB` | `0.6587 [0.6110, 0.7225]` | `0.1104` | **`0.0743`** | `0.6707 [0.5954, 0.7660]` | `0.2326` |
-| **`R_prod`**: `EyeTRT-Only` | `0.5927 [0.3732, 0.8445]` | `0.2033` | `0.1295` | `0.6702 [0.4058, 0.8483]` | `0.2028` |
-| **`R_prod`**: `Item-EB+EyeTRT` *(equal-feature)* | `0.5247 [0.2971, 0.8394]` | `0.1318` | `0.1243` | `0.8543 [0.7257, 0.9591]` | `0.1588` |
-| **`R_prod`**: `Xiaoyang-L2-Base` (no EyeTRT) | `0.5451 [0.4867, 0.5958]` | `0.1135` | `0.0932` | `0.7931 [0.7396, 0.8534]` | `0.1851` |
-| **`R_prod`**: `Xiaoyang-L2+EyeTRT` | **`0.4717 [0.2757, 0.7368]`** | **`0.1082`** | `0.0789` | **`0.8755 [0.7616, 0.9618]`** | **`0.1433`** |
+Each task excluded 223 of 768 rows missing TE or reading time. The complete cases cover 545 rows from 46 learners, with 36 training and 10 test learners (113 test rows). Adding eye tracking to the base model slightly increased LL for both tasks. Against the simpler eye tracking model, both LL and AUC difference intervals include zero. These results apply to the observed subset.
 
-**Honest Interpretation**: Adding `EyeTRT` to the simple baseline **`Item-EB+EyeTRT` captures ~80% of the total AUC gain** (`R_rec`: `0.5912 -> 0.8475` vs `0.8798`; `R_prod`: `0.6707 -> 0.8543` vs `0.8755`). The remaining advantage of `Xiaoyang+EyeTRT` over `Item-EB+EyeTRT` (`-0.0616` / `-0.0530` LL, `+0.0323` / `+0.0212` AUC) lies well within overlapping 14-cluster bootstrap 95% CIs.
+#### Form recognition
 
-### 4.2 `OSF:renwd` Collocations Form Recall (`36` learners x `15` items, `8` test clusters) — **Equal-Feature Reversal**
+| Model | LL [95% CI] ↓ | RMSE (bins) ↓ | ECE ↓ | AUC [95% CI] ↑ | Brier ↓ |
+|---|---:|---:|---:|---:|---:|
+| `Global-Mean` | 0.3965 [0.3128, 0.4670] | 0.0362 | 0.0362 | 0.5000 [0.5000, 0.5000] | 0.1164 |
+| `Freq-Only` | 0.3743 [0.2940, 0.4386] | 0.1255 | 0.0570 | 0.6861 [0.6146, 0.7732] | 0.1131 |
+| `Item-Only-EB` | 0.3316 [0.2575, 0.3987] | 0.0597 | 0.0345 | 0.7799 [0.6879, 0.8801] | 0.1013 |
+| `EyeTRT-Only` | 0.3654 [0.2824, 0.4352] | 0.1109 | 0.0173 | 0.7361 [0.6436, 0.8180] | 0.1088 |
+| `Item-EB+EyeTRT` | 0.3296 [0.2562, 0.3967] | 0.0747 | 0.0330 | 0.7932 [0.7043, 0.8829] | 0.1007 |
+| `Xiaoyang-L2-Observable-Base` | 0.3077 [0.2095, 0.3901] | 0.0393 | 0.0330 | 0.8194 [0.7323, 0.9194] | 0.0926 |
+| `Xiaoyang-L2-Observable+EyeTRT` | 0.3122 [0.2124, 0.3977] | 0.0496 | 0.0314 | 0.8068 [0.7176, 0.9165] | 0.0936 |
 
-| Model | LogLoss `[95% CI]` ↓ | RMSE ↓ | ECE ↓ | AUC `[95% CI]` ↑ | Brier ↓ |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `Global-Mean` | `0.6898 [0.6653, 0.7126]` | `0.2528` | **`0.0083`** | `0.5000 [0.5000, 0.5000]` | `0.2483` |
-| `Item-Only-EB` | `0.6529 [0.6066, 0.7042]` | `0.0773` | `0.0230` | `0.6589 [0.5642, 0.7608]` | `0.2304` |
-| `FormRec-Only` | `0.5475 [0.4250, 0.6440]` | `0.0762` | `0.0367` | `0.7280 [0.5946, 0.8307]` | `0.1867` |
-| **`Item-EB+FormRec`** *(equal-feature winner)* | **`0.5252 [0.4016, 0.6294]`** | **`0.0487`** | `0.0382` | **`0.8071 [0.6992, 0.8937]`** | **`0.1762`** |
-| `Xiaoyang-L2-PreTest` *(no FormRec)* | `0.7105 [0.6377, 0.7893]` | `0.1559` | `0.1015` | `0.5601 [0.4416, 0.7423]` | `0.2568` |
-| `Xiaoyang-L2+FormRecBridge` *(reverted)* | `0.5617 [0.4410, 0.6677]` | `0.0882` | `0.0715` | `0.7838 [0.6930, 0.8824]` | `0.1897` |
+`Xiaoyang-L2-Observable+EyeTRT` − `Item-EB+EyeTRT`   ΔLL -0.0174 [-0.0501, 0.0194] · ΔAUC +0.0136 [-0.0374, 0.0787]
 
-**Honest Reversal**: Given the identical concurrent `FormRec` feature, parsimonious **`Item-EB+FormRec` beats `Xiaoyang+FormRecBridge` on every primary metric** (`LL -0.0365`, `RMSE -0.0395`, `ECE -0.0333`, `AUC +0.0233`, `Brier -0.0135`), confirming that extra pre-test covariates (`VST`, `Condition`, `LDT-RT`) overfit at `N_train=28` learners.
+#### Form recall
 
-### 4.3 `DV:NXEJ0Z` Longitudinal MWE WM (`N=20` learners, 5-fold OOF CV, `20` clusters)
+| Model | LL [95% CI] ↓ | RMSE (bins) ↓ | ECE ↓ | AUC [95% CI] ↑ | Brier ↓ |
+|---|---:|---:|---:|---:|---:|
+| `Global-Mean` | 0.6473 [0.6074, 0.6884] | 0.0642 | 0.0642 | 0.5000 [0.5000, 0.5000] | 0.2273 |
+| `Freq-Only` | 0.6279 [0.5880, 0.6708] | 0.2315 | 0.0635 | 0.6237 [0.5673, 0.6866] | 0.2186 |
+| `Item-Only-EB` | 0.5047 [0.4474, 0.5745] | 0.0954 | 0.0731 | 0.8089 [0.7180, 0.8872] | 0.1651 |
+| `EyeTRT-Only` | 0.5979 [0.5407, 0.6762] | 0.1066 | 0.0928 | 0.6930 [0.5980, 0.7817] | 0.2044 |
+| `Item-EB+EyeTRT` | 0.4985 [0.4462, 0.5652] | 0.0786 | 0.0784 | 0.8126 [0.7417, 0.8734] | 0.1643 |
+| `Xiaoyang-L2-Observable-Base` | 0.4785 [0.4290, 0.5358] | 0.0853 | 0.0867 | 0.8249 [0.7818, 0.8670] | 0.1575 |
+| `Xiaoyang-L2-Observable+EyeTRT` | 0.4794 [0.4243, 0.5320] | 0.0797 | 0.0613 | 0.8270 [0.7831, 0.8707] | 0.1590 |
 
-| Model | LogLoss `[95% CI]` ↓ | RMSE ↓ | ECE ↓ | AUC `[95% CI]` ↑ | Brier ↓ |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `Global-Mean` | `0.3917 [0.3254, 0.4585]` | `0.0532` | `0.0000` | `0.3988 [0.3084, 0.4876]` | `0.1144` |
-| `Last-Step (DualT3)` | `0.3866 [0.3175, 0.4542]` | `0.0856` | `0.0808` | **`0.6659 [0.5865, 0.7348]`** | `0.1163` |
-| `Single-Task-Only (T1..T3)` | `0.3720 [0.3052, 0.4397]` | `0.0387` | **`0.0000`** | `0.6388 [0.5487, 0.7059]` | `0.1103` |
-| `Xiaoyang-L2-Observable` | **`0.3692 [0.2999, 0.4373]`** | **`0.0171`** | `0.0041` | `0.6613 [0.5892, 0.7251]` | **`0.1097`** |
+`Xiaoyang-L2-Observable+EyeTRT` − `Item-EB+EyeTRT`   ΔLL -0.0191 [-0.0520, 0.0131] · ΔAUC +0.0144 [-0.0195, 0.0583]
 
-All models exhibit heavily overlapping 95% CIs at `N=20`.
+### 4.2 OSF renwd collocation recall
 
-### 4.4 `OSF:t7mj4` Chinese 3-Char MWEs (`115,164` trials) — True Item-Disjoint vs. Within-Item Splits
+Training used 28 learners and testing used 120 rows from eight learners. FormRec uses concurrent recognition of the same item by the same learner. The simpler model scored lower LL and higher AUC. Both difference intervals include zero, leaving the cause of the gap unresolved.
 
-External psycholinguistic norms (`ccl_fre`, `MI_CCL`, `familiarity`, `transparency`, `ambiguity`) come from independent corpus/norming ratings (never trial `acc_count`/`Mean_RT_ms`) and are standardized strictly on the training split.
+| Model | LL [95% CI] ↓ | RMSE (bins) ↓ | ECE ↓ | AUC [95% CI] ↑ | Brier ↓ |
+|---|---:|---:|---:|---:|---:|
+| `Global-Mean` | 0.6898 [0.6653, 0.7126] | 0.0083 | 0.0083 | 0.5000 [0.5000, 0.5000] | 0.2483 |
+| `Item-Only-EB` | 0.6552 [0.6180, 0.6973] | 0.0996 | 0.0158 | 0.6589 [0.5642, 0.7608] | 0.2315 |
+| `Condition-Only` | 0.6597 [0.6147, 0.7009] | 0.1014 | 0.0903 | 0.6385 [0.5253, 0.7304] | 0.2333 |
+| `FormRec-Only` | 0.5475 [0.4250, 0.6440] | 0.0395 | 0.0367 | 0.7280 [0.5946, 0.8307] | 0.1867 |
+| `Item-EB+FormRec` | 0.5248 [0.4040, 0.6239] | 0.0872 | 0.0501 | 0.8071 [0.6992, 0.8937] | 0.1760 |
+| `Xiaoyang-L2-Observable-PreTest` | 0.7111 [0.6417, 0.7809] | 0.1579 | 0.0804 | 0.5361 [0.4046, 0.7331] | 0.2578 |
+| `Xiaoyang-L2-Observable+FormRecBridge` | 0.5591 [0.4440, 0.6623] | 0.1089 | 0.0840 | 0.7799 [0.6874, 0.8812] | 0.1888 |
 
-| Split & Model | LogLoss `[95% CI]` ↓ | RMSE ↓ | ECE ↓ | AUC `[95% CI]` ↑ | Brier ↓ |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Split A (TRUE Item-Disjoint, `item_overlap=0`, `42` clusters)**: `Item-Only-EB` | `0.2152 [0.1938, 0.2427]` | `0.0163` | `0.0125` | `0.5000 [0.5000, 0.5000]` | `0.0523` |
-| **Split A**: `Freq-Only` | `0.2043 [0.1857, 0.2277]` | `0.0129` | `0.0034` | `0.6635 [0.6478, 0.6772]` | `0.0511` |
-| **Split A**: `External-Norms-Only` | `0.1740 [0.1577, 0.1958]` | `0.0092` | `0.0058` | `0.8046 [0.7859, 0.8222]` | `0.0452` |
-| **Split A**: **`Xiaoyang-L2-Observable`** | **`0.1680 [0.1525, 0.1874]`** | **`0.0054`** | **`0.0046`** | **`0.8236 [0.8021, 0.8404]`** | **`0.0439`** |
-| **Split B (Within-Item, `item_overlap=2,742`, `9` clusters)**: `Item-Only-EB` | `0.1678 [0.1320, 0.2045]` | `0.0143` | **`0.0077`** | `0.8138 [0.7846, 0.8450]` | `0.0431` |
-| **Split B**: `External-Norms-Only` | `0.1720 [0.1361, 0.2066]` | **`0.0085`** | `0.0064` | `0.8157 [0.7870, 0.8496]` | `0.0450` |
-| **Split B**: **`Xiaoyang-L2-Observable`** | **`0.1624 [0.1243, 0.2003]`** | `0.0145` | `0.0086` | **`0.8369 [0.8015, 0.8690]`** | **`0.0420`** |
+`Xiaoyang-L2-Observable+FormRecBridge` − `Item-EB+FormRec`   ΔLL +0.0342 [-0.0112, 0.0779] · ΔAUC -0.0273 [-0.0846, 0.0372]
 
-Split A confirms causal online user EB + prior RT adds `+0.0190` AUC / `-0.0060` LL over independent external norms on unseen items; Split B confirms `Item-Only-EB` is properly implemented (`AUC=0.8138`), and `Xiaoyang`'s `+0.0231` AUC margin sits inside overlapping 9-cluster CIs with a slight `ECE` lag (`0.0086` vs `0.0077`).
+### 4.3 DV NXEJ0Z longitudinal prediction
+
+Five-fold participant cross-validation used the first three measurements to predict dual-task completion at T4 for 20 learners. Learners receive equal weight, with AUC using fractional success and failure weights. LL decreased relative to the single-task model. The AUC difference interval includes zero. Overlapping training folds limit inference from fixed predictions.
+
+| Model | LL [95% CI] ↓ | RMSE (bins) ↓ | ECE ↓ | AUC [95% CI] ↑ | Brier ↓ |
+|---|---:|---:|---:|---:|---:|
+| `Global-Mean` | 0.3917 [0.3254, 0.4585] | 0.0532 | 0.0000 | 0.3988 [0.3084, 0.4876] | 0.1144 |
+| `Last-Step-Persistence (DualT3)` | 0.3866 [0.3175, 0.4542] | 0.0856 | 0.0808 | 0.6659 [0.5865, 0.7348] | 0.1163 |
+| `Single-Task-Only (T1..T3)` | 0.3720 [0.3052, 0.4397] | 0.0387 | 0.0000 | 0.6388 [0.5487, 0.7059] | 0.1103 |
+| `Xiaoyang-L2-Observable` | 0.3692 [0.2999, 0.4373] | 0.0171 | 0.0041 | 0.6613 [0.5892, 0.7251] | 0.1097 |
+
+`Xiaoyang-L2-Observable` − `Single-Task-Only (T1..T3)`   ΔLL -0.0028 [-0.0056, -0.0005] · ΔAUC +0.0225 [-0.0075, 0.0729]
+
+### 4.4 OSF t7mj4 three-character expressions
+
+The 115,164 rows were ordered by trial index within each participant and block. History resets at block boundaries. Both splits favor the full model on paired LL and AUC differences. ECE is slightly higher than the item baseline in B. These comparisons measure prediction on recorded responses and cannot establish intervention effects.
+
+#### A Held-out items
+
+All 42 participants appear in both sets. Training and test items are disjoint (2,193 and 549). Only earlier training items within the block update history. This retrospective item holdout allows fitting on training rows later than some test events.
+
+| Model | LL [95% CI] ↓ | RMSE (bins) ↓ | ECE ↓ | AUC [95% CI] ↑ | Brier ↓ |
+|---|---:|---:|---:|---:|---:|
+| `Global-Mean` | 0.2135 [0.1938, 0.2387] | 0.0007 | 0.0007 | 0.5000 [0.5000, 0.5000] | 0.0521 |
+| `Freq-Only` | 0.2043 [0.1857, 0.2277] | 0.0132 | 0.0034 | 0.6635 [0.6478, 0.6772] | 0.0511 |
+| `Item-Only-EB` | 0.2138 [0.1935, 0.2399] | 0.0059 | 0.0059 | 0.5000 [0.5000, 0.5000] | 0.0522 |
+| `External-Norms-Only` | 0.1740 [0.1577, 0.1958] | 0.0093 | 0.0058 | 0.8046 [0.7859, 0.8222] | 0.0452 |
+| `Xiaoyang-L2-Observable` | 0.1680 [0.1523, 0.1875] | 0.0049 | 0.0040 | 0.8224 [0.8011, 0.8400] | 0.0438 |
+
+`Xiaoyang-L2-Observable` − `External-Norms-Only`   ΔLL -0.0060 [-0.0089, -0.0028] · ΔAUC +0.0177 [0.0072, 0.0263]
+
+#### B Held-out learners
+
+The 33 training and nine test learners share all 2,742 items. Each test prediction precedes the update of the learner’s within-block history. The full model adds both norms and personal history, so the difference cannot isolate either contribution.
+
+| Model | LL [95% CI] ↓ | RMSE (bins) ↓ | ECE ↓ | AUC [95% CI] ↑ | Brier ↓ |
+|---|---:|---:|---:|---:|---:|
+| `Global-Mean` | 0.2135 [0.1680, 0.2601] | 0.0008 | 0.0008 | 0.5000 [0.5000, 0.5000] | 0.0521 |
+| `Freq-Only` | 0.2011 [0.1590, 0.2426] | 0.0126 | 0.0054 | 0.6872 [0.6673, 0.7093] | 0.0506 |
+| `Item-Only-EB` | 0.1660 [0.1304, 0.2014] | 0.0072 | 0.0027 | 0.8138 [0.7846, 0.8450] | 0.0429 |
+| `External-Norms-Only` | 0.1720 [0.1361, 0.2066] | 0.0081 | 0.0064 | 0.8157 [0.7870, 0.8496] | 0.0450 |
+| `Xiaoyang-L2-Observable` | 0.1576 [0.1213, 0.1934] | 0.0038 | 0.0029 | 0.8500 [0.8175, 0.8805] | 0.0414 |
+
+`Xiaoyang-L2-Observable` − `Item-Only-EB`   ΔLL -0.0084 [-0.0127, -0.0046] · ΔAUC +0.0362 [0.0222, 0.0475]
 
 ---
 
@@ -130,18 +165,32 @@ Executed via `code/experiments/run_l2_c1_c4_365d.py` (`M=15`, `365 d`, `N=360`; 
 - **`L2-C3` Minority-L1 & `Hybrid-Partial` (`M=15`)**: `IID 0%` and `Flat Null` yield `FPR=0.0000`; `shift_20%/40%` yield `F1=1.0000 ± 0.0000`. On `L2-Hybrid-Partial` (`8` interference + `16` flat opaque), `baseline_arith_BH_c050` fails (`flat_16_FPR=0.0589`), while Benjamini–Yekutieli (`arith_BY_c050`) yields `0.0039` (`F1=0.9920`) and `arith_BY_c065/080/100` yield `F1=1.0000, FPR=0.0000`. (Note: 25% trimmed mean on binary rows collapses to `F1=0.3182, flat_FPR=1.0000`.)
 - **`L2-C4` Mature B1->C1 Maintenance (`m=6, N=360`)**: `atomic=4.337 h`; `blind_ungated` drops `semi/opaque` to `45.26%/45.29%`; `gated_fp0_with_spot` saves `33.02%` (`2.905 h`, `semi=91.21%, opaque=91.25%`); `fp5` passes (`90.83%/91.45%`); `fp15` drops below the `-3.0 pp` margin (`semi=85.61%, opaque=88.25%`).
 
-### 5.1 Three-Corpus Off-Policy Evaluation (`data/lab__l2_digital_twin_ope.json`, `clip M=5`)
 
-- **`OSF:t7mj4`** (`23,058` test trials, `549` unseen MWEs): `LexiChunk-v3-Priority` DR Error Capture **`0.2074 [0.1958, 0.2212]`** (`3.59x` `Uniform-Static` `0.0577 [0.0548, 0.0608]`; `Frequency-Only` `0.1068`, `Opacity-Aware` `0.1354`), DR Errors/Sec `0.2474` vs `0.0745` (`ESS=8,524.0`, `37.0%`).
-- **`OSF:75pwg`** (`168` test trials): `LexiChunk-v3-Priority` DR `0.6593 [0.5374, 0.7692]` vs `Uniform` `0.4941 [0.4107, 0.5655]` (`ESS=116.7`); AIPW ATE (`enhanced` vs `unenhanced`) Form Recall `+42.76 pp [29.90, 55.84]`, Form Recognition `+39.76 pp [26.81, 53.10]`.
-- **`OSF:renwd`** (`120` test trials, small-N): `Item-EB-Only` DR `0.6627 [0.4858, 0.8419]` beats `LexiChunk-v3-Priority` `0.6134 [0.3973, 0.8602]` (`ESS=52.8`, wide CIs).
+### 5.1 Within-learner ranking and time cost
+
+We withdraw the former policy value and causal enhancement estimates. Treating rows as independently logged random selections with known propensities lacked support. Outcomes for the observed candidate sets allow retrospective ranking. The [existing output path](../../data/lab__l2_digital_twin_ope.json) now uses schema 2.
+
+Five-fold cross-fitting predicts risk and log duration. We hold out items for t7mj4 using frequency, mutual information and three norms. The other corpora hold out learners using item, vocabulary and prior knowledge plus frequencies and enhancement for 75pwg. We rank within learner and held-out fold, rounding counts up and sharing cutoff ties. Fold means are weighted by candidate count. We average each learner’s ratio of mean selected errors to mean selected seconds. Response time, reading time and typed response time differ across corpora. Uniform uses all candidates.
+
+Columns show errors per second under uniform selection, predicted risk and risk divided by predicted time. Δ compares time-adjusted ranking with risk alone. Paired 95% intervals resample learners 2,000 times with scores and items fixed. The final column counts positive differences under ten partitions of the same data.
+
+| Corpus | Selected | Uniform | Risk | Risk/time | Δ [95%] | Positive splits |
+|---|---:|---:|---:|---:|---:|---:|
+| t7mj4 | 20% | 0.07408 | 0.20299 | 0.20256 | -0.000430 [-0.000924, +0.000033] | 2/10 |
+| t7mj4 | 50% | 0.07408 | 0.11844 | 0.11839 | -0.000043 [-0.000161, +0.000062] | 2/10 |
+| 75pwg | 20% | 0.07065 | 0.11224 | 0.11643 | +0.004191 [-0.003453, +0.011557] | 10/10 |
+| 75pwg | 50% | 0.07065 | 0.09608 | 0.09356 | -0.002514 [-0.008407, +0.002493] | 1/10 |
+| renwd | 20% | 0.01309 | 0.01617 | 0.02193 | +0.005757 [-0.001718, +0.011828] | 10/10 |
+| renwd | 50% | 0.01309 | 0.01363 | 0.01692 | +0.003292 [+0.001322, +0.005430] | 10/10 |
+
+When selecting the top 20% per learner, dividing estimated risk by predicted duration yielded no clear gain over ranking by risk alone. Paired intervals for the difference in errors per second included zero on all three datasets. Selecting half on renwd raised errors per second while the selected error rate fell from 65.28% to 53.82%. Comparisons are exploratory without multiplicity correction. Ranking on 75pwg uses 545 complete rows. For the separate enhancement comparison we excluded 216 missing conditions per task. Across 46 learners the mean within-person accuracy difference (enhanced minus unenhanced) was 14.22 points [7.70, 20.68] for recall and 10.06 [4.47, 15.28] for recognition. Item mix was uncontrolled.
 
 ---
 
 ## 6. Limitations, Untested Scopes & Known Vulnerabilities
 
-1. **Observational & OPE Support vs. Human RCTs**: None of the human datasets administered interactive `L2-P1..P5` or `L2-C1..C4` loops; OPE evaluates item prioritization strictly within logged support (`pi_0=1/N`). Prospective human RCTs are required.
-2. **Small-N Overfitting & Overlapping CIs**: Equal-feature `Item-EB+FormRec` outperforms `Xiaoyang+FormRecBridge` on `OSF:renwd` (`N_train=28`); 14-learner (`OSF:75pwg`), 20-learner (`DV:NXEJ0Z`), and 9-cluster (`OSF:t7mj4` Split B) CIs overlap substantially.
+1. Retrospective ranking does not estimate learning gains from interventions.
+2. Single small holdouts cannot establish overfitting. Intervals omit refitting variability.
 3. **Synthetic Simulation Assumptions**: `L2-C2` depends on verifier decorrelation (`rho_tet<=0.35`); `L2-C4` breaches its `-3.0 pp` margin at `FP=15%`.
 4. **Language Coverage**: Current corpora cover English and Chinese MWEs; typologically diverse L1–L2 pairs remain untested.
 

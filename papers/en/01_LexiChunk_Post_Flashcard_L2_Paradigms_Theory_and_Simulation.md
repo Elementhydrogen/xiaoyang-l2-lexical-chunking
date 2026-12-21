@@ -11,11 +11,13 @@
 
 ---
 
-## Abstract
+The Xiaoyang AI Research Group used GPT-6.3 Astra in Codex on local Linux for this AI reanalysis. Original credits refer to the first edition.
 
-Second-language (L2) vocabulary tools remain trapped between two structural failure modes. Isolated single-word flashcards ($L = 1$) achieve high receptive recognition throughput per hour, yet strip away collocational mutual information, inducing severe receptive–productive asymmetry (`L2-04`) and first-language (L1) literal calque errors (`L2-03`). Conversely, naive whole-sentence or static phrase memorization ($L \ge 7$ or fixed verbatim strings) triggers Cowan's 4-slot working-memory overload (`L2-01`), equal-time reading-budget dilution, and frozen-slot rigidity (`L2-02`) where recall collapses whenever a grammatical slot filler changes.
+## Revised abstract
 
-We present **LexiChunk (`Xiaoyang-L2`)**, an integrated post-flashcard L2 lexical-chunking framework governed by explicit design constraints (`KC-L2-01`–`KC-L2-07`, 100% equal-time billing of reading, typing, feedback, and rest, and exclusions of `VARK`, passive sleep learning, un-gated sleep TMR, un-gated calque exposure, and hyperbolic viewports). First, we formulate **five L2 chunking paradigms (`L2-P1`–`L2-P5`)** and **three zero-oracle routing extensions (`L2-W1`–`L2-W3`)**, addressing Sprint-1 multi-mode budget dilution via a Multi-Objective Utility-Per-Second router (`MUPS-Router`) and domain-isolated productive fluency pacing (`Xiaoyang-L2-v2` / `v3`). Second, we derive and numerically check **four model-derived propositions** (`verify_l2_chunk_theory.py`, Exit 0, `0.015 s`) establishing optimal chunk length $L^* \in \{2, 3, 4\}$ (`2` transparent / `3` phrasal / `4` opaque idiom), the slot-generalization entropy bifurcation ($H^* = 1.35\text{ nats}, K_{\text{eff}} = 3.86$), the L1–L2 NMPH repulsion ceiling ($a_{\text{flip}} = 0.6114$) and fossilization saddle-node ($u_{\text{SN}}^* = 0.4926$), and the serial $O(L) \to$ holistic $O(1)$ Wald/DDM automaticity RT transition (`-94.6%` length-slope drop), together with their empirical recalibration across 6 real human L2 corpora. Third, across `M = 15` seeds (`Mean ± SD`) under strict `6.0 h` iso-time budgets (`240` L2 units: `120` transparent collocations, `60` semi-transparent phrasal verbs, `60` opaque idioms), `Xiaoyang-L2-v2 (+0.8sTax)` lifts Day-60 timed production (`R_prod`) from `6.95%` (`Static-Chunk-FSRS6`) and `9.81%` (`Xiaoyang-L2-Core`) to **`16.74%`** (`+70.6%` over Core), reaches `69.2%` of the simulator's exact `3.98%` Day-90 dynamical blackout ceiling (`2.75%`), and scales to **`8.45%`–`9.46%`** Day-90 `R_prod` under distributed `60d × 360s/d` scheduling—while all three negative controls (`ASP-Calque-Ungated`, `Overlong-Chunk-7tok`, `SameScreen-Confusable-Colloc`) collapse to `0.46%–6.04%` Day-30 `R_prod` and `71.46%–92.19%` `Calque_Err`. We explicitly document the `Xfer` trade-off (`56.65%` vs. `Xiaoyang-L2-Core` `70.10%` at Day 30; partially recovered to `64.21%` in `Xiaoyang-L2-v3`) and release a zero-dependency single-file offline learning application (`demo/lexichunk_l2_app.html` v3.0, `175.2 KB`, `120` CC-BY-4.0 items, `0` external URLs).
+After correcting double decay and action costs, all 4,050 simulated training days across nine strategies stayed within 720 seconds. v3 covered all 240 items. Production and transfer averaged 86.36% and 64.86% on day 30, then 14.03% and 16.84% on day 60. v2 led day-60 production at 16.75% with 211.33 items introduced on average. S1 Core led transfer at 18.60%. In a separate 32-seed comparison, prioritizing the least practiced items on the last four days raised day-30 production by 3.61 percentage points relative to v3. After 30 days without practice, production and transfer fell behind by 0.56 and 0.88 points.
+
+[Revised simulations and comparison table](../../docs/innovation_stress.md). The S1–S2 figures in the original sections below document historical runs in which the daily cap could be exceeded. The corrected simulation supersedes those estimates. All results depend on the model assumptions.
 
 ---
 
@@ -128,7 +130,7 @@ Empirical auditing of Theorems 1–4 across 6 real human L2 corpora (`code/theor
 
 ---
 
-## 4. Assumption-Consistency Bilingual Simulator and Equal-Time `M = 15` Benchmarks
+## 4. (Historical replay) Assumption-Consistency Bilingual Simulator and Equal-Time `M = 15` Benchmarks
 
 ### 4.1 Bilingual Simulator (`code/l2_sim/bilingual_world.py`)
 
@@ -201,19 +203,21 @@ Sprint-3 addressed the Sprint-2 Production–Transfer tradeoff and the `64.31%` 
    - **Optimal Switching Time**: Under `6.0 h` equal-time budget (`240` items, `15.0 s` PSER vs `15.3 s` Prod incl. `+0.8 s` slot tax), front-loading `PSER-Slot` and switching to `Prod-RT-Ladder` at **`t_switch* = 18.0 d`** (`60% / 40%`) achieves `D30Xfer × D60Rprod` Pareto hypervolume **`0.04456`** vs static mixture **`0.03950` (`+12.80%`)** vs reverse `Prod → PSER` **`0.03370` (`+32.22%`)**.
    - **KKT Optimal Lure Allocation (`q_native = 0.30`, safety ceiling `tau_safe = 0.032`)**: **`q_omit = 0.3151` (`45.0%` of lures), `q_sub = 0.2209` (`31.6%`), `q_red = 0.1640` (`23.4%`)** achieves **`61.48%`** Lang8-weighted suppression at `false_belief_risk = 0.0320` (**`+28.75 pp`** suppression and **`-48.05%`** false-belief risk vs Sprint-1 substitution-only `0.3273 / 0.0616`; negative controls: zero-native `0.2657`, ungated novice `0.2080`).
 
-2. **`Xiaoyang-L2-v3` (`data/lab__l2_benchmark_s3.json`, `M=15`, `6.0 h`, direct `+0.8 s` slot tax, C1/C3/C4 enforced)**:
+2. **Revised S3 with single decay and a daily cap of 720 seconds**. Each strategy used 15 seeds, a uniform 0.8-second new-slot surcharge and time reserved for possible fees. Scores include all 240 items, including unseen ones. [JSON](../../data/lab__l2_benchmark_s3_corrected.json)
 
-| Policy | D30 Cov | `P4` Calls | D30 `R_prod / Xfer / Calq` | D60 `R_prod / Xfer` | D90 `R_prod / Xfer` |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `Isolated-Word-FSRS6` | `240.0/240` | `0.0` | `29.61 / 7.52 / 40.38%` | `4.76 / 1.93%` | `1.86 / 0.82%` |
-| `Static-Chunk-FSRS6` | `240.0/240` | `0.0` | `50.89 / 12.72 / 23.23%` | `6.95 / 2.38%` | `2.15 / 0.89%` |
-| `Xiaoyang-L2-Core (S1)` | `240.0/240` | `196.9` | `70.75 / 70.10 / 15.63%` | `9.81 / 18.92%` | `2.37 / 7.25%` |
-| `Xiaoyang-L2-v2 (+0.8sTax)` | `208.8/240` | `1.5` | `79.90 / 56.65 / 16.18%` | **`16.74`** / `16.35%` | **`2.75`** / `4.85%` |
-| `MUPS-v3-FixedWeights-Only` | `240.0/240` | `0.0` | `89.83 / 56.22 / 8.98%` | `14.34 / 13.14%` | `2.63 / 4.29%` |
-| **`Xiaoyang-L2-v3 (+0.8sTax)`** | **`240.0/240`** | **`413.1`** | **`85.05 / 64.21 / 9.46%`** | `14.35 / 16.97%` | `2.71 / 5.65%` |
-| *3 Neg. Controls (`Ungated/7tok/SameScr`)* | `240.0/240` | `0.0` | `6.04 / 1.62 / 0.46%` (`R_prod`) | `1.59 / 1.26 / 0.71%` | `1.18 / 1.17 / 0.89%` |
+| Strategy | Items introduced | Hours | D30 production | D30 transfer | D30 calque | D60 production | D60 transfer | D90 production | D90 transfer |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Isolated-Word-FSRS6 | 240.00 | 5.961 | 29.81% | 7.46% | 40.22% | 4.79% | 1.93% | 1.86% | 0.82% |
+| Static-Chunk-FSRS6 | 240.00 | 5.944 | 51.24% | 12.70% | 23.34% | 7.02% | 2.37% | 2.15% | 0.89% |
+| Xiaoyang-L2-Core (S1) | 240.00 | 5.948 | 69.95% | 69.35% | 15.98% | 9.65% | 18.60% | 2.35% | 7.14% |
+| Xiaoyang-L2-v2 (+0.8sTax) | 211.33 | 5.950 | 80.64% | 56.58% | 15.57% | 16.75% | 16.22% | 2.76% | 4.84% |
+| MUPS-v3-FixedWeights-Only | 240.00 | 5.953 | 90.77% | 56.36% | 8.61% | 14.30% | 13.06% | 2.64% | 4.31% |
+| Xiaoyang-L2-v3 (+0.8sTax) | 240.00 | 5.950 | 86.36% | 64.86% | 8.91% | 14.03% | 16.84% | 2.70% | 5.68% |
+| ASP-Calque-Ungated | 240.00 | 5.913 | 6.37% | 3.34% | 72.55% | 1.63% | 1.36% | 1.19% | 0.92% |
+| Overlong-Chunk-7tok | 240.00 | 5.904 | 1.62% | 0.67% | 71.47% | 1.25% | 0.49% | 1.17% | 0.44% |
+| SameScreen-Confusable-Colloc | 240.00 | 5.951 | 0.46% | 0.23% | 92.16% | 0.71% | 0.31% | 0.89% | 0.35% |
 
-- `Xiaoyang-L2-v3` restores **100% `240/240` coverage** (mode counts: `l2_p1_pser_slot = 235.3`, `l2_p4_nmph_minimal_pair = 413.1`, `l2_p5_prod_rt_ladder = 493.4`, `static_chunk = 247.9`) and improves `+7.56 pp` D30 `Xfer`, `+5.15 pp` D30 `R_prod`, and `-6.72 pp` D30 `Calq` (`9.46%`) over `v2`, while honestly falling **`-3.79 pp`** short of the nominal `68%` D30 `Xfer` target (`64.21%`) and **`-1.15 pp`** short of `15.5%` D60 `R_prod` (`14.35%`)—quantifying the irreducible **Coverage vs. Depth Pareto Frontier** under a fixed `6.0 h / 240-item` budget.
+v3 fell short of the D30 transfer and D60 production targets by 3.14 and 1.47 percentage points. These comparisons of means lack multiplicity adjustment.
 
 ---
 

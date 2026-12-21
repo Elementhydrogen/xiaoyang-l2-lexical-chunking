@@ -1,6 +1,6 @@
 {
   "config": {
-    "protocol": "Project #2 LexiChunk L2 Sprint-2 Strict Iso-Time Benchmark (6.0h, unmodified bilingual_world.py)",
+    "protocol": "Historical Sprint-2 replay: legacy double decay, nominal 720s/day (overruns possible)",
     "conditions_enforced": [
       "C1 (+0.8s direct slot tax billed & 0s side-by-side)",
       "C2 (MUPS-Only no freeze vs Deck+Horizon-Only)",

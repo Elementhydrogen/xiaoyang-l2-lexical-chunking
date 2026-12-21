@@ -35,6 +35,7 @@ import csv
 import difflib
 import json
 import math
+import os
 import pathlib
 import time
 from typing import Dict, List, Optional, Tuple
@@ -44,7 +45,7 @@ from scipy.optimize import minimize
 from scipy.stats import pearsonr, spearmanr
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
-DATA_DIR = pathlib.Path("/tmp/xiaoyang_l2_datasets/parsed")
+DATA_DIR = pathlib.Path(os.environ.get("LEXICHUNK_EXT_DATA_DIR", "/tmp/xiaoyang_l2_datasets/parsed"))
 S1_THEORY_PATH = REPO_ROOT / "data" / "theory__l2_chunk_theory.json"
 RESULTS_PATH = REPO_ROOT / "data" / "theory__l2_empirical_calibration.json"
 

@@ -1,7 +1,10 @@
-"""Project #2 (LexiChunk L2) Sprint-3 Iso-Time Benchmark Runner: Xiaoyang-L2-v3 (M=15).
+"""Use --corrected for single decay, a hard daily cap and equal P5 tax.
+Without that flag, reproduce the historical double decay and nominal budget.
+
+Historical design: Project #2 (LexiChunk L2) Sprint-3 Iso-Time Benchmark Runner: Xiaoyang-L2-v3 (M=15).
 
 Implements approved Sprint-3 MUPS-v3 Pareto upgrade (`#127 [APPROVED]` w/ C1-C4)
-on unmodified `bilingual_world.py` under strict 6.0h (720s/d x 30d) iso-time budget:
+on the historical simulator under a nominal 6.0h (720s/d x 30d) iso-time budget:
   - Phase-switched MUPS-v3 weights aligned with Pontryagin Maximum Principle
     (`t_switch* = 18.0d`, `#124`):
       * Phase I (u_i < 3 and day < 18):
@@ -261,9 +264,9 @@ def _policy_factories_s3() -> list[tuple[str, Callable[[], _BaseL2FSRS6Policy]]]
     ]
 
 
-def _run_ep_s3(args: tuple[str, int]) -> dict[str, Any]:
-    pname, seed = args
-    world = BilingualChunkWorld(seed=seed)
+def _run_ep_s3(args: tuple[str, int, bool]) -> dict[str, Any]:
+    pname, seed, corrected = args
+    world = BilingualChunkWorld(seed=seed, legacy_double_decay=not corrected)
     policy = dict(_policy_factories_s3())[pname]()
     policy.reset(
         item_ids=world.item_ids,
@@ -272,6 +275,17 @@ def _run_ep_s3(args: tuple[str, int]) -> dict[str, Any]:
         seed=seed * 37 + 11,
     )
     slot_tax = getattr(policy, "slot_piggyback_tax_sec", 0.0)
+    daily_seconds = []
+    reserve = 0.0
+    if corrected:
+        slot_tax = 0.8
+        # Policies quote base costs. Hold back the maximum recognition
+        # penalty, plus any missing allowance in the action threshold.
+        reserve = 2.0
+        if pname == "SameScreen-Confusable-Colloc":
+            reserve += 3.6  # 6 tokens, threshold 15.0 vs true cost 18.6
+        elif pname == "Xiaoyang-L2-Core (S1)":
+            reserve += 0.3  # P5 costs 14.5 + 2 rest + 0.8 tax vs 17.0
     total_sec = 0.0
     modes: Counter[str] = Counter()
     ckpts: dict[int, dict[str, float]] = {}
@@ -283,7 +297,7 @@ def _run_ep_s3(args: tuple[str, int]) -> dict[str, Any]:
             t_now = float(day) + 0.75
             steps = 0
             while rem > 0.0 and steps < 400:
-                act = policy.select_action(t_now, rem)
+                act = policy.select_action(t_now, round(rem - reserve, 1) if corrected else rem)
                 if act is None:
                     break
                 res = world.interact(
@@ -298,7 +312,9 @@ def _run_ep_s3(args: tuple[str, int]) -> dict[str, Any]:
                 )
                 extra_slot = slot_tax if (act.mode == L2InteractionMode.L2_P5_PROD_RT_LADDER and act.slot_variant_id > 0) else 0.0
                 billed = res.time_cost_sec + extra_slot
-                rem -= billed
+                rem = round(rem - billed, 1) if corrected else rem - billed
+                if corrected and rem < 0:
+                    raise RuntimeError(f"Daily budget overrun: {pname}, {seed=}, {day=}, {rem=}")
                 total_sec += billed
                 t_now += billed / 86400.0
                 modes[act.mode.value] += 1
@@ -314,6 +330,7 @@ def _run_ep_s3(args: tuple[str, int]) -> dict[str, Any]:
                     slot_variant_id=res.slot_variant_id,
                 )
                 policy.observe(t_now, act, obs)
+            daily_seconds.append(round(720.0 - rem, 1))
         world.step_sleep(float(day) + 0.92, sleep_hours=7.5)
         eval_day = day + 1
         if eval_day in (30, 60, 90):
@@ -325,6 +342,7 @@ def _run_ep_s3(args: tuple[str, int]) -> dict[str, Any]:
         "seed": seed,
         "study_hours": round(total_sec / 3600.0, 4),
         "coverage_d30": cov_d30,
+        "daily_seconds": daily_seconds,
         "mode_counts": dict(modes),
         "d30": ckpts[30],
         "d60": ckpts[60],
@@ -334,19 +352,27 @@ def _run_ep_s3(args: tuple[str, int]) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Project #2 Sprint-3 L2 Benchmark (Xiaoyang-L2-v3)")
-    parser.add_argument("--output-json", type=str, default=str(_REPO_ROOT / "data" / "lab__l2_benchmark_s3.json"))
+    parser.add_argument("--output-json", type=Path)
+    parser.add_argument("--corrected", action="store_true",
+                        help="Single decay, hard daily cap and uniform P5 slot surcharge")
     args = parser.parse_args()
+    protocol = ("Corrected Sprint-3: single decay, hard 720s/day, uniform 0.8s P5 slot tax"
+                if args.corrected else
+                "Historical Sprint-3 replay: legacy double decay, nominal 720s/day (overruns possible)")
+    print(protocol, flush=True)
+    suffix = "_corrected" if args.corrected else ""
+    out_path = args.output_json or _REPO_ROOT / "data" / f"lab__l2_benchmark_s3{suffix}.json"
 
     t0 = time.time()
     seeds = list(range(101, 116))  # M=15
     pnames = [p[0] for p in _policy_factories_s3()]
     max_workers = min(8, os.cpu_count() or 4)
-    ceiling = compute_exact_physical_ceiling(seeds)
+    ceiling = compute_exact_physical_ceiling(seeds, legacy_double_decay=not args.corrected)
 
     ep_map: dict[str, list[dict[str, Any]]] = {}
     with ProcessPoolExecutor(max_workers=max_workers) as pool:
         for pn in pnames:
-            eps = list(pool.map(_run_ep_s3, [(pn, s) for s in seeds]))
+            eps = list(pool.map(_run_ep_s3, [(pn, s, args.corrected) for s in seeds]))
             ep_map[pn] = eps
             cov = sum(e["coverage_d30"] for e in eps) / len(eps)
             d30p = sum(e["d30"]["R_prod"] for e in eps) / len(eps) * 100
@@ -399,7 +425,7 @@ def main() -> None:
 
     out = {
         "config": {
-            "protocol": "Project #2 LexiChunk L2 Sprint-3 Strict Iso-Time Benchmark (6.0h = 720s/d x 30d, unmodified bilingual_world.py)",
+            "protocol": protocol,
             "conditions_enforced": [
                 "C1 (explicit Phase-II high-calque override d_calq>=0.45 -> P4_NMPH + exact P4 counts logged)",
                 "C3 (exact 4-day pre-blackout surge: 0-indexed days 26..29 = Days 27-30, 2,880s)",
@@ -411,7 +437,8 @@ def main() -> None:
         "summary": summary,
         "runtime_sec": round(time.time() - t0, 2),
     }
-    out_path = Path(args.output_json)
+    if args.corrected:
+        out["episodes"] = ep_map
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)

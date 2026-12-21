@@ -2,6 +2,8 @@
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Project #2: `LexiChunk L2`
 
+> The Xiaoyang AI Research Group used GPT-6.3 Astra in Codex on local Linux for this AI reanalysis. Original credits refer to the first edition.
+
 > **100% Pure AI Multi-Agent Research Statement**: All working papers (English & Chinese), literature reviews, mathematical derivations, bilingual simulation code, real-data benchmarks, JSON verification artifacts, and the offline L2 web application in this repository were produced independently by **Xiaoyang AI Research Group (`小样AI研究组`)** on the **Google Antigravity Multi-Agent Swarm platform (Linux local sandbox, December 2026)**. Human involvement was limited to strategic direction. Author lists strictly use the AI model names of collaborating agents.
 
 ---
@@ -18,7 +20,7 @@
 | # | English (`papers/en/`) | 中文 (`papers/zh/`) | Core Scope |
 | :-: | :--- | :--- | :--- |
 | 01 | [01_LexiChunk_Post_Flashcard_L2_Paradigms_Theory_and_Simulation.md](papers/en/01_LexiChunk_Post_Flashcard_L2_Paradigms_Theory_and_Simulation.md) | [01_外语词块记忆新范式理论与双语仿真基准.md](papers/zh/01_外语词块记忆新范式理论与双语仿真基准.md) | `L2-P1..P5`, `L2-W1..W3`, 4 Model-Derived Propositions, Sprint-1/2/3 `M=15` assumption-consistency simulations (`Xiaoyang-L2-v3`, PMP `t_switch*=18.0d`, KKT `ASP-SyntaxEdit*`), & `demo/lexichunk_l2_app.html` v3.0 |
-| 02 | [02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md](papers/en/02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md) | [02_多源真实人类外语词块实证与AI防卸载协同研究.md](papers/zh/02_多源真实人类外语词块实证与AI防卸载协同研究.md) | SLA evidence review & internal checks (`KC-L2-01..07`), 6-corpus recalibration, **4-corpus human L2 eval w/ equal-feature baselines & `B=500` clustered 95% CIs**, 3-corpus OPE, & 365d synthetic bounds |
+| 02 | [02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md](papers/en/02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md) | [02_多源真实人类外语词块实证与AI防卸载协同研究.md](papers/zh/02_多源真实人类外语词块实证与AI防卸载协同研究.md) | SLA evidence review & internal checks (`KC-L2-01..07`), 6-corpus recalibration, **4-corpus human L2 eval w/ equal-feature baselines & `B=500` clustered 95% CIs**, 3-corpus ranking, & 365d synthetic bounds |
 
 ---
 
@@ -50,11 +52,12 @@ bash reproduce_all.sh --full
 
 ---
 
-## Honest Core Conclusions & Limitations
+## Revised findings
 
-1. **Simulation & OPE vs. Human RCTs**: All `M=15` and `365d` results are **assumption-consistency synthetic simulation bounds** (not causal human RCT effect sizes). The `0.0000 pp` random-VARK check is a **code sanity check** confirming the simulator ignores VARK tags—not an empirical refutation of VARK. Clipped IPS/DR OPE validates item prioritization strictly within logged support (`pi_0=1/N`).
-2. **Equal-Feature Real-Data Findings (`B=500` user-clustered 95% CIs)**:
-   - **`OSF:renwd` reversal**: Given equal concurrent `FormRec`, parsimonious **`Item-EB+FormRec` beats `Xiaoyang+FormRecBridge`** on every primary metric (`LL=0.5252 vs 0.5617`, `ECE=0.0382 vs 0.0715`, `AUC=0.8071 vs 0.7838`), showing extra pre-test covariates overfit at `N_train=28`.
-   - **`OSF:75pwg`**: Equal-feature `Item-EB+EyeTRT` captures ~80% of the gain (`R_rec AUC=0.8475 vs 0.8798`, `R_prod AUC=0.8543 vs 0.8755`, overlapping 14-cluster CIs).
-   - **`OSF:t7mj4`**: True item-disjoint Split A (`item_overlap=0`): `External-Norms-Only` `AUC=0.8046` vs `Xiaoyang` `0.8236`; within-item Split B (`item_overlap=2,742`): `Item-Only-EB` `AUC=0.8138` vs `Xiaoyang` `0.8369` (overlapping 9-cluster CIs, slight `ECE` lag `0.0086 vs 0.0077`).
-3. **Simulation Tradeoffs**: Under `6.0 h / 240 items` and `+0.8 s` direct slot tax, `Xiaoyang-L2-v3` restores `240/240` coverage (`D30 R_prod=85.05% / Xfer=64.21% / Calq=9.46%`) but falls `-3.79 pp` shy of `68%` D30 `Xfer` and `-1.15 pp` shy of `15.5%` D60 `R_prod`. `L2-C4` breaches its `-3.0 pp` margin at `FP=15%`.
+**Human prediction** On t7mj4, AUC rose from 0.8046 for norms alone to 0.8224 on held-out items, and from 0.8138 for the item baseline to 0.8500 on held-out learners. On 75pwg and renwd the paired log loss and AUC intervals against feature-matched controls included zero. [Four-corpus reanalysis](docs/empirical_reaudit.md)
+
+**Ranking** When selecting the top 20% per learner, dividing estimated risk by predicted duration yielded no clear gain over ranking by risk alone. Paired intervals for the difference in errors per second included zero on all three datasets. [Within-learner comparison](papers/en/02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md). The old policy value and causal enhancement estimates are withdrawn. The ranking JSON now uses schema 2.
+
+**Simulation** After correcting double decay and action costs, all 4,050 simulated training days across nine strategies stayed within 720 seconds. v3 covered all 240 items. Production and transfer averaged 86.36% and 64.86% on day 30, then 14.03% and 16.84% on day 60. v2 led day-60 production at 16.75% with 211.33 items introduced on average. S1 Core led transfer at 18.60%. In a separate 32-seed comparison, prioritizing the least practiced items on the last four days raised day-30 production by 3.61 percentage points relative to v3. After 30 days without practice, production and transfer fell behind by 0.56 and 0.88 points. [Full comparison](docs/innovation_stress.md). These observations and simulations cannot establish instructional effects. The 365-day model still breaches its margin at a 15% false-positive rate.
+
+Full mode includes corrected S3 and the last-four-day experiment. Use `bash reproduce_all.sh --external` to require parsed data and run only the external analyses.

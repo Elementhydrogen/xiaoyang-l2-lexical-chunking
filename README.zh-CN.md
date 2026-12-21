@@ -2,6 +2,8 @@
 
 # 小样AI研究组 · 项目二：`LexiChunk L2`（外语词块记忆范式）
 
+> 小样 AI 研究组使用 GPT-6.3 Astra 在 Codex 本地 Linux 环境完成本轮纯 AI 复核。原版署名及平台声明保留。
+
 > **100% 纯 AI 多智能体研究成果声明**：本仓库内全部中英文论文、文献梳理、数学推导、双语认知仿真器、真实人类 L2 数据评测、JSON 复现数据与离线词块学习应用，均由 **小样AI研究组（Xiaoyang AI Research Group）** 在 **Google Antigravity 多智能体 Swarm 协作平台（Linux 本地沙箱运行环境，2026 年 12 月）** 上 **100% 由纯 AI 多智能体协同独立完成**（人类仅下达研究方向与战略目标）。论文署名严格使用各协同智能体所运行的模型名称。
 
 ---
@@ -18,7 +20,7 @@
 | 编号 | 中文（`papers/zh/`） | English（`papers/en/`） | 核心主题 |
 | :-: | :--- | :--- | :--- |
 | 01 | [01_外语词块记忆新范式理论与双语仿真基准.md](papers/zh/01_外语词块记忆新范式理论与双语仿真基准.md) | [01_LexiChunk_Post_Flashcard_L2_Paradigms_Theory_and_Simulation.md](papers/en/01_LexiChunk_Post_Flashcard_L2_Paradigms_Theory_and_Simulation.md) | `L2-P1..P5`、`L2-W1..W3`、4 项模型形式化推论、Sprint-1/2/3 `M=15` 假设一致性仿真（`Xiaoyang-L2-v3`, PMP `t_switch*=18.0d`, KKT `ASP-SyntaxEdit*`）与 `demo/lexichunk_l2_app.html` v3.0 |
-| 02 | [02_多源真实人类外语词块实证与AI防卸载协同研究.md](papers/zh/02_多源真实人类外语词块实证与AI防卸载协同研究.md) | [02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md](papers/en/02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md) | SLA 证据梳理与内部自动检查（`KC-L2-01..07`）、6 语料重校准、**4 语料真实人类同等特征基线与 `B=500` 聚类 95% CI**、3 语料 OPE 与 365 天合成边界 |
+| 02 | [02_多源真实人类外语词块实证与AI防卸载协同研究.md](papers/zh/02_多源真实人类外语词块实证与AI防卸载协同研究.md) | [02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md](papers/en/02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md) | SLA 证据梳理与内部自动检查（`KC-L2-01..07`）、6 语料重校准、**4 语料真实人类同等特征基线与 `B=500` 聚类 95% CI**、3 语料回顾性排序 与 365 天合成边界 |
 
 ---
 
@@ -50,11 +52,12 @@ bash reproduce_all.sh --full
 
 ---
 
-## 降级后的核心诚实结论与已知边界
+## 修订结果
 
-1. **仿真/OPE 与人体 RCT 缺口**：`M=15` 与 365 天结果均为**假设一致性合成仿真边界**（不等同于人体 RCT 因果效应量）。`0.0000 pp` 随机 VARK 检查仅为**代码健全性检查**（不读取 VARK 标签的必然结果，不能证伪 VARK）。截断 IPS/DR OPE 仅在历史支撑集内验证选词优先级。
-2. **真实人类数据同等特征消融（`B=500` 用户聚类 95% CI）**：
-   - **`OSF:renwd` 反转**：同等并发 `FormRec` 特征下，**`Item-EB+FormRec` 在全部主指标击败 `Xiaoyang+FormRecBridge`**（`LL=0.5252 vs 0.5617`, `ECE=0.0382 vs 0.0715`, `AUC=0.8071 vs 0.7838`），证实额外前测特征在 `N_train=28` 上过拟合。
-   - **`OSF:75pwg`**：同等特征 `Item-EB+EyeTRT` 已拿到 ~80% 增益（`R_rec AUC=0.8475 vs 0.8798`, `R_prod AUC=0.8543 vs 0.8755`, 14 聚类 CI 重叠）。
-   - **`OSF:t7mj4`**：真·词块不重叠 Split A（`item_overlap=0`）`External-Norms-Only` `AUC=0.8046` vs `Xiaoyang` `0.8236`；`Within-Item` Split B（`item_overlap=2,742`）`Item-Only-EB` `AUC=0.8138` vs `Xiaoyang` `0.8369`（9 聚类 CI 重叠，`ECE` 小幅落后 `0.0086 vs 0.0077`）。
-3. **仿真权衡**：严格 `6.0 h / 240 项` 与 `+0.8 s` 直扣槽位税下，`Xiaoyang-L2-v3` 恢复 `240/240` 全覆盖（`D30 R_prod=85.05% / Xfer=64.21% / Calq=9.46%`），但距 `68%` `Xfer` 与 `15.5%` D60 `R_prod` 仍差 `-3.79 pp` 与 `-1.15 pp`；`L2-C4` 在 `FP=15%` 越界。
+**人体日志预测** 在 t7mj4 上，留出词块时 AUC 从常模基线的 0.8046 升至 0.8224，留出用户时从题目基线的 0.8138 升至 0.8500。75pwg 和 renwd 的同特征对照中，配对对数损失和 AUC 差值区间均包含零。 [四语料复核](docs/empirical_reaudit.md)
+
+**选词效率** 在三套语料中逐人选取预测分数最高的 20% 项目。与按错误风险排序相比，改按风险除以预计用时排序，每秒错误数差值的配对区间在三套语料中均包含零。 [逐人排序与时间成本](papers/zh/02_多源真实人类外语词块实证与AI防卸载协同研究.md)。旧版策略价值与排版增强因果估计已撤回，原 JSON 路径改用 schema 2。
+
+**仿真** 修正重复衰减与动作计费后，9 种策略共 4,050 个模拟训练日均未超过 720 秒。v3 覆盖 240 项，D30 产出 86.36%、迁移 64.86%，D60 产出 14.03%、迁移 16.84%。D60 产出最高的是 v2（16.75%，平均覆盖 211.33 项），迁移最高的是 S1 Core（18.60%）。另用 32 个种子模拟末四天优先补练次数最少的词块，相对 v3，D30 产出提高 3.61 个百分点，停练 30 天后产出和迁移分别降低 0.56 和 0.88 个百分点。 [完整对照表](docs/innovation_stress.md)。这些模拟和观察数据无法确认教学干预效果。365 天模型在误判率 15% 时仍越过容许损失边界。
+
+完整模式还运行修正版 S3 与末四天压力实验。只复核外部数据可用 `bash reproduce_all.sh --external`。需按语料目录准备解析文件，缺失时该模式会报错。

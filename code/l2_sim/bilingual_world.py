@@ -117,7 +117,10 @@ class BilingualChunkWorld:
         n_idioms: int = 60,
         n_frames: int = 12,
         rt_deadline_ms: float = 2800.0,
+        *,
+        legacy_double_decay: bool = False,
     ) -> None:
+        self.legacy_double_decay = legacy_double_decay
         self.seed = seed
         self.rng = random.Random(seed)
         self.rt_deadline_ms = rt_deadline_ms
@@ -323,7 +326,11 @@ class BilingualChunkWorld:
         """Execute one strictly time-billed L2 learning interaction."""
         it = self.items[item_id]
         self._decay_item(it, t_days)
-        p_rec, p_prod, _xfer, p_calq, exp_rt = self._recall_probs(it, t_days)
+        # Traces are already at t_days. Project zero additional time while
+        # keeping last_t_days intact for spacing below. Replay the former
+        # second projection only for historical benchmark comparisons.
+        projection_time = t_days if self.legacy_double_decay else it.last_t_days
+        p_rec, p_prod, _xfer, p_calq, exp_rt = self._recall_probs(it, projection_time)
 
         # Sample behavioral outcomes BEFORE updating latent traces
         recalled_rec = self.rng.random() < p_rec
