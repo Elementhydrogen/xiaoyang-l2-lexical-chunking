@@ -1,0 +1,409 @@
+{
+  "protocol": "Project #2 LexiChunk L2 Sprint-2 Real Public Human L2 Evaluation (strictly causal, zero learner/future leakage)",
+  "corpora": {
+    "osf_75pwg_eyetracking_collocations": {
+      "corpus": "OSF:75pwg L2 Collocations + Eye-Tracking (64 learners x 12 collocations)",
+      "split_protocol": "Strict 80/20 learner holdout stratified by TE (zero learner leakage)",
+      "tasks": {
+        "form_recognition_R_rec": {
+          "stats": {
+            "total_rows": 768,
+            "train_rows": 600,
+            "test_rows": 168,
+            "test_acc": 0.67262
+          },
+          "models": {
+            "Global-Mean": {
+              "metrics_test": {
+                "logloss": 0.635974,
+                "rmse_bins": 0.272331,
+                "ece": 0.040952,
+                "auc": 0.5,
+                "brier": 0.22188,
+                "mae": 0.454544
+              }
+            },
+            "Freq-Only": {
+              "metrics_test": {
+                "logloss": 0.631791,
+                "rmse_bins": 0.105034,
+                "ece": 0.040949,
+                "auc": 0.557442,
+                "brier": 0.220156,
+                "mae": 0.448861
+              }
+            },
+            "Item-Only-EB": {
+              "metrics_test": {
+                "logloss": 0.621122,
+                "rmse_bins": 0.127506,
+                "ece": 0.040951,
+                "auc": 0.591231,
+                "brier": 0.215054,
+                "mae": 0.434375
+              }
+            },
+            "Xiaoyang-L2-Observable-Base": {
+              "metrics_test": {
+                "logloss": 0.505251,
+                "rmse_bins": 0.139087,
+                "ece": 0.093971,
+                "auc": 0.781657,
+                "brier": 0.167923,
+                "mae": 0.348256
+              },
+              "gate_info": {
+                "gate_active": false,
+                "n_train": 600,
+                "selected_gamma": 0.0
+              }
+            },
+            "Xiaoyang-L2-Observable+EyeTRT": {
+              "metrics_test": {
+                "logloss": 0.409391,
+                "rmse_bins": 0.088656,
+                "ece": 0.054038,
+                "auc": 0.879807,
+                "brier": 0.126825,
+                "mae": 0.248773
+              },
+              "gate_info": {
+                "gate_active": false,
+                "n_train": 600,
+                "selected_gamma": 0.0
+              },
+              "trt_weight": 1.53251
+            }
+          },
+          "deltas": {
+            "xy_trt_minus_item_only": {
+              "logloss": -0.211731,
+              "rmse_bins": -0.03885,
+              "ece": 0.013087,
+              "auc": 0.288576,
+              "brier": -0.088229
+            },
+            "eye_trt_gain_over_base": {
+              "logloss": -0.09586,
+              "rmse_bins": -0.050431,
+              "ece": -0.039933,
+              "auc": 0.09815,
+              "brier": -0.041098
+            }
+          }
+        },
+        "form_recall_R_prod": {
+          "stats": {
+            "total_rows": 768,
+            "train_rows": 600,
+            "test_rows": 168,
+            "test_acc": 0.50595
+          },
+          "models": {
+            "Global-Mean": {
+              "metrics_test": {
+                "logloss": 0.704212,
+                "rmse_bins": 0.307561,
+                "ece": 0.074286,
+                "auc": 0.5,
+                "brier": 0.255483,
+                "mae": 0.500813
+              }
+            },
+            "Freq-Only": {
+              "metrics_test": {
+                "logloss": 0.697272,
+                "rmse_bins": 0.138458,
+                "ece": 0.074285,
+                "auc": 0.568462,
+                "brier": 0.251924,
+                "mae": 0.494517
+              }
+            },
+            "Item-Only-EB": {
+              "metrics_test": {
+                "logloss": 0.658728,
+                "rmse_bins": 0.110432,
+                "ece": 0.074294,
+                "auc": 0.670659,
+                "brier": 0.23262,
+                "mae": 0.446936
+              }
+            },
+            "Xiaoyang-L2-Observable-Base": {
+              "metrics_test": {
+                "logloss": 0.54514,
+                "rmse_bins": 0.113498,
+                "ece": 0.09324,
+                "auc": 0.793125,
+                "brier": 0.185087,
+                "mae": 0.375733
+              },
+              "gate_info": {
+                "gate_active": false,
+                "n_train": 600,
+                "selected_gamma": 0.0
+              }
+            },
+            "Xiaoyang-L2-Observable+EyeTRT": {
+              "metrics_test": {
+                "logloss": 0.47168,
+                "rmse_bins": 0.108232,
+                "ece": 0.078903,
+                "auc": 0.875549,
+                "brier": 0.143349,
+                "mae": 0.285168
+              },
+              "gate_info": {
+                "gate_active": false,
+                "n_train": 600,
+                "selected_gamma": 0.0
+              },
+              "trt_weight": 1.52145
+            }
+          },
+          "deltas": {
+            "xy_trt_minus_item_only": {
+              "logloss": -0.187048,
+              "rmse_bins": -0.0022,
+              "ece": 0.004609,
+              "auc": 0.20489,
+              "brier": -0.089271
+            },
+            "eye_trt_gain_over_base": {
+              "logloss": -0.07346,
+              "rmse_bins": -0.005266,
+              "ece": -0.014337,
+              "auc": 0.082424,
+              "brier": -0.041738
+            }
+          }
+        }
+      }
+    },
+    "osf_renwd_collocations_ldt": {
+      "corpus": "OSF:renwd L2 Collocations Form Recall (36 learners x 15 collocations = 540 trials)",
+      "split_protocol": "Strict 80/20 learner holdout stratified by Condition (zero learner leakage)",
+      "stats": {
+        "total_rows": 540,
+        "train_rows": 420,
+        "test_rows": 120,
+        "test_form_recall_acc": 0.45833,
+        "test_form_recog_acc": 0.71667,
+        "empirical_L2_04_gap_pp": 27.04
+      },
+      "models": {
+        "Global-Mean": {
+          "metrics_test": {
+            "logloss": 0.689811,
+            "rmse_bins": 0.252763,
+            "ece": 0.008333,
+            "auc": 0.5,
+            "brier": 0.248333,
+            "mae": 0.497222
+          }
+        },
+        "Item-Only-EB": {
+          "metrics_test": {
+            "logloss": 0.652876,
+            "rmse_bins": 0.077323,
+            "ece": 0.023003,
+            "auc": 0.658881,
+            "brier": 0.230401,
+            "mae": 0.46254
+          }
+        },
+        "Condition-Only": {
+          "metrics_test": {
+            "logloss": 0.659651,
+            "rmse_bins": 0.182589,
+            "ece": 0.090291,
+            "auc": 0.638462,
+            "brier": 0.233339,
+            "mae": 0.478701
+          }
+        },
+        "Xiaoyang-L2-Observable-PreTest": {
+          "metrics_test": {
+            "logloss": 0.71054,
+            "rmse_bins": 0.155933,
+            "ece": 0.101547,
+            "auc": 0.56014,
+            "brier": 0.256795,
+            "mae": 0.479257
+          },
+          "gate_info": {
+            "gate_active": true,
+            "n_train": 420,
+            "selected_gamma": 0.0,
+            "best_inner_cv_logloss": 0.623619
+          }
+        },
+        "Xiaoyang-L2-Observable+FormRecBridge": {
+          "metrics_test": {
+            "logloss": 0.561682,
+            "rmse_bins": 0.088156,
+            "ece": 0.071469,
+            "auc": 0.783776,
+            "brier": 0.189655,
+            "mae": 0.383658
+          },
+          "gate_info": {
+            "gate_active": true,
+            "n_train": 420,
+            "selected_gamma": 0.0,
+            "best_inner_cv_logloss": 0.487523
+          }
+        }
+      },
+      "deltas": {
+        "xy_pretest_minus_item_only": {
+          "logloss": 0.057664,
+          "rmse_bins": 0.07861,
+          "ece": 0.078544,
+          "auc": -0.098741,
+          "brier": 0.026394
+        },
+        "formrec_bridge_gain_over_pretest": {
+          "logloss": -0.148858,
+          "rmse_bins": -0.067777,
+          "ece": -0.030078,
+          "auc": 0.223636,
+          "brier": -0.06714
+        }
+      }
+    },
+    "dv_nxej0z_chinese_mwe_wm": {
+      "corpus": "DV:NXEJ0Z (2025) L2 Chinese Chunk Formation & Working Memory",
+      "small_n_boundary_note": "Exp.02 has N=20 longitudinal learners (T1..T4); evaluated via strict 5-fold out-of-fold subject CV predicting DualT4 strictly from T1..T3.",
+      "exp1_empirical_L2_01": {
+        "learner_single_mwe": 0.7473,
+        "learner_dual_mwe": 0.5682,
+        "learner_wm_drop_pp": 17.91,
+        "native_wm_drop_pp": 1.31,
+        "wm_span_vs_drop_pearson_r": -0.1036
+      },
+      "exp2_longitudinal_models": {
+        "Global-Mean": {
+          "metrics_oof_cv5": {
+            "logloss": 0.391677,
+            "rmse_bins": 0.053192,
+            "ece": 0.0,
+            "auc": 0.398754,
+            "brier": 0.114439,
+            "mae": 0.07636
+          }
+        },
+        "Last-Step-Persistence (DualT3)": {
+          "metrics_oof_cv5": {
+            "logloss": 0.386641,
+            "rmse_bins": 0.085645,
+            "ece": 0.080783,
+            "auc": 0.665939,
+            "brier": 0.116263,
+            "mae": 0.080783
+          }
+        },
+        "Single-Task-Only (T1..T3)": {
+          "metrics_oof_cv5": {
+            "logloss": 0.372044,
+            "rmse_bins": 0.038716,
+            "ece": 3.6e-05,
+            "auc": 0.638798,
+            "brier": 0.110317,
+            "mae": 0.044885
+          }
+        },
+        "Xiaoyang-L2-Observable": {
+          "metrics_oof_cv5": {
+            "logloss": 0.369248,
+            "rmse_bins": 0.017136,
+            "ece": 0.004102,
+            "auc": 0.661317,
+            "brier": 0.109715,
+            "mae": 0.041192
+          }
+        }
+      }
+    },
+    "osf_t7mj4_chinese_mwe_115k": {
+      "corpus": "OSF:t7mj4 Chinese 3-Char MWEs (115,164 trials, 42 participants x 2,742 MWEs)",
+      "split_protocol": "Strictly causal chronological 80/20 trial_index split per participant (zero leakage)",
+      "stats": {
+        "total_trials": 115164,
+        "participants": 42,
+        "train_trials": 92106,
+        "test_trials": 23058,
+        "test_acc": 0.94232,
+        "temporal_leakage_violations": 0
+      },
+      "models": {
+        "Global-Mean": {
+          "metrics_test": {
+            "logloss": 0.220682,
+            "rmse_bins": 0.013265,
+            "ece": 0.003873,
+            "auc": 0.5,
+            "brier": 0.054369,
+            "mae": 0.105281
+          }
+        },
+        "Freq-Only": {
+          "metrics_test": {
+            "logloss": 0.21062,
+            "rmse_bins": 0.01625,
+            "ece": 0.006257,
+            "auc": 0.671132,
+            "brier": 0.053058,
+            "mae": 0.102061
+          }
+        },
+        "Item-Only-EB": {
+          "metrics_test": {
+            "logloss": 0.223273,
+            "rmse_bins": 0.020146,
+            "ece": 0.01565,
+            "auc": 0.5,
+            "brier": 0.054598,
+            "mae": 0.094863
+          }
+        },
+        "Xiaoyang-L2-Observable": {
+          "metrics_test": {
+            "logloss": 0.172864,
+            "rmse_bins": 0.005936,
+            "ece": 0.002437,
+            "auc": 0.831346,
+            "brier": 0.045963,
+            "mae": 0.091673
+          },
+          "gate_info": {
+            "gate_active": false,
+            "n_train": 92106,
+            "selected_gamma": 0.0
+          },
+          "params": {
+            "intercept": 3.45042,
+            "user_eb": 1.02353,
+            "prior_user_rt": 0.02031,
+            "ccl_fre": 0.13887,
+            "MI_CCL": -0.22876,
+            "familiarity": 1.02829,
+            "transparency": 0.26979,
+            "ambiguity": -0.2024
+          }
+        }
+      },
+      "deltas": {
+        "xy_minus_item_only": {
+          "logloss": -0.050409,
+          "rmse_bins": -0.01421,
+          "ece": -0.013213,
+          "auc": 0.331346,
+          "brier": -0.008635
+        }
+      }
+    }
+  },
+  "runtime_sec": 4.24
+}
