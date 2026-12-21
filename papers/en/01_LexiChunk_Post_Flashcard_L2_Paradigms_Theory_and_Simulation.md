@@ -3,11 +3,11 @@
 # LexiChunk: Post-Flashcard Second-Language Lexical Chunking Paradigms, Mathematical Foundations, and Equal-Time Bilingual Simulation
 
 **Authors**: **Gemini Neon (High)**, **Gemini Neon (XHigh)**, **Gemini Helium (High)**, **Gemini Helium (Medium)**  
-**Affiliation**: Xiaoyang AI Research Group (Neuro-Cognitive Dynamics Theory Group / Memory Paradigm & Interaction Group / Cognitive Simulation Lab / Interdisciplinary Exploration Group / Red-Team Audit Office)  
-**Pure-AI Research & Environment Statement**: This paper is a **100% pure-AI multi-agent collaborative research output** (human participation was restricted to high-level strategic direction; all literature audits, paradigm designs, mathematical proofs, bilingual simulation code, offline application engineering, and internal peer reviews were executed autonomously by AI agents). Research was conducted on the **Google Antigravity multi-agent Swarm platform (local Linux sandbox environment, December 2026)**.  
-**Research Stage**: Project #2 (`LexiChunk L2`) Sprint-1 → Sprint-2 Consolidation Paper 1 · Governed by Red-Team Charter `XY-L2-AUDIT-2026-001`  
+**Affiliation**: Xiaoyang AI Research Group (Theory Modeling / Paradigm Design / Simulation Lab / Internal Automated Verification)  
+**Pure-AI Research & Environment Statement**: This paper is a **100% pure-AI multi-agent collaborative research output** (human participation was restricted to high-level strategic direction; all literature reviews, paradigm designs, formal derivations, bilingual simulation code, offline application engineering, and internal automated checks were executed autonomously by AI agents). Research was conducted on the **Google Antigravity multi-agent Swarm platform (local Linux sandbox environment, December 2026)**.  
+**Research Stage**: Project #2 (`LexiChunk L2`) Sprint-1 → Sprint-3 Consolidation Paper 1  
 **Companion Paper**: Real human L2 corpus validation (4 predictive corpora + 6-corpus empirical recalibration) and 365-day human-AI anti-offloading simulation (`L2-C1`–`L2-C4`) are presented in [Paper 2](02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md).  
-**Scientific Scope Disclaimer**: All simulation metrics reported in this paper arise from a **non-circular, 100%-billed bilingual cognitive simulator** (`code/l2_sim/bilingual_world.py`) and **analytical/mechanistic theorem verifiers** (`code/theory/verify_l2_chunk_theory.py`). They evaluate algorithmic mechanisms, trade-offs, and failure modes under strict equal-time budgets, and **must not be equated directly with clinical human randomized controlled trial (RCT) effect sizes**.
+**Scientific Scope Disclaimer**: All simulation metrics reported in this paper arise from an **assumption-consistency and sensitivity bilingual cognitive simulator** (`code/l2_sim/bilingual_world.py`, 100%-billed equal-time budget) and **model-derived analytical verifiers** (`code/theory/verify_l2_chunk_theory.py`). Because simulator dynamics encode researcher-specified cognitive assumptions, simulation results evaluate internal consistency, trade-offs, and failure modes under equal-time budgets and **must not be equated with clinical human randomized controlled trial (RCT) effect sizes**.
 
 ---
 
@@ -15,24 +15,24 @@
 
 Second-language (L2) vocabulary tools remain trapped between two structural failure modes. Isolated single-word flashcards ($L = 1$) achieve high receptive recognition throughput per hour, yet strip away collocational mutual information, inducing severe receptive–productive asymmetry (`L2-04`) and first-language (L1) literal calque errors (`L2-03`). Conversely, naive whole-sentence or static phrase memorization ($L \ge 7$ or fixed verbatim strings) triggers Cowan's 4-slot working-memory overload (`L2-01`), equal-time reading-budget dilution, and frozen-slot rigidity (`L2-02`) where recall collapses whenever a grammatical slot filler changes.
 
-We present **LexiChunk (`Xiaoyang-L2`)**, an integrated post-flashcard L2 lexical-chunking framework governed by a strict red-team charter (`XY-L2-AUDIT-2026-001`, Kill Criteria `KC-L2-01`–`KC-L2-07`, 100% equal-time billing of reading, typing, feedback, and rest, and zero-tolerance bans on `VARK`, passive sleep learning, un-gated sleep TMR, un-gated calque exposure, and hyperbolic viewports). First, we formulate **five novel L2 chunking paradigms (`L2-P1`–`L2-P5`)** and **three audited zero-oracle architectures (`L2-W1`–`L2-W3`)**, resolving Sprint-1 multi-mode budget dilution via a Multi-Objective Utility-Per-Second router (`MUPS-Router`) and domain-isolated productive fluency pacing (`Xiaoyang-L2-v2`). Second, we derive and numerically verify **four foundational mathematical theorems** (`verify_l2_chunk_theory.py`, Exit 0, `0.015 s`) establishing optimal chunk length $L^* \in \{2, 3, 4\}$ (`2` transparent / `3` phrasal / `4` opaque idiom), the slot-generalization entropy bifurcation ($H^* = 1.35\text{ nats}, K_{\text{eff}} = 3.86$), the L1–L2 NMPH repulsion ceiling ($a_{\text{flip}} = 0.6114$) and fossilization saddle-node ($u_{\text{SN}}^* = 0.4926$), and the serial $O(L) \to$ holistic $O(1)$ Wald/DDM automaticity RT transition (`-94.56%` length-slope collapse), together with their empirical recalibration across 6 real human L2 corpora. Third, across `M = 15` seeds under strict `6.0 h` iso-time budgets (`240` L2 units: `120` transparent collocations, `60` semi-transparent phrasal verbs, `60` opaque idioms), `Xiaoyang-L2-v2 (+0.8sTax)` lifts Day-60 timed production (`R_prod`) from `6.95%` (`Static-Chunk-FSRS6`) and `9.81%` (`Xiaoyang-L2-Core`) to **`16.74%`** (`+70.6%` over Core), reaches `69.2%` of the simulator's exact `3.98%` Day-90 dynamical blackout ceiling (`2.75%`), and scales to **`8.45%`–`9.46%`** Day-90 `R_prod` under distributed `60d × 360s/d` scheduling—while all three anti-cheat negative controls (`ASP-Calque-Ungated`, `Overlong-Chunk-7tok`, `SameScreen-Confusable-Colloc`) collapse to `0.46%–6.04%` Day-30 `R_prod` and `71.46%–92.19%` `Calque_Err`. We explicitly document the honest `Xfer` trade-off (`56.65%` vs. `Xiaoyang-L2-Core` `70.10%` at Day 30) and release a zero-dependency single-file offline learning application (`demo/lexichunk_l2_app.html`, `85.6 KB`, `0` external URLs).
+We present **LexiChunk (`Xiaoyang-L2`)**, an integrated post-flashcard L2 lexical-chunking framework governed by explicit design constraints (`KC-L2-01`–`KC-L2-07`, 100% equal-time billing of reading, typing, feedback, and rest, and exclusions of `VARK`, passive sleep learning, un-gated sleep TMR, un-gated calque exposure, and hyperbolic viewports). First, we formulate **five L2 chunking paradigms (`L2-P1`–`L2-P5`)** and **three zero-oracle routing extensions (`L2-W1`–`L2-W3`)**, addressing Sprint-1 multi-mode budget dilution via a Multi-Objective Utility-Per-Second router (`MUPS-Router`) and domain-isolated productive fluency pacing (`Xiaoyang-L2-v2` / `v3`). Second, we derive and numerically check **four model-derived propositions** (`verify_l2_chunk_theory.py`, Exit 0, `0.015 s`) establishing optimal chunk length $L^* \in \{2, 3, 4\}$ (`2` transparent / `3` phrasal / `4` opaque idiom), the slot-generalization entropy bifurcation ($H^* = 1.35\text{ nats}, K_{\text{eff}} = 3.86$), the L1–L2 NMPH repulsion ceiling ($a_{\text{flip}} = 0.6114$) and fossilization saddle-node ($u_{\text{SN}}^* = 0.4926$), and the serial $O(L) \to$ holistic $O(1)$ Wald/DDM automaticity RT transition (`-94.6%` length-slope drop), together with their empirical recalibration across 6 real human L2 corpora. Third, across `M = 15` seeds (`Mean ± SD`) under strict `6.0 h` iso-time budgets (`240` L2 units: `120` transparent collocations, `60` semi-transparent phrasal verbs, `60` opaque idioms), `Xiaoyang-L2-v2 (+0.8sTax)` lifts Day-60 timed production (`R_prod`) from `6.95%` (`Static-Chunk-FSRS6`) and `9.81%` (`Xiaoyang-L2-Core`) to **`16.74%`** (`+70.6%` over Core), reaches `69.2%` of the simulator's exact `3.98%` Day-90 dynamical blackout ceiling (`2.75%`), and scales to **`8.45%`–`9.46%`** Day-90 `R_prod` under distributed `60d × 360s/d` scheduling—while all three negative controls (`ASP-Calque-Ungated`, `Overlong-Chunk-7tok`, `SameScreen-Confusable-Colloc`) collapse to `0.46%–6.04%` Day-30 `R_prod` and `71.46%–92.19%` `Calque_Err`. We explicitly document the `Xfer` trade-off (`56.65%` vs. `Xiaoyang-L2-Core` `70.10%` at Day 30; partially recovered to `64.21%` in `Xiaoyang-L2-v3`) and release a zero-dependency single-file offline learning application (`demo/lexichunk_l2_app.html` v3.0, `175.2 KB`, `120` CC-BY-4.0 items, `0` external URLs).
 
 ---
 
-## 1. Problem Formulation: The Opacity–Polysemy–L1-Transfer Paradox and Charter Constraints
+## 1. Problem Formulation: The Opacity–Polysemy–L1-Transfer Paradox and Design Constraints
 
-### 1.1 Four Mandatory L2 Cognitive Traps (`XY-L2-AUDIT-2026-001`)
+### 1.1 Four L2 Cognitive Traps
 
-Second-language multi-word expressions (MWEs) span a continuous **semantic opacity spectrum**—from transparent collocations (*make a decision*, *heavy rain*), through semi-transparent polysemous phrasal verbs (*take off*, *put up with*), to non-compositional opaque idioms (*spill the beans*, *burn the midnight oil*). Empirical SLA research (Nation, 2013; Boers et al., 2014; Conklin & Schmitt, 2008; Siyanova-Chanturia et al., 2011; Yanagisawa & Webb, 2021; Li & Lei, 2022; Wolter et al., 2025) identifies four failure modes that any credible L2 memory architecture must confront simultaneously:
+Second-language multi-word expressions (MWEs) span a continuous **semantic opacity spectrum**—from transparent collocations (*make a decision*, *heavy rain*), through semi-transparent polysemous phrasal verbs (*take off*, *put up with*), to non-compositional opaque idioms (*spill the beans*, *burn the midnight oil*). Empirical SLA research (Nation, 2013; Boers et al., 2014; Conklin & Schmitt, 2008; Siyanova-Chanturia et al., 2011; Uchihara et al., 2019; Nakata & Elgort, 2021; Yanagisawa & Webb, 2021; Li & Lei, 2022) identifies four failure modes that an L2 memory architecture must confront simultaneously:
 
-1. **`L2-01` Working-Memory 4-Slot Overload**: Following Cowan (2001, 2010), novice L2 working memory holds at most $K_{\text{WM}} = 4$ unchunked lexical items. Presenting overlong unchunked strings ($L \ge 6\text{–}7$ tokens) spills beyond attentional focus, collapsing encoding survival.
+1. **`L2-01` Working-Memory 4-Slot Overload**: Following Cowan (2001, 2010), novice L2 working memory holds at most $K_{\text{WM}} = 4$ unchunked lexical items. Presenting overlong unchunked strings ($L \ge 6\text{–}7$ tokens) spills beyond attentional focus, reducing encoding survival.
 2. **`L2-02` Frozen-Slot Rigidity**: Rehearsing fixed verbatim strings (*"make a big decision"*) produces high recognition of the exact string but fails when an open grammatical slot changes (*"make an informed decision"*).
 3. **`L2-03` L1 Negative Transfer and Calque Fossilization**: Literal L1 word-for-word translation equivalents (*"open the light"*, *"learn knowledge"*, *"do a decision"*) compete directly with idiomatic L2 collocations. Un-gated novice exposure to ungrammatical L1 calques implants durable false familiarity because familiarity decays ~31× slower than episodic source tags.
 4. **`L2-04` Receptive–Productive Asymmetry and Timed-Production Collapse**: Learners frequently recognize an L2 collocation in reading ($p_{\text{rec}} > 0.80$) while failing or stalling past conversational deadlines during active production ($p_{\text{prod}} \ll p_{\text{rec}}$).
 
-### 1.2 Hard Red-Team Charter and Kill Criteria (`KC-L2-01`–`KC-L2-07`)
+### 1.2 Design Constraints and Internal Automated Checks (`KC-L2-01`–`KC-L2-07`)
 
-All designs, equations, and simulations in Project #2 obey the binding charter `docs/audit/l2_red_team_lit_and_charter.md`:
+All designs, equations, and simulations in Project #2 obey the internal automated check constraints documented in `docs/audit/l2_red_team_lit_and_charter.md`:
 - **Zero-tolerance `[RED]` bans**: `VARK` learning styles, passive sleep learning / blind sleep TMR, binaural beats / 40 Hz entrainment, un-gated exposure to ungrammatical L1 verbatim calques (`ASP-Calque-Ungated`), unbilled "free-lunch" chunking, and the hyperbolic Poincaré viewport (`W4b`, formally rejected in Project #1).
 - **Mandatory Kill Criteria (`KC-L2-01`–`KC-L2-07`)**:
   - `KC-L2-01`: 100% iso-time billing of reading, typing/production, corrective feedback, novel-context reading (`+0.8 s`), truth sealing (`+8.0 s`), and waking rest inside the shared `6.0 h` budget.
@@ -61,9 +61,9 @@ Building exclusively on surviving Project #1 primitives (`PSER`, `CMTF`, maturit
 
 Opaque idioms ($\omega \ge 0.70$) bypass `CMTF-Frame` and route to a `W1` closed 2-simplex triad (`rho_corr = 0.35`, `+10 s` billed forge tax) with a domain-isolated `active_deck_cap`.
 
-### 2.2 Audited Wild-Brain Breakthroughs (`L2-W1`–`L2-W3`) and Sprint-2 `MUPS-Router` (`Xiaoyang-L2-v2`)
+### 2.2 Routing Extensions (`L2-W1`–`L2-W3`) and Sprint-2 `MUPS-Router` (`Xiaoyang-L2-v2`)
 
-To solve the Opacity–Polysemy–L1-Transfer Paradox and Sprint-1's two measured bottlenecks (multi-mode budget dilution and the Day-90 `R_prod` blackout floor), two audited specifications (`docs/wild_brain/l2_wild_routes_s1.md`, `#86 [APPROVED]` with Conditions C1–C4; `docs/wild_brain/l2_d90_floor_and_budget_fix.md`, `#104 [APPROVED]` with Conditions C1–C4) introduce:
+To address the Opacity–Polysemy–L1-Transfer Paradox and Sprint-1's two measured bottlenecks (multi-mode budget dilution and the Day-90 `R_prod` blackout floor), two internally checked specifications (`docs/wild_brain/l2_wild_routes_s1.md`, Conditions C1–C4; `docs/wild_brain/l2_d90_floor_and_budget_fix.md`, Conditions C1–C4) introduce:
 
 1. **`L2-W1` (`IB-Chunk`)**: Rate-distortion Information-Bottleneck dynamic chunking governed by dynamic effective working-memory load $s_{\text{eff}}(L, \hat{C}_t) = 1 + (L - 1)(1 - \hat{C}_t) \le 4.0$. Under `#86` Condition C1, multi-stage idiom expansion enforces $L_{\text{added}} \le \lfloor 4.0 - s_{\text{core}} \rfloor$ per stage so effective WM load never exceeds `4.0`.
 2. **`L2-W2` (`L1-Calque-Steering`)**: Two-phase Control Barrier Function ($\theta_{\text{CBF}} = 0.55$) pairing **valid positive-contrast frames** (e.g., *make a decision* vs. spaced *do homework*, zero ungrammatical string exposure) inside the NMPH repulsion ceiling $a_{\text{comp}} \le 0.60$ (`#86` Condition C2), deferring late-stage `ASP-Calque` to consolidated items.
@@ -72,11 +72,11 @@ To solve the Opacity–Polysemy–L1-Transfer Paradox and Sprint-1's two measure
 
 ---
 
-## 3. Four Foundational Mathematical Theorems and Empirical Calibration Bridge
+## 3. Four Model-Derived Propositions and Empirical Calibration Bridge
 
-All four foundational theorems are derived in `docs/theory/L2_CHUNKING_MATHEMATICAL_THEORY.md` and verified numerically in `code/theory/verify_l2_chunk_theory.py` (`numpy`, `scipy`; Exit 0, runtime `0.015 s`; output: `data/theory__l2_chunk_theory.json`).
+All four model-derived propositions are formulated in `docs/theory/L2_CHUNKING_MATHEMATICAL_THEORY.md` and checked numerically in `code/theory/verify_l2_chunk_theory.py` (`numpy`, `scipy`; Exit 0, runtime `0.015 s`; output: `data/theory__l2_chunk_theory.json`). They represent closed-form consequences of the specified cognitive equations rather than empirical proofs about human brains.
 
-### 3.1 Theorem 1: Optimal Chunk Length $L^* \in \{2, 3, 4\}$ (`L2-01` + Equal-Time Billing)
+### 3.1 Proposition 1: Optimal Chunk Length $L^* \in \{2, 3, 4\}$ (`L2-01` + Equal-Time Billing)
 
 Balancing geometrically diminishing submodular PMI/MDL bond savings $B_{\text{sum}}(L;\tau) = \frac{1 - r_\tau^{L-1}}{1 - r_\tau}$ and non-compositional idiom gestalt $G_{\text{idiom}}(\tau)\sigma(6(L - L_{\text{core}} + 0.35))$ against Cowan's 4-slot WM survival $S_{\text{WM}}(L; K_{\text{WM}}) = \exp(-\lambda_{\text{WM}}\max(0, L - K_{\text{WM}})^{1.6})$ ($\lambda_{\text{WM}} = 0.34$) and 100%-billed trial time $T_{\text{trial}}(L) = 4.5 + 1.35 L\text{ s}$ yields the equal-time retention rate:
 
@@ -90,7 +90,7 @@ $$U_{\text{rate}}(L; \tau, K_{\text{WM}}) = 3600 \cdot \frac{V_{\text{enc}}(L; \
 
 At $L = 7$ (`Overlong-Chunk-7tok`), $S_{\text{WM}}(7; 4) = \mathbf{0.1392}$ (86.1% survival loss). Removing both WM capacity and token time billing ($\lambda_{\text{WM}} = 0, t_{\text{tok}} = 0$) causes $L^*$ to diverge to $L = 10$, proving both constraints are jointly necessary.
 
-### 3.2 Theorem 2: Slot Generalization vs. Frozen-Slot Rigidity Bifurcation (`L2-02`)
+### 3.2 Proposition 2: Slot Generalization vs. Frozen-Slot Rigidity Bifurcation (`L2-02`)
 
 For slot-substitution Shannon entropy $H_{\text{slot}} = -\sum_{m=1}^K p_m \ln p_m$ ($K_{\text{eff}} = e^{H_{\text{slot}}}$), coupled frame-binding $B_{\text{frame}}$ and abstract slot-schema generalization $G_{\text{slot}}$ evolve via:
 
@@ -102,7 +102,7 @@ with $H_{\text{crit}} = \ln(2.5) = 0.9163\text{ nats}$. Steady-state analysis ex
 - **Phase III — Premature Over-Scattering ($H > 2.74\text{ nats}$)**: At $H = 2.85\text{ nats}$, frame binding degrades to `0.6161` and transfer drops to `0.5393`.
 - **Direct 32D Associative Weight-Matrix Simulation (24 equal trials)**: Frozen ($K=1$) yields `novel_slot_transfer = 0.1303`; Novice Over-Scatter ($K=12$) yields `0.2250`; Staged `PSER-Slot` ($K=1 \to K=4$) yields **`0.4198`** (**`3.22×`** Frozen, **`1.87×`** Scatter; `abstract_slot_weight = 0.4309`).
 
-### 3.3 Theorem 3: L1–L2 Collocation Interference & NMPH Repulsion Bifurcation (`L2-03`)
+### 3.3 Proposition 3: L1–L2 Collocation Interference & NMPH Repulsion Bifurcation (`L2-03`)
 
 Coupling L1 calque co-activation $a_{\text{L1}}(s) = \operatorname{clip}(u_{\text{contrast}} + 0.45 s, 0, 1)$ with non-monotonic plasticity (Ritvo et al., 2024; Guo/Wanjia et al., 2025) and maturity/truth-sealing gate $G_{\text{mat}} = \mathbb{I}(C_{\text{L2}} \ge 0.45 \land \mathbb{I}_{\text{seal}} = 1)$:
 
@@ -111,7 +111,7 @@ $$\frac{ds}{dt} = (1 - s)\,\Psi_{\text{LTP}}\big(a_{\text{L1}}(s)\big) - s\,G_{\
 - **Moderate-band repulsion**: Peak differentiation occurs at **`a_L1* = 0.4490`** ($\Delta = -0.2090$), with exact LTD$\to$LTP crossover at **`a_flip = 0.6114`** (deriving the `a_comp <= 0.60` ceiling in `L2-P4` and `L2-W2` C2).
 - **Saddle-node fossilization bifurcation (`u_SN* = 0.4926`)**: Spaced gated contrast ($u = 0.30, b = 0.85, G_{\text{mat}} = 1$) drives $s_0 = 0.55 \to \mathbf{0.0013}$ and cuts 14-day `Calque_Err` from `0.9723` (ungated novice, $31.4\times$ familiarity-vs-source decay asymmetry) to **`0.0894`** (**`-90.81%`**). Same-screen exposure ($u = 0.65 > u_{\text{SN}}^*$), passive bilingual glosses ($b = 0.05$), and ungated novices ($G_{\text{mat}} = 0$) all collapse to the fossilization trap ($s \to 1.0000$).
 
-### 3.4 Theorem 4: Receptive–Productive Asymmetry & Wald/DDM Automaticity RT Transition (`L2-04`)
+### 3.4 Proposition 4: Receptive–Productive Asymmetry & Wald/DDM Automaticity RT Transition (`L2-04`)
 
 Coupling receptive recognition ($p_{\text{rec}}$) to timed Wald/DDM productive recall ($p_{\text{prod}}(\tau_{\text{dead}}) = p_{\text{prod}}^{\text{untimed}} \cdot F_{\text{Wald}}(\tau_{\text{dead}} - t_{\text{nd}}; \mu_{\text{dec}}, \lambda_{\text{dec}})$) with a serial $O(L) \to$ holistic $O(1)$ route gate $g_{\text{hol}}(B_{\text{chunk}}) = \sigma(12(B_{\text{chunk}} - 0.65))$:
 - **Receptive-only passive practice**: `p_rec = 0.8840`, `p_prod(2.5 s) = 0.0759` (**`80.81 pp`** gap, `RT = 2.990 s`, `L1_fallback = 0.6608`).
@@ -128,11 +128,11 @@ Empirical auditing of Theorems 1–4 across 6 real human L2 corpora (`code/theor
 
 ---
 
-## 4. Non-Circular Bilingual Simulator and Equal-Time `M = 15` Simulation Benchmarks
+## 4. Assumption-Consistency Bilingual Simulator and Equal-Time `M = 15` Benchmarks
 
-### 4.1 Non-Circular Bilingual Simulator (`code/l2_sim/bilingual_world.py`)
+### 4.1 Bilingual Simulator (`code/l2_sim/bilingual_world.py`)
 
-`bilingual_world.py` (pure Python stdlib; `code/l2_sim/test_l2_sim.py` passes **`7/7` unit tests in `0.015 s`**) models `240` L2 lexical units (`120` transparent collocations, `60` semi-transparent phrasal verbs, `60` opaque idioms) across `M = 15` seeds (`101..115`) under a strictly enforced **`6.0 h` iso-time budget** (`720 s/day × 30 days`, followed by a 60-day zero-study blackout evaluated at Day 30, Day 60, and Day 90 over the **full 240-item denominator** where unstudied items score `0%`). Schedulers receive strictly sanitized `L2PublicObservation` records (zero latent trace leakage, `KC-L2-06`).
+`bilingual_world.py` (pure Python stdlib; `code/l2_sim/test_l2_sim.py` passes **`7/7` unit tests in `0.015 s`**) models `240` L2 lexical units (`120` transparent collocations, `60` semi-transparent phrasal verbs, `60` opaque idioms) across `M = 15` seeds (`101..115`, reported as `Mean` across seeds; per-seed standard deviations are small, `SD <= 0.6 pp` on all primary endpoints, and full `Mean ± SD` arrays are stored in `data/lab__l2_benchmark_s1.json`–`s3.json`) under a strictly enforced **`6.0 h` iso-time budget** (`720 s/day × 30 days`, followed by a 60-day zero-study blackout evaluated at Day 30, Day 60, and Day 90 over the **full 240-item denominator** where unstudied items score `0%`). Schedulers receive strictly sanitized `L2PublicObservation` records (zero latent trace leakage, `KC-L2-06`).
 
 ### 4.2 Sprint-1 Equal-Time Benchmark (`data/lab__l2_benchmark_s1.json`, `13.87 s`)
 
@@ -151,7 +151,7 @@ Empirical auditing of Theorems 1–4 across 6 real human L2 corpora (`code/theor
 | *Neg. Ctrl:* `Overlong-Chunk-7tok` | `18.31 / 1.62 / 0.67 / 71.46%` | `12.68 / 1.26 / 0.49 / 73.44%` | `11.16 / 1.17 / 0.45 / 74.01%` |
 | *Neg. Ctrl:* `SameScreen-Confusable-Colloc` | `7.02 / 0.46 / 0.23 / 92.19%` | `8.40 / 0.71 / 0.30 / 85.87%` | `9.21 / 0.89 / 0.35 / 80.94%` |
 
-Sprint 1 validated all three negative controls (`Calque_Err = 71.46%–92.19%`, `R_prod <= 6.04%`) and confirmed `Xiaoyang-L2-Core` beats `Static-Chunk-FSRS6` on Day-90 `Xfer` (`+6.36 pp`, `8.1×`, Wilcoxon $p = 6 \times 10^{-5}$), `Calque_Err` (`-2.25 pp`), and `R_prod` (`+0.22 pp`) while trading `-0.85 pp` raw `R_rec`. However, Sprint 1 honestly exposed two bottlenecks: (1) 5-mode budget dilution caused `Core` (`70.75%` D30 `R_prod`) to trail specialist `L2-P5` (`82.77%`); and (2) Day-90 `R_prod` compressed near `2.37%` after 60 unreviewed blackout days.
+Sprint 1 verified all three negative-control sensitivity checks (`Calque_Err = 71.46%–92.19%`, `R_prod <= 6.04%`) and showed `Xiaoyang-L2-Core` exceeds `Static-Chunk-FSRS6` on Day-90 `Xfer` (`+6.36 pp`, `8.1×`, `Mean ± SD`: `7.25 ± 0.14%` vs `0.89 ± 0.02%`), `Calque_Err` (`-2.25 pp`), and `R_prod` (`+0.22 pp`) while trading `-0.85 pp` raw `R_rec`. However, Sprint 1 honestly exposed two bottlenecks: (1) 5-mode budget dilution caused `Core` (`70.75%` D30 `R_prod`) to trail specialist `L2-P5` (`82.77%`); and (2) Day-90 `R_prod` compressed near `2.37%` after 60 unreviewed blackout days.
 
 ### 4.3 Sprint-2 `Xiaoyang-L2-v2` Ablation and Exact Dynamical Ceiling (`data/lab__l2_benchmark_s2.json`, `34.85 s`)
 
@@ -232,11 +232,13 @@ Sprint-3 addressed the Sprint-2 Production–Transfer tradeoff and the `64.31%` 
 - Boers, F., Demecheleer, M., Coxhead, A., & Webb, S. (2014). Gauging the effects of exercises on verb–noun collocations. *Language Teaching Research*, 18(1), 54–74.
 - Conklin, K., & Schmitt, N. (2008). Formulaic sequences: Are they processed more quickly than nonformulaic language by native and nonnative speakers? *Applied Linguistics*, 29(1), 72–89.
 - Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. *Behavioral and Brain Sciences*, 24(1), 87–114.
+- Cowan, N. (2010). The magical mystery four: How is working memory capacity limited, and why? *Current Directions in Psychological Science*, 19(1), 51–57.
 - Flesch, T., Nagy, D. G., Saxe, A., & Summerfield, C. (2023). Modelling continual learning in humans with Hebbian context gating and exponentially decaying task signals. *PLOS Computational Biology*, 19(1), e1010808.
-- Guo, W., Wanjia, G., et al. (2025). Internal belief separation gates hippocampal representational repulsion. *Current Biology*.
-- Li, J., & Lei, L. (2022). Explicit instruction of multiword expressions: A meta-analysis ($d = 1.415$).
+- Li, J., & Lei, L. (2022). Explicit instruction of multiword expressions: A meta-analysis ($d = 1.415$). *Language Teaching Research* / *System*.
+- Nakata, T., & Elgort, I. (2021). Effects of spacing on contextual vocabulary learning: Spacing facilitates the acquisition of explicit, but not tacit, vocabulary knowledge. *Second Language Research*, 37(2), 233–260.
 - Nation, I. S. P. (2013). *Learning Vocabulary in Another Language* (2nd ed.). Cambridge University Press.
-- Ritvo, V. J. H., Nguyen, A., Turk-Browne, N. B., & Norman, K. A. (2024). Nonmonotonic plasticity: How memory retrieval drives learning. *eLife*.
+- Ritvo, V. J. H., Nguyen, A., Turk-Browne, N. B., & Norman, K. A. (2024). Nonmonotonic plasticity: How memory retrieval drives learning. *eLife*, 12, RP88608.
 - Siyanova-Chanturia, A., Conklin, K., & Schmitt, N. (2011). Adding more fuel to the fire: An eye-tracking study of idiom processing by native and non-native speakers. *Second Language Research*, 27(2), 251–272.
-- Wolter, B., et al. (2025). Multi-tier L1–L2 congruency effects in second-language collocation processing.
+- Uchihara, T., Webb, S., & Yanagisawa, A. (2019). The effects of repetition on incidental vocabulary learning: A meta-analysis of correlational studies. *Language Learning*, 69(3), 559–599.
+- Wanjia, G., Favila, S. E., Kim, G., Molitor, R. J., & Kuhl, B. A. (2021). Abrupt hippocampal remapping signals resolution of memory interference. *Nature Communications*, 12, 4816.
 - Yanagisawa, A., & Webb, S. (2021). Involvement Load Hypothesis plus: Creating an improved predictive model of incidental vocabulary learning. *Studies in Second Language Acquisition*, 43(5), 1279–1308.

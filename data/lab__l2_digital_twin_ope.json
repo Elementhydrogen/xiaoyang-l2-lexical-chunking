@@ -485,5 +485,5 @@
     }
   },
   "honest_extrapolation_boundaries": "Offline Policy Evaluation (cIPS / SNIPS / DR) evaluates target item-prioritization policies strictly within the support of logged human psycholinguistic experiments (known uniform logging propensity pi_0=1/N and randomized TE=0.5). It validates prioritizing high-risk/low-time-cost MWEs on real human outcomes without simulator assumptions, while clipping (M=5/10) trades small finite-sample bias for variance reduction (explicitly quantified via ESS and frac_clipped). Novel interactive learning modes (PSER-Slot, ASP-SyntaxEdit, Prod-RT-Ladder) lie outside logged support and still require prospective human RCTs.",
-  "runtime_sec": 6.04
+  "runtime_sec": 5.19
 }
