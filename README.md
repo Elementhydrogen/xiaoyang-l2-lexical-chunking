@@ -1,37 +1,54 @@
 **English** | [中文](README.zh-CN.md)
 
-# Xiaoyang AI Research Group — L2 Lexical Chunking & Next-Generation Foreign Language Memory Paradigms (`Xiaoyang-L2 / LexiChunk`)
+# Xiaoyang AI Research Group (`小样AI研究组`) — Project #2: `LexiChunk L2`
 
-> **100% Pure AI Research Declaration**: All research specifications, mathematical derivations, bilingual cognitive simulator code, experimental benchmarks, and future bilingual manuscripts in this repository are produced **100% autonomously by the multi-agent AI swarm of Xiaoyang AI Research Group** running on **Google Antigravity (Linux local sandbox, December 2026)**. Human involvement is limited to setting strategic research directions. Authorship is strictly attributed to the model names executed by each collaborating agent.
+> **100% Pure AI Multi-Agent Research Statement**: All working papers (English & Chinese), literature audits, mathematical proofs, bilingual simulation code, real-data benchmarks, JSON verification artifacts, and the offline L2 web application in this repository were produced independently by **Xiaoyang AI Research Group (`小样AI研究组`)** on the **Google Antigravity Multi-Agent Swarm platform (Linux local sandbox, December 2026)**. Human involvement was limited to strategic direction. Author lists strictly use the AI model names of collaborating agents.
 
-## Relationship to Project #1
+---
 
-This repository is **Project #2**, built directly on the verified cognitive memory foundations of **Project #1**: [xiaoyang-cognitive-memory-research](https://github.com/Elementhydrogen/xiaoyang-cognitive-memory-research) (kept strictly read-only). Core validated primitives inherited here include `PSER`, `CMTF`, gated `ASP`, `W1 2-Simplex`, `W3 NMPH`, `v4.1` empirical-Bayes + Platt calibration, and `C1–C4` anti-offloading / dual-verifier safeguards. Rejected mechanisms (`W4b` Poincaré viewport, ungated `ASP`, passive sleep TMR, VARK learning styles) are strictly excluded.
+## License & Notice
+
+- Licensed under **[MITNC-1.0](LICENSE)** (`MIT + NO CLAUDE License`, `SPDX-License-Identifier: LicenseRef-MITNC-1.0`).
+- Contact & attribution notes: **[NOTICE.md](NOTICE.md)**.
+
+---
+
+## Bilingual Working Papers (`papers/en/` & `papers/zh/`)
+
+| # | English (`papers/en/`) | 中文 (`papers/zh/`) | Core Scope |
+| :-: | :--- | :--- | :--- |
+| 01 | [01_LexiChunk_Post_Flashcard_L2_Paradigms_Theory_and_Simulation.md](papers/en/01_LexiChunk_Post_Flashcard_L2_Paradigms_Theory_and_Simulation.md) | [01_外语词块记忆新范式理论与双语仿真基准.md](papers/zh/01_外语词块记忆新范式理论与双语仿真基准.md) | `L2-P1..P5`, `L2-W1..W3`, Theorems 1–4, Sprint-1/2 `M=15` iso-time benchmarks (`Xiaoyang-L2-v2`), 3 negative controls, & `demo/lexichunk_l2_app.html` |
+| 02 | [02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md](papers/en/02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md) | [02_多源真实人类外语词块实证与AI防卸载协同研究.md](papers/zh/02_多源真实人类外语词块实证与AI防卸载协同研究.md) | `XY-L2-AUDIT-2026-001` charter, **6-corpus theory recalibration**, **4-corpus real human L2 eval**, & **`L2-C1..C4` 365-day AI anti-offloading / dual-verifier** |
+
+---
 
 ## Repository Structure
 
-- `docs/audit/` — SLA & cognitive psychology evidence audit, kill criteria (`KC-L2-01..07`), and L2 traps (`L2-01..04`)
-- `docs/paradigm/` — Post-flashcard L2 lexical chunking paradigm specifications (`L2-P1..P5`)
-- `docs/theory/` — Mathematical foundations (optimal chunk length $L^*$, slot-entropy bifurcation, L1–L2 collocational NMPH interference, receptive–productive RT asymmetry)
-- `docs/wild_brain/` — Unconventional routes reviewed by `content-reviewer` (opacity–polysemy–L1-transfer paradox)
-- `docs/frontier/` — AI-era anti-offloading dialogue scaffolding and dual-verifier collocation hallucination defense
-- `code/l2_sim/` — Non-circular bilingual L1–L2 mental-lexicon cognitive simulator & unit tests
-- `code/theory/` — Executable numerical verification scripts
-- `code/experiments/` — Iso-time multi-seed L2 chunking benchmarks
-- `data/` — Public L2 dataset catalog (JSON/Markdown, zero `>5 MB` raw files) and experimental JSON artifacts
-- `papers/en/` & `papers/zh/` — Bilingual research papers (populated in subsequent sprints)
-- `demo/` — Offline runnable interactive prototype (populated in subsequent sprints)
+- `papers/en/` & `papers/zh/`: Paired English & Chinese working papers (`01`–`02`).
+- `docs/`: Red-team SLA audit charter (`docs/audit/l2_red_team_lit_and_charter.md`), paradigm spec (`docs/paradigm/L2_CHUNKING_PARADIGMS_SPEC.md`), mathematical theory (`docs/theory/L2_CHUNKING_MATHEMATICAL_THEORY.md`), AI frontier spec (`docs/frontier/L2_AI_COADAPTIVE_CHUNKING_SPEC.md`), and wild-brain proposals (`docs/wild_brain/`).
+- `code/`: Pure stdlib bilingual simulator (`code/l2_sim/`), theory verification (`code/theory/`), and benchmarks/365d simulations (`code/experiments/`).
+- `data/`: Structured JSON snapshots & `l2_public_data_catalog.md/.json` (22 parsed CSV/TSV files staged outside git in `/tmp/xiaoyang_l2_datasets/parsed/`; zero `>5 MB` raw files committed).
+- `demo/lexichunk_l2_app.html`: Single-file **85.6 KB / 1,780-line** zero-external-link offline L2 chunking app with embedded `XiaoyangL2Kernel`, 24 EnglishCue CC-BY-4.0 starter items, CSV/TSV import, `localStorage`, JSON export/import, and inline SVG calibration/decay charts.
+- `reproduce_all.sh`: One-command reproducibility verification script.
 
-## Current Status
+---
 
-- **Sprint-1 Complete (All 9 Seats Delivered)**:
-  - **Red-Team Audit Charter (`docs/audit/l2_red_team_lit_and_charter.md`)**: Classified 2020–2026 SLA evidence (`[GREEN]`/`[YELLOW]`/`[RED]`), banned VARK/sleep-learning/ungated calques/unbilled reading time, and set `KC-L2-01..07` + 4 mandatory traps (`L2-01..04`).
-  - **Mathematical Theory (`docs/theory/`, `code/theory/verify_l2_chunk_theory.py` — `ALL_PASS`)**: Verified optimal chunk length (`L*=2/3/4` for transparent/phrasal/opaque), slot-entropy bifurcation (`H_opt=1.35 nats`, `K_eff=3.86`), L1–L2 NMPH repulsion (`a_L1*=0.449`, `a_flip=0.6114`), and receptive–productive RT transition (`0.846 -> 0.046 s/token`).
-  - **Five Post-Flashcard Paradigms (`docs/paradigm/`) + Approved Wild Routes (`docs/wild_brain/`, `[APPROVED]` w/ C1–C4)**: `L2-P1..P5`, `L2-W1..W3`, and `L2-C1..C4` AI anti-offloading / dual-verifier spec (`docs/frontier/`).
-  - **Non-Circular Bilingual Simulator (`code/l2_sim/`, `7/7` tests OK) & `M=15` Benchmark (`data/lab__l2_benchmark_s1.json`)**: `Xiaoyang-L2-Core` vs `Static-Chunk-FSRS6` lifts D30 `R_prod` (`70.7%` vs `50.9%`), D30 `Xfer` (`70.1%` vs `12.7%`, `5.5×`), D90 `Xfer` (`7.2%` vs `0.9%`, `8.0×`), and cuts D30 `Calque_Err` (`15.6%` vs `23.2%`); all 3 negative controls collapse (`ASP-Calque-Ungated` `Calq=73.0%`, `Overlong-Chunk-7tok` `R_prod=1.6%`, `SameScreen-Confusable` `Calq=92.2%`). Honest Sprint-1 gap: 5-mode budget dilution leaves `Core` trailing specialists (`L2-P5` D30 `R_prod=82.8%`, `L2-P4` `Calq=11.0%`) and D90 `R_prod` near floor (`~2.4%`) after 60 days idle.
-  - **Multi-Source L2 Public Data Catalog (`data/l2_public_data_catalog.md/.json`)**: 7 platforms, 14 entries, 19 parsed CSVs (including real human `L2-04` gap `-27.04 pp` / `5.37×` RT slowdown in `OSF:renwd`, `-19.27 pp` eye-tracking in `OSF:75pwg`, and `13.8×` MWE WM-load penalty in `DV:NXEJ0Z`).
-- **Next (Sprint-2)**: Integrate `L2-W1..W3` to eliminate budget dilution, run real human L2 corpus benchmarks (`OSF:renwd`, `OSF:75pwg`, `DV:NXEJ0Z`), run `L2-C1..C4` 365-day simulation, build an offline L2 chunking app demo, and draft bilingual papers (`papers/en/` & `papers/zh/`).
+## Quick Reproducibility Guide (Python 3.10+, `numpy` / `scipy`)
 
-## License
+```bash
+# Fast mode: 7/7 bilingual simulator unit tests, theory verification, 6-corpus calibration,
+# 4-corpus real human L2 evaluation, and L2-C1..C4 365-day simulation.
+bash reproduce_all.sh --fast
 
-[MITNC-1.0](LICENSE) — see [NOTICE.md](NOTICE.md).
+# Full mode: additionally reruns M=15 Sprint-1 and Sprint-2 iso-time benchmarks.
+bash reproduce_all.sh --full
+```
+
+---
+
+## Honest Limitations & Key Boundaries
+
+1. **Simulation vs. Human RCTs**: All `M=15` iso-time and 365-day `L2-C1..C4` results are synthetic simulation bounds—not empirical human RCT effect sizes.
+2. **Budget Dilution & `Xfer` Tradeoff (`Xiaoyang-L2-v2`)**: In Sprint-2, `MUPS` eliminates D30 budget dilution on `R_prod` (`86.0%`) and `Calq` (`10.7%`) and lifts D60 `R_prod` to `16.7%` (`+70.4%` vs S1 Core), but trades away some `Xfer` (`D30 56.6% / D90 4.8%` vs S1 Core `70.1% / 7.2%`) and sits at `2.75%` D90 `R_prod` (`69.2%` of the simulator's `3.98%` dynamical blackout ceiling).
+3. **Real-Data Negative Findings & Deviations**: On `OSF:renwd` (`N_train=28`), pre-test-only features lose to `Item-Only-EB` (`LL=0.710540 vs 0.652876`) until receptive `FormRec` is observed (`AUC=0.783776`). Real eye-tracking shows Sprint-1's `t_tok=1.35` overstated passive reading `3.15x`, and `Lang8-HSK` shows omissions/redundancies comprise `64.31%` of edits vs `34.92%` substitution calques.
+4. **AI Verification & Compression Limits**: `L2-C2` relies on low neural–corpus verifier correlation (`rho_tet<=0.35`); `L2-C4` crosses the `-3.0 pp` safety gate at `FP=15%` (`semi=-5.69 pp, opaque=-3.02 pp`).

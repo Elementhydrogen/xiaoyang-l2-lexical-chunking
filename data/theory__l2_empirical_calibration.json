@@ -5,7 +5,7 @@
     "scipy": "scipy.optimize.minimize, scipy.stats"
   },
   "status": "ALL_PASS",
-  "runtime_sec": 0.425,
+  "runtime_sec": 0.451,
   "summary_confirmed_vs_deviated_matrix": {
     "T1_chunk_length_and_time_tax": {
       "confirmed": "L* in {2,3,4} remains invariant under both reading and production time taxes; 96.73% of Lang8-HSK real errors span <=4 chars.",
