@@ -1,0 +1,478 @@
+{
+  "suite": "verify_l2_empirical_calibration.py",
+  "dependencies": {
+    "numpy": "1.21.5",
+    "scipy": "scipy.optimize.minimize, scipy.stats"
+  },
+  "status": "ALL_PASS",
+  "runtime_sec": 0.425,
+  "summary_confirmed_vs_deviated_matrix": {
+    "T1_chunk_length_and_time_tax": {
+      "confirmed": "L* in {2,3,4} remains invariant under both reading and production time taxes; 96.73% of Lang8-HSK real errors span <=4 chars.",
+      "deviated": "Sprint-1 t_tok=1.35 s/tok is 3.15x higher than passive eye-tracking reading (0.428 s/tok mean) and missed -13.5% sub-additive collocation speedup + difficulty-confounded negative TRT-recall correlation (r=-0.3251).",
+      "recalibration": "Split T(L) into sub-additive reading (0.43 s * L^0.82) vs active production (1.35 s * L^0.90); both keep L* in {2,3,4}."
+    },
+    "T1_T4_wm_slot_compression": {
+      "confirmed": "DV:NXEJ0Z confirms 13.8x higher learner dual-task WM penalty (-17.91 pp vs -1.30 pp natives).",
+      "deviated": "Sprint-1 static S_wm(L) (RMSE=0.5571) ignores longitudinal consolidation: real WM drop collapses -86.4% from T1 (-17.57 pp) to T4 (-2.39 pp).",
+      "recalibration": "Dynamic slot compression s_eff(L,B)=1+(L-1)(1-B) with lam_dyn=0.1887 cuts T1..T4 RMSE to 0.021."
+    },
+    "T2_T3_error_taxonomy": {
+      "confirmed": "Real L2 errors are highly local (96.73% <=4 chars), supporting chunk-level slot/contrastive intervention.",
+      "deviated": "Sprint-1 Theorem 3 focused only on substitution calques (34.92%), missing omissions (40.50%) and redundancies (23.81%).",
+      "recalibration": "Expand L2-03 & PSER-Slot error priors to ~35% substitution, ~41% omission, ~24% redundancy."
+    },
+    "T4_receptive_productive_rt": {
+      "confirmed": "Both OSF:renwd (-27.75 pp treated, 5.37x–6.12x RT) and OSF:75pwg (-22.57 pp) confirm strong L2-04 asymmetry; primed LDT (740 ms) matches oral/LDT automaticity scale.",
+      "deviated": "Sprint-1's 2.5s oral-deadline probe overstated untimed recall gap (80.81 pp vs 22.6–27.8 pp) and understated self-paced typed recall RT by ~10x (2.99 s vs 29.1–34.7 s).",
+      "recalibration": "Dual-modality Theorem 4: oral/LDT automaticity (~0.74–1.25 s) vs typed recall delta_theta_typed=0.2402 (OSF:renwd RMSE=0.0221, zero-shot OSF:75pwg error=6.15 pp)."
+    }
+  },
+  "audit_1_osf_75pwg_eyetracking": {
+    "dataset": "OSF:75pwg (14,304 eye-tracking fixations + 768 rec + 768 recall)",
+    "eye_tracking_durations_ms": {
+      "word1_med_trt": 344.0,
+      "word2_med_trt": 308.0,
+      "collocation_med_trt": 564.0,
+      "word1_mean_trt": 444.3,
+      "word2_mean_trt": 411.6,
+      "collocation_mean_trt": 726.7,
+      "collocation_subadditive_speedup_med_pct": 13.5,
+      "collocation_subadditive_speedup_mean_pct": 15.1,
+      "collocation_subadditive_fpt_speedup_pct": 22.41
+    },
+    "exposure_fluency_curve": {
+      "1": {
+        "n": 513,
+        "median_trt_ms": 848.0,
+        "mean_trt_ms": 995.8
+      },
+      "2": {
+        "n": 498,
+        "median_trt_ms": 584.0,
+        "mean_trt_ms": 788.7
+      },
+      "3": {
+        "n": 509,
+        "median_trt_ms": 592.0,
+        "mean_trt_ms": 786.9
+      },
+      "4": {
+        "n": 516,
+        "median_trt_ms": 606.0,
+        "mean_trt_ms": 740.6
+      },
+      "5": {
+        "n": 502,
+        "median_trt_ms": 478.0,
+        "mean_trt_ms": 620.8
+      },
+      "6": {
+        "n": 514,
+        "median_trt_ms": 505.0,
+        "mean_trt_ms": 680.3
+      },
+      "7": {
+        "n": 539,
+        "median_trt_ms": 586.0,
+        "mean_trt_ms": 691.9
+      },
+      "8": {
+        "n": 520,
+        "median_trt_ms": 485.0,
+        "mean_trt_ms": 620.8
+      }
+    },
+    "fluency_drop_count1_to_count5_pct": 43.63,
+    "form_recognition_trt_vs_acc": {
+      "n_all": 768,
+      "acc_all": 0.6406,
+      "n_with_trt": 545,
+      "acc_with_trt": 0.8385,
+      "median_summed_trt_ms": 5336.0,
+      "pearson_r_log_trt_vs_acc": -0.1739,
+      "pearson_p": 4.5e-05,
+      "spearman_rho_trt_vs_acc": -0.1647,
+      "spearman_p": 0.000113
+    },
+    "form_recall_trt_vs_acc": {
+      "n_all": 768,
+      "acc_all": 0.4479,
+      "n_with_trt": 545,
+      "acc_with_trt": 0.6128,
+      "median_summed_trt_ms": 5336.0,
+      "pearson_r_log_trt_vs_acc": -0.3251,
+      "pearson_p": 0.0,
+      "spearman_rho_trt_vs_acc": -0.3194,
+      "spearman_p": 0.0
+    },
+    "rec_minus_recall_gap_pp_all": 19.27,
+    "rec_minus_recall_gap_pp_nonmissing": 22.57,
+    "theorem1_comparison": {
+      "s1_assumed_t_tok_sec": 1.35,
+      "empirical_passive_read_t_tok_med_sec": 0.326,
+      "empirical_passive_read_t_tok_mean_sec": 0.428,
+      "ratio_s1_over_empirical_read": 3.15,
+      "verdict": "PARTIALLY_DEVIATED_AND_RECALIBRATED",
+      "honest_finding": "Sprint-1's linear t_tok=1.35 s/tok overestimates passive reading cost by 3.15x (real mean=0.428 s/tok, sub-additive -13.5% on collocations, decaying -43.6% from exposure 1->5) and represents active production+feedback rather than passive reading. Also, Summed_TRT correlates NEGATIVELY with recall (r=-0.3251, p=0.0e+00) due to difficulty confounding (hard items attract longer rereading). Under recalibrated reading AND production costs, L* remains strictly inside {2,3,4}.",
+      "recalibrated_L_star_reading_regime": {
+        "transparent_collocation": {
+          "L_star": 3,
+          "U_rate_per_hr": 1098.19
+        },
+        "semi_transparent_phrasal": {
+          "L_star": 4,
+          "U_rate_per_hr": 1449.24
+        },
+        "opaque_idiom": {
+          "L_star": 4,
+          "U_rate_per_hr": 2034.01
+        }
+      },
+      "recalibrated_L_star_production_regime": {
+        "transparent_collocation": {
+          "L_star": 3,
+          "U_rate_per_hr": 412.54
+        },
+        "semi_transparent_phrasal": {
+          "L_star": 3,
+          "U_rate_per_hr": 530.21
+        },
+        "opaque_idiom": {
+          "L_star": 4,
+          "U_rate_per_hr": 736.99
+        }
+      }
+    }
+  },
+  "audit_2_dv_nxej0z_wm_consolidation": {
+    "dataset": "DV:NXEJ0Z (64 Exp-1 learners/natives, 32 WM spans, 20 Exp-2 T1..T4)",
+    "exp1_group_wm_load": {
+      "learner_single_mwe": 0.7473,
+      "learner_dual_mwe": 0.5682,
+      "learner_wm_drop_pp": 17.91,
+      "native_single_mwe": 0.9129,
+      "native_dual_mwe": 0.8998,
+      "native_wm_drop_pp": 1.31,
+      "learner_vs_native_wm_penalty_ratio": 13.66
+    },
+    "exp1_individual_wm_correlations": {
+      "n_learners": 32,
+      "wm_span_mean": 5.39,
+      "wm_span_sd": 1.02,
+      "wm_span_range": [
+        3.0,
+        8.0
+      ],
+      "r_wm_vs_dual_completion": 0.2797,
+      "p_wm_vs_dual_completion": 0.121,
+      "r_wm_vs_dual_access": 0.3169,
+      "p_wm_vs_dual_access": 0.0772,
+      "r_wm_vs_wm_drop": -0.1036,
+      "r_proficiency_vs_dual_completion": 0.4279,
+      "p_proficiency_vs_dual_completion": 0.0146
+    },
+    "exp2_longitudinal_consolidation": {
+      "timepoints": [
+        {
+          "T": "T1",
+          "emp_single": 0.7655,
+          "emp_dual": 0.5898,
+          "emp_wm_drop_pp": 17.57,
+          "pred_dual_dynamic": 0.6135,
+          "B_est": 0.59
+        },
+        {
+          "T": "T2",
+          "emp_single": 0.7937,
+          "emp_dual": 0.7069,
+          "emp_wm_drop_pp": 8.68,
+          "pred_dual_dynamic": 0.6734,
+          "B_est": 0.6526
+        },
+        {
+          "T": "T3",
+          "emp_single": 0.852,
+          "emp_dual": 0.7888,
+          "emp_wm_drop_pp": 6.32,
+          "pred_dual_dynamic": 0.796,
+          "B_est": 0.7822
+        },
+        {
+          "T": "T4",
+          "emp_single": 0.8934,
+          "emp_dual": 0.8696,
+          "emp_wm_drop_pp": 2.39,
+          "pred_dual_dynamic": 0.875,
+          "B_est": 0.8743
+        }
+      ],
+      "wm_drop_collapse_t1_to_t4_pct": 86.43
+    },
+    "recalibration_static_vs_dynamic_wm": {
+      "rmse_s1_static_lam034": 0.5571,
+      "rmse_static_best_fit": 0.0605,
+      "rmse_dynamic_slot_compression": 0.021,
+      "fitted_lam_dyn": 0.1887,
+      "fitted_L_dual_slots": 2.875,
+      "verdict": "CONFIRMED_DIRECTION_RECALIBRATED_DYNAMIC",
+      "honest_finding": "Real learners show a 13.7x larger dual-task WM penalty than natives (-17.91 pp vs -1.31 pp), confirming L2-01. However, Sprint-1 static S_wm(L) (lam=0.34) yields high longitudinal error (RMSE=0.5571) because real learner WM sensitivity collapses by -86.4% from T1 (-17.57 pp) to T4 (-2.39 pp). Recalibrating to dynamic slot compression s_eff(L,B)=1+(L-1)(1-B) with lam_dyn=0.1887 cuts T1..T4 RMSE from 0.0605 (best static) to 0.0210."
+    }
+  },
+  "audit_3_osf_renwd_asymmetry_rt": {
+    "dataset": "OSF:renwd (540 rec + 540 recall + 540 meaning + 2,448 LDT)",
+    "form_recognition": {
+      "n_all": 538,
+      "acc_all": 0.7379,
+      "med_rt_ms_all": 6448.2,
+      "n_treated": 433,
+      "acc_treated": 0.8476,
+      "med_rt_ms_treated": 4817.7,
+      "by_condition": {
+        "control_untreated": {
+          "n": 105,
+          "acc": 0.2857,
+          "med_rt_ms": 21182.7
+        },
+        "listening only": {
+          "n": 144,
+          "acc": 0.8194,
+          "med_rt_ms": 5186.6
+        },
+        "reading only": {
+          "n": 145,
+          "acc": 0.869,
+          "med_rt_ms": 4476.3
+        },
+        "reading while listening": {
+          "n": 144,
+          "acc": 0.8542,
+          "med_rt_ms": 4761.7
+        }
+      }
+    },
+    "form_recall": {
+      "n_all": 540,
+      "acc_all": 0.4648,
+      "med_rt_ms_all": 34667.1,
+      "n_treated": 435,
+      "acc_treated": 0.5701,
+      "med_rt_ms_treated": 29598.0,
+      "by_condition": {
+        "control_untreated": {
+          "n": 105,
+          "acc": 0.0286,
+          "med_rt_ms": 57323.3
+        },
+        "listening only": {
+          "n": 145,
+          "acc": 0.4897,
+          "med_rt_ms": 29824.2
+        },
+        "reading only": {
+          "n": 145,
+          "acc": 0.6138,
+          "med_rt_ms": 30562.7
+        },
+        "reading while listening": {
+          "n": 145,
+          "acc": 0.6069,
+          "med_rt_ms": 26783.0
+        }
+      }
+    },
+    "meaning_recall": {
+      "n_all": 540,
+      "acc_all": 0.4444,
+      "med_rt_ms_all": 86376.0,
+      "n_treated": 435,
+      "acc_treated": 0.4897,
+      "med_rt_ms_treated": 84828.3,
+      "by_condition": {
+        "control_untreated": {
+          "n": 105,
+          "acc": 0.2571,
+          "med_rt_ms": 95670.5
+        },
+        "listening only": {
+          "n": 145,
+          "acc": 0.4207,
+          "med_rt_ms": 85757.0
+        },
+        "reading only": {
+          "n": 145,
+          "acc": 0.5517,
+          "med_rt_ms": 85027.0
+        },
+        "reading while listening": {
+          "n": 145,
+          "acc": 0.4966,
+          "med_rt_ms": 81923.6
+        }
+      }
+    },
+    "primed_ldt": {
+      "yes_n": 1332,
+      "yes_acc": 0.9339,
+      "yes_med_rt_ms": 740.0,
+      "no_n": 1116,
+      "no_acc": 0.8674,
+      "no_med_rt_ms": 878.8
+    },
+    "empirical_l2_04_asymmetry": {
+      "gap_all_pp": 27.31,
+      "gap_treated_pp": 27.75,
+      "rt_ratio_recall_over_recog_all": 5.38,
+      "rt_ratio_recall_over_recog_treated": 6.14
+    },
+    "theorem4_recalibration": {
+      "s1_predicted_gap_pp_at_25s_deadline": 80.81,
+      "s1_predicted_pre_auto_rt_sec": 2.99,
+      "empirical_typed_recall_med_rt_sec_treated": 29.6,
+      "empirical_ldt_yes_med_rt_sec": 0.74,
+      "recalibrated_delta_theta_typed": 0.2402,
+      "recalibrated_theta_prod_typed": 0.6002,
+      "renwd_3cond_rmse": 0.0221,
+      "renwd_3cond_preds": {
+        "reading only": {
+          "emp_rec": 0.869,
+          "emp_rcl": 0.6138,
+          "pred_rcl": 0.6109
+        },
+        "reading while listening": {
+          "emp_rec": 0.8542,
+          "emp_rcl": 0.6069,
+          "pred_rcl": 0.581
+        },
+        "listening only": {
+          "emp_rec": 0.8194,
+          "emp_rcl": 0.4897,
+          "pred_rcl": 0.5178
+        }
+      },
+      "cross_corpus_zeroshot_75pwg": {
+        "emp_rec": 0.8385,
+        "emp_rcl": 0.6128,
+        "pred_rcl_from_renwd_theta": 0.5513,
+        "abs_error_pp": 6.15
+      },
+      "verdict": "CONFIRMED_DIRECTION_MODALITY_RECALIBRATED",
+      "honest_finding": "Both OSF:renwd (-27.75 pp treated / -27.31 pp overall, 5.38x–6.14x RT jump) and OSF:75pwg (-22.57 pp) confirm L2-04. However, Sprint-1 Theorem 4's 2.5s oral deadline exaggerated the untimed accuracy gap (80.81 pp vs empirical 22.6–27.8 pp) and underestimated self-paced typed form-recall latency by ~10x (2.99 s vs 29.12–34.71 s), while its 0.74–1.25 s automaticity band matches primed LDT (0.740 s). Recalibrating delta_theta_typed=0.2402 fits OSF:renwd (RMSE=0.0221) and transfers zero-shot to OSF:75pwg with 6.15 pp error."
+    }
+  },
+  "audit_4_lang8_hsk_error_patterns": {
+    "dataset": "hf_lang8_hsk_valid.tsv (real L2 Chinese error->correction corpus)",
+    "n_pairs": 2467,
+    "n_changed_pairs": 2409,
+    "total_atomic_edits": 9609,
+    "error_category_counts": {
+      "replace": 3355,
+      "insert_omission": 3892,
+      "delete_redundancy": 2288,
+      "order_swap": 74
+    },
+    "error_category_shares": {
+      "replace": 0.3492,
+      "insert_omission": 0.405,
+      "delete_redundancy": 0.2381,
+      "order_swap": 0.0077
+    },
+    "edit_span_chars": {
+      "median": 1.0,
+      "mean": 1.71,
+      "p90": 3.0,
+      "frac_le_4_chars": 0.9673,
+      "frac_le_2_chars": 0.8419
+    },
+    "sample_local_edits": {
+      "replace": [
+        "因为在冰 -> 即使在冰",
+        "因为在冰 -> 即使在冰",
+        "烟时对别人 -> 烟时给别人"
+      ],
+      "insert_omission": [
+        "西也做很 -> 西也能做很",
+        "东西也做 -> 东西，也能",
+        "西也做很 -> ，也能做很"
+      ],
+      "delete_redundancy": [
+        "问题了。 -> 问题。",
+        "我们那时肯定 -> 我们肯定",
+        "问题了。 -> 问题。"
+      ]
+    },
+    "theorem2_and_3_comparison": {
+      "verdict": "CONFIRMED_LOCALITY_EXPANDED_ERROR_TAXONOMY",
+      "honest_finding": "96.73% of real L2 edits span <=4 characters (median 1.0, mean 1.71), supporting Theorem 1's local 2–4 unit chunk window. However, Sprint-1 Theorem 3 modeled only substitution calques, which represent 34.92% of real learner edits; omissions (40.50%) and L1-driven redundancies (23.81%) account for 64.31% combined. Recalibrated L2-03 interference models must allocate ~35% weight to lexical substitution calques and ~64% weight to functional-slot omission/redundancy."
+    }
+  },
+  "audit_5_osf_t7mj4_mwe_opacity": {
+    "dataset": "OSF:t7mj4 (2,742 real Chinese 3-char MWEs, item-level norms)",
+    "n_valid_mwes": 2742,
+    "correlations": {
+      "r_transparency_vs_rt": -0.3704,
+      "r_transparency_vs_err": -0.407,
+      "r_familiarity_vs_rt": -0.606,
+      "r_familiarity_vs_err": -0.6846,
+      "r_mi_ccl_vs_rt": 0.1768,
+      "r_mi_ccl_vs_err": 0.064
+    },
+    "opaque_q25_vs_transparent_q75": {
+      "opaque_mean_rt_ms": 714.6,
+      "transparent_mean_rt_ms": 637.5,
+      "opaque_err_rate": 0.1146,
+      "transparent_err_rate": 0.0159,
+      "err_ratio_opaque_over_transparent": 7.22
+    },
+    "theorem1_opacity_verdict": "CONFIRMED_OPACITY_DEVIATED_RAW_MI",
+    "honest_finding": "Opaque MWEs (bottom-quartile transparency) exhibit 7.22x higher error rate (0.1146 vs 0.0159, r=-0.4070) and slower RT (714.6 vs 637.5 ms), directly confirming Theorem 1's opacity penalty. However, raw corpus MI_CCL correlates positively with RT (r=+0.1768) because rare idioms inflate PMI, whereas subjective familiarity dominates speed (r=-0.6060) — proving Sprint-2 schedulers must weight frequency/familiarity alongside PMI (PPMI-weighted frequency)."
+  },
+  "audit_6_dv_38ojr6_staple2020_entropy": {
+    "dataset": "DV:38OJR6 Duolingo STAPLE 2020 (16,500 real human L2 prompts, 5 tracks)",
+    "n_prompts": 16500,
+    "natural_sentence_entropy_nats": {
+      "mean": 3.7399,
+      "median": 3.6561,
+      "p25": 2.5274,
+      "p75": 4.8475,
+      "mean_top1_ref_weight": 0.192
+    },
+    "by_track_mean_nats": {
+      "en_hu": {
+        "n": 4000,
+        "mean_H_nats": 3.0686,
+        "mean_top1_w": 0.2553
+      },
+      "en_ja": {
+        "n": 2500,
+        "mean_H_nats": 5.1955,
+        "mean_top1_w": 0.048
+      },
+      "en_ko": {
+        "n": 2500,
+        "mean_H_nats": 4.8938,
+        "mean_top1_w": 0.0596
+      },
+      "en_pt": {
+        "n": 4000,
+        "mean_H_nats": 3.5945,
+        "mean_top1_w": 0.2316
+      },
+      "en_vi": {
+        "n": 3500,
+        "mean_H_nats": 2.8094,
+        "mean_top1_w": 0.2716
+      }
+    },
+    "vs_theorem2_productive_band": {
+      "t2_single_slot_band_nats": [
+        0.7652,
+        2.7398
+      ],
+      "frac_natural_prompts_in_band": 0.2916,
+      "frac_natural_prompts_above_274_nats": 0.7047,
+      "verdict": "CONFIRMS_NEED_FOR_CONTROLLED_SLOT_SCOPING",
+      "honest_finding": "Unconstrained natural L2 full-sentence translation entropy averages 3.74 nats (median 3.66 nats; 70.5% exceed Theorem 2's 2.74-nat single-slot ceiling), confirming why naive unconstrained whole-sentence variation induces Phase-III novice over-scattering and justifying PSER-Slot's controlled 3–5 filler scoping (H_slot ~ 1.1–1.6 nats) on a single anchor frame at a time."
+    }
+  }
+}
