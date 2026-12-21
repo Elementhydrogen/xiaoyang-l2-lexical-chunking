@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LexiChunk L2 · Xiaoyang-L2 离线外语词块学习应用 (Sprint-2)</title>
+<style>
+  :root {
+    --bg: #060a14;
+    --bg-card: rgba(15, 23, 42, 0.86);
+    --border: rgba(148, 163, 184, 0.2);
+    --border-hi: rgba(56, 189, 248, 0.48);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #f43f5e;
+    --violet: #a78bfa;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    background: radial-gradient(circle at 15% 12%, #0e1d3b 0%, var(--bg) 52%),
+                radial-gradient(circle at 86% 84%, #181031 0%, var(--bg) 56%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.55;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 22px;
+    background: rgba(6, 10, 20, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: conic-gradient(from 130deg, var(--cyan), var(--emerald), var(--violet), var(--cyan));
+    display: grid; place-items: center; font-weight: 800; color: #050811; font-size: 14px;
+  }
+  .brand h1 { font-size: 16px; font-weight: 700; }
+  .brand .sub { font-size: 11px; color: var(--muted); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    font-size: 11px; font-family: var(--font-mono);
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(15, 23, 42, 0.8);
+    color: var(--text); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill.green { border-color: rgba(52, 211, 153, 0.48); color: var(--emerald); }
+  .pill.cyan { border-color: rgba(56, 189, 248, 0.48); color: var(--cyan); }
+  .pill.amber { border-color: rgba(251, 191, 36, 0.48); color: var(--amber); }
+  .pill.rose { border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
+  .pill.violet { border-color: rgba(167, 139, 250, 0.5); color: var(--violet); }
+  .shell {
+    max-width: 1420px; margin: 0 auto; padding: 18px 20px 44px;
+    display: grid; grid-template-columns: 1fr 315px; gap: 18px;
+  }
+  @media (max-width: 1080px) { .shell { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; box-shadow: 0 18px 44px rgba(0,0,0,0.34);
+  }
+  .panel-head {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+    gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .panel-head h2 { font-size: 18px; font-weight: 700; }
+  .panel-head p { font-size: 12.5px; color: var(--muted); margin-top: 4px; max-width: 760px; }
+  .btn {
+    cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
+    background: rgba(30, 41, 59, 0.88); color: var(--text);
+    transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--cyan); background: rgba(30, 58, 95, 0.9); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: rgba(56, 189, 248, 0.6); color: #fff; }
+  .btn.emerald { background: linear-gradient(135deg, #059669, #0d9488); border-color: rgba(52, 211, 153, 0.6); color: #fff; }
+  .btn.rose { background: linear-gradient(135deg, #be123c, #e11d48); border-color: rgba(244, 63, 94, 0.6); color: #fff; }
+  .btn.amber { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.55); color: var(--amber); }
+  .btn.active-seg { border-color: var(--cyan); background: rgba(56, 189, 248, 0.22); color: var(--cyan); }
+  .ctrl-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin-bottom: 12px; padding: 10px 12px; border-radius: 12px;
+    background: rgba(8, 13, 25, 0.74); border: 1px solid var(--border);
+  }
+  .main-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; }
+  @media (max-width: 880px) { .main-grid { grid-template-columns: 1fr; } }
+  .stage-card {
+    border-radius: 14px; border: 1px solid var(--border-hi);
+    background: linear-gradient(165deg, rgba(12, 22, 42, 0.95), rgba(6, 11, 22, 0.96));
+    padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .stage-context { font-size: 12px; color: var(--muted); }
+  .stage-prompt { font-size: 16.5px; font-weight: 700; line-height: 1.65; color: #f8fafc; }
+  .example-box {
+    padding: 10px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.78);
+    border-left: 3px solid var(--cyan); font-size: 13.5px; color: #cbd5e1;
+  }
+  .choice-card {
+    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.88); cursor: pointer; font-size: 13px;
+    transition: all 0.14s; text-align: left; color: var(--text); width: 100%;
+  }
+  .choice-card:hover:not(:disabled) { border-color: var(--cyan); background: rgba(30, 58, 95, 0.62); }
+  .choice-card.correct { border-color: var(--emerald); background: rgba(5, 150, 105, 0.24); }
+  .choice-card.wrong { border-color: var(--rose); background: rgba(190, 18, 60, 0.24); }
+  .prod-input-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .prod-input {
+    flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border-hi); background: #070d1c; color: #f8fafc;
+    font-family: var(--font-mono); font-size: 14px; outline: none;
+  }
+  .prod-input:focus { border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2); }
+  .banner {
+    padding: 10px 13px; border-radius: 11px; font-size: 12.5px;
+    border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(14, 116, 144, 0.16);
+  }
+  .banner.ok { border-color: rgba(52, 211, 153, 0.5); background: rgba(5, 150, 105, 0.18); color: #d1fae5; }
+  .banner.warn { border-color: rgba(244, 63, 94, 0.55); background: rgba(190, 18, 60, 0.18); color: #fecdd3; }
+  .banner.amber { border-color: rgba(251, 191, 36, 0.55); background: rgba(180, 83, 9, 0.18); color: #fef3c7; }
+  .inspector {
+    border-radius: 14px; border: 1px solid var(--border);
+    background: rgba(8, 13, 25, 0.85); padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .deck-table-wrap { max-height: 290px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .deck-table { width: 100%; border-collapse: collapse; font-size: 11px; font-family: var(--font-mono); }
+  .deck-table th, .deck-table td { padding: 6px 7px; border-bottom: 1px solid rgba(148,163,184,0.12); text-align: left; }
+  .deck-table th { position: sticky; top: 0; background: #0a1224; color: var(--cyan); }
+  .deck-table tr.active-row { background: rgba(56, 189, 248, 0.15); }
+  .badge-mini { padding: 1px 6px; border-radius: 999px; font-size: 10px; border: 1px solid var(--border); }
+  .b-trans { color: var(--emerald); border-color: rgba(52,211,153,0.45); }
+  .b-semi { color: var(--cyan); border-color: rgba(56,189,248,0.45); }
+  .b-opaq { color: var(--violet); border-color: rgba(167,139,250,0.45); }
+  .analytics-panel {
+    margin-top: 14px; border-radius: 14px; border: 1px solid var(--border);
+    background: rgba(8, 13, 25, 0.82); padding: 14px;
+  }
+  .stat-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 10px 0 12px; }
+  @media (max-width: 900px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+  .stat-tile {
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.8); font-family: var(--font-mono);
+  }
+  .stat-tile .lbl { font-size: 10px; color: var(--muted); display: block; }
+  .stat-tile .val { font-size: 13.5px; font-weight: 700; color: var(--cyan); }
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 820px) { .charts-grid { grid-template-columns: 1fr; } }
+  .chart-box { border-radius: 12px; border: 1px solid var(--border); background: #050912; padding: 10px; }
+  .chart-box svg { width: 100%; height: 195px; display: block; }
+  .sidebar { display: flex; flex-direction: column; gap: 14px; }
+  .side-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 15px; padding: 14px; }
+  .side-card h3 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--cyan); margin-bottom: 9px; display: flex; justify-content: space-between;
+  }
+  .metric-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12px; padding: 5px 0; border-bottom: 1px dashed rgba(148,163,184,0.12);
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-val { font-family: var(--font-mono); font-weight: 700; }
+  .log-list { max-height: 210px; overflow-y: auto; font-family: var(--font-mono); font-size: 11px; display: flex; flex-direction: column; gap: 5px; }
+  .log-item { padding: 4px 7px; border-radius: 6px; background: rgba(15, 23, 42, 0.72); border-left: 2px solid var(--cyan); color: var(--muted); }
+  .log-item.good { border-left-color: var(--emerald); color: #a7f3d0; }
+  .log-item.warn { border-left-color: var(--rose); color: #fecdd3; }
+  .small-note { font-size: 11.5px; color: var(--muted); }
+  .rest-overlay {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    background: radial-gradient(circle at center, #0b162c 0%, #03060d 72%);
+    align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 24px;
+  }
+  .rest-overlay.show { display: flex; }
+  .breath-orb {
+    width: 155px; height: 155px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.42), rgba(52, 211, 153, 0.14) 62%, transparent 72%);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    display: grid; place-items: center; font-family: var(--font-mono); font-size: 28px; color: var(--cyan);
+    margin-bottom: 18px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">L2</div>
+    <div>
+      <h1>LexiChunk L2 · Xiaoyang-L2 离线外语词块学习应用</h1>
+      <div class="sub">内置 EnglishCue (CC-BY-4.0) 真实搭配/短语动词/习语词库 · 100% 离线零外链 · 严格遵循 KC-L2-01..07</div>
+    </div>
+  </div>
+  <div class="pill-row">
+    <span class="pill green" id="topAuditPill">KC-L2 合规 [GREEN]</span>
+    <span class="pill cyan" id="topGatePill">OpacityGate: ALL (L≤4)</span>
+    <span class="pill amber" id="topBudgetPill">等时预算 15:00 / 15:00</span>
+    <button class="btn emerald" id="btnWakeRest">触发 18s 计费清醒静息</button>
+  </div>
+</header>
+
+<main class="shell">
+  <section>
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Xiaoyang-L2 双时间尺度词块调度内核（Sprint-2 Single-File App）</h2>
+          <p>
+            忠实嵌入 <code>Xiaoyang-L2</code> 透明度×结构度路由：<b>L2-P1 (PSER-Slot)</b> 渐进槽位擦除 + 动态变体帧（防僵化死块）、<b>L2-P4 (NMPH-MinimalPair)</b> 滞后中度共激活正对比（严禁同屏融合）、成熟度门控 <b>L2-P2 (ASP-Calque)</b> + <b>8 秒计费真理封尾</b>、<b>L2-P5 (Prod-RT-Ladder)</b> 限时主动拼写产出（<code>performance.now()</code>）与不透明习语 <b>W1 闭合 2-单纯形 + 域隔离 active_deck_cap</b>。永久剔除 <code>W4b</code>、睡眠 TMR 与 VARK。
+          </p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn active-seg" id="btnFilterAll">全透明度域</button>
+          <button class="btn" id="btnFilterTrans">透明搭配 (ω&lt;0.35)</button>
+          <button class="btn" id="btnFilterSemi">半透明短语动词</button>
+          <button class="btn" id="btnFilterOpaq">不透明习语 (ω≥0.70)</button>
+          <button class="btn amber" id="btnNextDay">推进 +1 天</button>
+        </div>
+      </div>
+
+      <div class="ctrl-bar">
+        <span class="pill cyan" id="l2DayPill">模拟第 1 天</span>
+        <span class="pill green" id="l2RoutePill">路由：初始化就绪</span>
+        <span class="pill amber" id="l2CapPill">不透明习语 Cap：0 / 6（透明/半透明无上限）</span>
+        <span class="pill" id="l2FatiguePill">疲劳守卫：正常</span>
+        <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn emerald" id="btnCsvImport">导入 CSV/TSV 词块</button>
+          <input type="file" id="fileCsvImport" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" style="display:none;" />
+          <button class="btn" id="btnCsvTemplate">下载 CSV 模板</button>
+          <button class="btn" id="btnJsonExport">导出日志 JSON</button>
+          <button class="btn" id="btnJsonImport">导入日志 JSON</button>
+          <input type="file" id="fileJsonImport" accept=".json,application/json" style="display:none;" />
+          <button class="btn rose" id="btnKernelReset">重置内核</button>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <div class="stage-card" id="l2StageCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="pill cyan" id="l2CardMeta">等待调度…</span>
+            <span class="pill amber" id="l2ModeBadge">MODE</span>
+            <span class="pill green" id="l2CalibPill">P_cal=—</span>
+            <span class="pill" id="l2RtLive">RT: 0.0s</span>
+          </div>
+          <div class="stage-context" id="l2CardContext">透明度与路由机制说明</div>
+          <div class="stage-prompt" id="l2CardPrompt">正在加载待学习词块…</div>
+          <div class="example-box" id="l2ExampleBox" style="display:none;"></div>
+          <div id="l2ChoiceWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="l2ProdWrap" style="display:none;">
+            <div class="prod-input-row">
+              <input type="text" class="prod-input" id="l2ProdInput" placeholder="在此输入完整目标英语词块，按 Enter 提交…" autocomplete="off" spellcheck="false" />
+              <button class="btn primary" id="btnProdSubmit">限时提交产出</button>
+            </div>
+            <div class="small-note" id="l2ProdHint" style="margin-top:6px;"></div>
+          </div>
+          <div id="l2FeedbackWrap"></div>
+          <div id="l2TruthSealBox" class="banner amber" style="display:none;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+            <span class="small-note" id="l2StateLine">s_fast=— | s_slow=— | w_slow=— | D90=—</span>
+            <button class="btn primary" id="btnNextCard" disabled>调度下一个最优词块 →</button>
+          </div>
+        </div>
+
+        <div class="inspector">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:700;color:var(--cyan);">实时双时间尺度词块队列</span>
+            <span class="small-note" id="l2DeckSummary">24 词块 | 0 日志</span>
+          </div>
+          <div class="deck-table-wrap">
+            <table class="deck-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>词块</th>
+                  <th>域</th>
+                  <th>模式</th>
+                  <th>D90</th>
+                  <th>Due</th>
+                </tr>
+              </thead>
+              <tbody id="l2DeckTbody"></tbody>
+            </table>
+          </div>
+          <div class="small-note" id="l2PersistStatus" style="padding-top:6px;border-top:1px solid var(--border);">
+            localStorage 自动持久化已就绪 · 词库来源：EnglishCue (CC-BY-4.0)
+          </div>
+        </div>
+      </div>
+
+      <!-- Honest Calibration & Retention Analytics Panel -->
+      <div class="analytics-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:13.5px;font-weight:700;color:var(--cyan);">诚实校准、接受/产出分离与留存分析（零未来泄露）</span>
+          <span class="small-note" id="l2AnalyticsHint">完成作答后实时更新因果预测指标与曲线</span>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-tile"><span class="lbl">Brier Score ↓</span><span class="val" id="anBrier">—</span></div>
+          <div class="stat-tile"><span class="lbl">LogLoss ↓</span><span class="val" id="anLogLoss">—</span></div>
+          <div class="stat-tile"><span class="lbl">ECE (5-bin) ↓</span><span class="val" id="anEce">—</span></div>
+          <div class="stat-tile"><span class="lbl">RMSE (bins) ↓</span><span class="val" id="anRmseBins">—</span></div>
+          <div class="stat-tile"><span class="lbl">R_rec / 限时 R_prod</span><span class="val" id="anRecProd">—</span></div>
+          <div class="stat-tile"><span class="lbl">Calque_Err / Platt</span><span class="val" id="anCalquePlatt">—</span></div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-box">
+            <div class="small-note" style="margin-bottom:4px;">5-bin 因果校准可靠性曲线（Predicted P_cal vs Observed）</div>
+            <svg id="l2CalibSvg" viewBox="0 0 420 195" aria-label="因果校准可靠性曲线"></svg>
+          </div>
+          <div class="chart-box">
+            <div class="small-note" style="margin-bottom:4px;">当前词块 90 天双时间尺度留存曲线（Dual-Timescale vs Fast-Only）</div>
+            <svg id="l2DecaySvg" viewBox="0 0 420 195" aria-label="双时间尺度留存曲线"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sidebar Telemetry & Red-Team Compliance -->
+  <aside class="sidebar">
+    <div class="side-card">
+      <h3>实时 L2 认知遥测 <span style="color:var(--emerald);font-size:10px;">ZERO-ORACLE</span></h3>
+      <div class="metric-row"><span>当前范式</span><span class="metric-val" id="telMode">—</span></div>
+      <div class="metric-row"><span>词块透明度 ω / 槽位数 L</span><span class="metric-val" id="telOpacityLen">—</span></div>
+      <div class="metric-row"><span>最近 RT / 流畅度 f_RT</span><span class="metric-val" id="telRtFluency">—</span></div>
+      <div class="metric-row"><span>主动学习计费 (s)</span><span class="metric-val" id="telActiveSec">0s</span></div>
+      <div class="metric-row"><span>真理封尾 + 静息计费 (s)</span><span class="metric-val" id="telRestSec">0s</span></div>
+      <div class="metric-row"><span>剩余每日预算 (900s)</span><span class="metric-val" id="telRemSec" style="color:var(--amber);">900s</span></div>
+      <div class="metric-row"><span>W4a 选择性产出占比</span><span class="metric-val" id="telW4aRatio">0.0% (≤22%)</span></div>
+      <div class="metric-row"><span>已锁终身诱饵数</span><span class="metric-val" id="telLureLock">0</span></div>
+    </div>
+
+    <div class="side-card">
+      <h3>红队合规门控 (KC-L2-01..07)</h3>
+      <div class="metric-row"><span>W4b 庞加莱双曲视口</span><span class="metric-val" style="color:var(--rose);">REJECT (已剥离)</span></div>
+      <div class="metric-row"><span>睡眠 TMR / VARK / STC</span><span class="metric-val" style="color:var(--rose);">REJECT (0 命中)</span></div>
+      <div class="metric-row"><span>Cowan 工作记忆上限</span><span class="metric-val" style="color:var(--emerald);">L ≤ 4 ENFORCED</span></div>
+      <div class="metric-row"><span>ASP-Calque 成熟门控</span><span class="metric-val" style="color:var(--emerald);">GATED + 8s SEAL</span></div>
+      <div class="metric-row"><span>NMPH 反同屏融合护栏</span><span class="metric-val" style="color:var(--emerald);">a_comp ≤ 0.60</span></div>
+      <div class="metric-row"><span>读/敲/封尾/静息计费</span><span class="metric-val" style="color:var(--emerald);">100% BILLED</span></div>
+    </div>
+
+    <div class="side-card">
+      <h3>公开观测事件流</h3>
+      <div class="log-list" id="l2EventLog"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- 18s Billed Wakeful Rest Overlay -->
+<div class="rest-overlay" id="restOverlay">
+  <div class="breath-orb" id="restCountdown">18s</div>
+  <h2 style="font-size:19px;margin-bottom:8px;">K=6 共享清醒微静息（18s 全额计入等时预算）</h2>
+  <p style="color:var(--muted);max-width:500px;font-size:13px;margin-bottom:14px;">
+    闭眼或放空 18 秒，减少即刻倒摄干扰并保护海马-皮层离线重放（Buch 2021; Wamsley 2022–2024）。所有静息时间 100% 计入每日等时预算。
+  </p>
+  <button class="btn" id="btnCancelRest">提前结束静息</button>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "lexichunk_l2_kernel_v2";
+  const $ = (id) => document.getElementById(id);
+
+  // ==================== STARTER DECK (EnglishCue CC-BY-4.0, 24 items across 3 opacity regimes) ====================
+  const STARTER_DECK = [
+    // --- 8 Transparent Collocations (omega = 0.15) ---
+    {
+      id: "C01", chunk: "pay attention", domain: "transparent", opacity: 0.15, level: "B1",
+      meaning: "to listen or watch carefully (集中注意力)",
+      example: "Pay attention to the road.",
+      variants: [
+        "Drivers must [___] attention to traffic signs in heavy fog.",
+        "She failed to [___] attention during the safety briefing."
+      ],
+      slotAnswer: "pay",
+      calqueLure: "give big attention to the road",
+      isTrueControl: false,
+      contrastId: "C02",
+      beliefFrame: "主动分配专注力 (pay attention) vs 投入照料 (give attention)",
+      confusable: true,
+    },
+    {
+      id: "C02", chunk: "give attention", domain: "transparent", opacity: 0.15, level: "B1",
+      meaning: "to spend time and care on something (给予关注/照料)",
+      example: "The teacher gives attention to every student.",
+      variants: [
+        "The mentor tries to [___] attention to each junior researcher.",
+        "Clinicians must [___] attention to post-operative pain."
+      ],
+      slotAnswer: "give",
+      calqueLure: "The teacher gives attention to every student.",
+      isTrueControl: true,
+      contrastId: "C01",
+      beliefFrame: "向对象分配关怀与照料时间 (give attention)",
+      confusable: true,
+    },
+    {
+      id: "C03", chunk: "draw attention to", domain: "transparent", opacity: 0.20, level: "B1",
+      meaning: "to make people notice something (引起对…的注意)",
+      example: "I'd like to draw attention to page five.",
+      variants: [
+        "The audit report aims to [___] attention to calibration bias.",
+        "Her question helped [___] attention to the missing control."
+      ],
+      slotAnswer: "draw",
+      calqueLure: "pull attention to page five",
+      isTrueControl: false,
+      contrastId: "C04",
+      beliefFrame: "主动引导他人视线指向某议题 (draw attention to)",
+      confusable: true,
+    },
+    {
+      id: "C04", chunk: "attract attention", domain: "transparent", opacity: 0.15, level: "B1",
+      meaning: "to make people notice (吸引外界注意)",
+      example: "The protest attracted attention from the media.",
+      variants: [
+        "The unexpected result quickly began to [___] attention from reviewers.",
+        "Bright signage can [___] attention in crowded stations."
+      ],
+      slotAnswer: "attract",
+      calqueLure: "absorb attention from the media",
+      isTrueControl: false,
+      contrastId: "C03",
+      beliefFrame: "事件/事物自身产生吸引力 (attract attention)",
+      confusable: true,
+    },
+    {
+      id: "C05", chunk: "focus your attention", domain: "transparent", opacity: 0.15, level: "B1",
+      meaning: "to concentrate on one thing (把注意力聚焦于)",
+      example: "Focus your attention on the main idea.",
+      variants: [
+        "Please [___] your attention on the causal mechanism first.",
+        "It helps to [___] your attention on one subtask at a time."
+      ],
+      slotAnswer: "focus",
+      calqueLure: "Focus your attention on the main idea.",
+      isTrueControl: true,
+      contrastId: "C06",
+      beliefFrame: "收束注意带宽至单一核心目标",
+      confusable: false,
+    },
+    {
+      id: "C06", chunk: "close attention", domain: "transparent", opacity: 0.15, level: "B1",
+      meaning: "very careful attention (密切注意)",
+      example: "Pay close attention to the spelling.",
+      variants: [
+        "Pay [___] attention to the error bars in Figure 2.",
+        "Auditors paid [___] attention to leakage checks."
+      ],
+      slotAnswer: "close",
+      calqueLure: "pay near attention to the spelling",
+      isTrueControl: false,
+      contrastId: "C05",
+      beliefFrame: "细致入微的审视程度 (close attention)",
+      confusable: false,
+    },
+    {
+      id: "C07", chunk: "medical attention", domain: "transparent", opacity: 0.15, level: "B1",
+      meaning: "care from a doctor or nurse (医疗救治/诊治)",
+      example: "She needed urgent medical attention.",
+      variants: [
+        "Seek immediate [___] attention if chest pain persists.",
+        "The injured hiker received prompt [___] attention."
+      ],
+      slotAnswer: "medical",
+      calqueLure: "She needed urgent hospital attention.",
+      isTrueControl: false,
+      contrastId: "C08",
+      beliefFrame: "临床专业医疗干预 (medical attention)",
+      confusable: false,
+    },
+    {
+      id: "C08", chunk: "seek attention", domain: "transparent", opacity: 0.18, level: "B1",
+      meaning: "to try to make people notice you (寻求关注)",
+      example: "He's always seeking attention.",
+      variants: [
+        "Some online posts are designed merely to [___] attention.",
+        "Young children may act out simply to [___] attention."
+      ],
+      slotAnswer: "seek",
+      calqueLure: "He's always finding attention.",
+      isTrueControl: false,
+      contrastId: "C07",
+      beliefFrame: "刻意博取他人关注的行为意图",
+      confusable: false,
+    },
+
+    // --- 8 Semi-Transparent Phrasal Verbs (omega = 0.50) ---
+    {
+      id: "P01", chunk: "add up", domain: "semi", opacity: 0.48, level: "B1",
+      meaning: "seem reasonable or make sense (合乎情理/说得通)",
+      example: "His story doesn't add up.",
+      variants: [
+        "The witness's timeline simply doesn't [___] up.",
+        "When we checked the logs, the totals didn't [___] up."
+      ],
+      slotAnswer: "add",
+      calqueLure: "His story doesn't sum up logically.",
+      isTrueControl: false,
+      contrastId: "P02",
+      beliefFrame: "逻辑拼图能否闭合验证 (make sense)",
+      confusable: true,
+    },
+    {
+      id: "P02", chunk: "back up", domain: "semi", opacity: 0.45, level: "B1",
+      meaning: "support someone or confirm their claim (支持/佐证)",
+      example: "My colleagues backed me up in the meeting.",
+      variants: [
+        "Empirical data must [___] up every theoretical claim.",
+        "Two teammates stepped in to [___] her up during review."
+      ],
+      slotAnswer: "back",
+      calqueLure: "My colleagues backed me up in the meeting.",
+      isTrueControl: true,
+      contrastId: "P01",
+      beliefFrame: "在背后提供论据或立场支撑 (support)",
+      confusable: true,
+    },
+    {
+      id: "P03", chunk: "blow up", domain: "semi", opacity: 0.52, level: "B1",
+      meaning: "suddenly become very angry (勃然大怒/爆发)",
+      example: "My dad blew up when he saw the bill.",
+      variants: [
+        "He tends to [___] up whenever deadlines slip unexpectedly.",
+        "Try not to [___] up before hearing the full explanation."
+      ],
+      slotAnswer: "blow",
+      calqueLure: "My dad fired up anger when he saw the bill.",
+      isTrueControl: false,
+      contrastId: "P04",
+      beliefFrame: "情绪高压容器瞬间爆裂 (lose temper)",
+      confusable: true,
+    },
+    {
+      id: "P04", chunk: "break down", domain: "semi", opacity: 0.45, level: "B1",
+      meaning: "divide something into smaller parts to understand (拆解/分解)",
+      example: "Let's break down the problem into small steps.",
+      variants: [
+        "Good tutorials [___] down complex proofs into clear lemmas.",
+        "We should [___] down the budget by category."
+      ],
+      slotAnswer: "break",
+      calqueLure: "Let's cut down the problem into small steps.",
+      isTrueControl: false,
+      contrastId: "P05",
+      beliefFrame: "结构化拆解为可管理子单元 (divide)",
+      confusable: true,
+    },
+    {
+      id: "P05", chunk: "break into", domain: "semi", opacity: 0.50, level: "B1",
+      meaning: "enter a building or car illegally by force (强行闯入)",
+      example: "Someone broke into our car last night.",
+      variants: [
+        "Thieves tried to [___] into the warehouse after midnight.",
+        "Security cameras caught him attempting to [___] into the lab."
+      ],
+      slotAnswer: "break",
+      calqueLure: "Someone broke inside our car last night.",
+      isTrueControl: false,
+      contrastId: "P06",
+      beliefFrame: "破坏物理边界强制进入 (burgle)",
+      confusable: true,
+    },
+    {
+      id: "P06", chunk: "break out", domain: "semi", opacity: 0.52, level: "B2",
+      meaning: "start suddenly (fire, war, disease) (突发/爆发)",
+      example: "A fire broke out in the kitchen.",
+      variants: [
+        "A heated debate [___] out after the audit findings dropped.",
+        "Influenza can [___] out rapidly in crowded dormitories."
+      ],
+      slotAnswer: "break",
+      calqueLure: "A fire broke out in the kitchen.",
+      isTrueControl: true,
+      contrastId: "P05",
+      beliefFrame: "突发失控事件从内部涌出 (erupt)",
+      confusable: true,
+    },
+    {
+      id: "P07", chunk: "ask out", domain: "semi", opacity: 0.42, level: "B1",
+      meaning: "invite someone on a date (约某人外出)",
+      example: "He finally asked her out.",
+      variants: [
+        "She gathered the courage to [___] him out for coffee.",
+        "Why didn't you [___] her out after the concert?"
+      ],
+      slotAnswer: "ask",
+      calqueLure: "He finally invited her out for dating.",
+      isTrueControl: false,
+      contrastId: "P08",
+      beliefFrame: "发出社交约会邀请",
+      confusable: false,
+    },
+    {
+      id: "P08", chunk: "turn attention to", domain: "semi", opacity: 0.40, level: "B1",
+      meaning: "start thinking about something new (将注意力转向)",
+      example: "Let's turn our attention to the next topic.",
+      variants: [
+        "Now let's [___] our attention to the ablation table.",
+        "Researchers began to [___] attention to real human logs."
+      ],
+      slotAnswer: "turn",
+      calqueLure: "Let's change our attention to the next topic.",
+      isTrueControl: false,
+      contrastId: "P07",
+      beliefFrame: "认知焦点平滑切换至新议题",
+      confusable: false,
+    },
+
+    // --- 8 Opaque Idioms (omega = 0.85, W1 2-Simplex triads + domain-isolated active_deck_cap=6) ---
+    {
+      id: "I01", chunk: "blessing in disguise", domain: "opaque", opacity: 0.88, level: "B2",
+      meaning: "something that seems bad at first but turns out good (塞翁失马/因祸得福)",
+      example: "Missing the flight was a blessing in disguise.",
+      triadId: "T1", confusable: false,
+      calqueLure: "Missing the flight was a hidden blessing.",
+      isTrueControl: false,
+      beliefFrame: "表观坏事引发意外正向结果",
+    },
+    {
+      id: "I02", chunk: "change of heart", domain: "opaque", opacity: 0.80, level: "B2",
+      meaning: "a change in what you think or feel about something (改变主意/回心转意)",
+      example: "He had a change of heart and decided to stay.",
+      triadId: "T1", confusable: false,
+      calqueLure: "He had a change of heart and decided to stay.",
+      isTrueControl: true,
+      beliefFrame: "立场或情感态度发生根本转向",
+    },
+    {
+      id: "I03", chunk: "a dark horse", domain: "opaque", opacity: 0.86, level: "C1",
+      meaning: "a person who surprises others with hidden skills or success (黑马)",
+      example: "The new player is a dark horse. Nobody expected him to win.",
+      triadId: "T1", confusable: false,
+      calqueLure: "The new player is a black horse.",
+      isTrueControl: false,
+      beliefFrame: "低调但实力出人意料的竞争者",
+    },
+    {
+      id: "I04", chunk: "a dime a dozen", domain: "opaque", opacity: 0.90, level: "C1",
+      meaning: "very common and not special (多如牛毛/司空见惯)",
+      example: "Coffee shops are a dime a dozen in this city.",
+      triadId: "T2", confusable: false,
+      calqueLure: "Coffee shops are ten cents twelve in this city.",
+      isTrueControl: false,
+      beliefFrame: "数量泛滥、缺乏稀缺价值",
+    },
+    {
+      id: "I05", chunk: "a gray area", domain: "opaque", opacity: 0.78, level: "C1",
+      meaning: "a situation where the rules are not clear (灰色地带)",
+      example: "Using AI in homework is a gray area.",
+      triadId: "T2", confusable: false,
+      calqueLure: "Using AI in homework is a gray area.",
+      isTrueControl: true,
+      beliefFrame: "规则边界模糊的争议区间",
+    },
+    {
+      id: "I06", chunk: "a long shot", domain: "opaque", opacity: 0.85, level: "B2",
+      meaning: "something that is unlikely to succeed (希望渺茫的尝试)",
+      example: "It's a long shot, but maybe she'll say yes.",
+      triadId: "T2", confusable: false,
+      calqueLure: "It's a far shot, but maybe she'll say yes.",
+      isTrueControl: false,
+      beliefFrame: "低成功概率但值得一试的博弈",
+    },
+    {
+      id: "I07", chunk: "a cold fish", domain: "opaque", opacity: 0.88, level: "C1",
+      meaning: "an unfriendly person who does not show feelings (冷漠不近人情的人)",
+      example: "Her new colleague seems like a cold fish.",
+      triadId: null, confusable: true, contrastId: "I08",
+      calqueLure: "Her new colleague seems like an ice fish.",
+      isTrueControl: false,
+      beliefFrame: "情感表达极度冷淡的人格隐喻",
+    },
+    {
+      id: "I08", chunk: "fish out of water", domain: "opaque", opacity: 0.84, level: "B2",
+      meaning: "a person who feels uncomfortable in a new situation (如坐针毡/格格不入)",
+      example: "I felt like a fish out of water at the formal gala.",
+      triadId: null, confusable: true, contrastId: "I07",
+      calqueLure: "I felt like a fish leaving water at the formal gala.",
+      isTrueControl: false,
+      beliefFrame: "脱离熟悉环境后的不适与拘束感",
+    },
+  ];
+
+  // ==================== XIAOYANG-L2 DUAL-TIMESCALE KERNEL ====================
+  class XiaoyangL2Kernel {
+    constructor() {
+      this.version = "lexichunk-l2-sprint2";
+      this.prodCapRatio = 0.22; // W4a hard ceiling <= 22% (< 25%)
+      this.restBlockK = 6;      // K=6 amortized 18s billed rest
+      this.resetState(false);
+      this.loadFromStorage();
+    }
+
+    static countTokens(str) {
+      return String(str || "").trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    static sigmoid(z) {
+      if (z >= 0) { const ez = Math.exp(-z); return 1 / (1 + ez); }
+      const ez = Math.exp(z); return ez / (1 + ez);
+    }
+
+    static logit(p) {
+      const cp = Math.max(1e-4, Math.min(1 - 1e-4, p));
+      return Math.log(cp / (1 - cp));
+    }
+
+    makeInitialState(item) {
+      return {
+        id: item.id,
+        domain: item.domain,
+        introduced: false,
+        s_fast: 0.45,
+        s_slow: 2.0,
+        w_slow: 0.08,
+        reps: 0,
+        lapses: 0,
+        pser_drills: 0,
+        asp_drills: 0,
+        nmph_drills: 0,
+        prod_drills: 0,
+        simplex_drills: 0,
+        variant_idx: 0,
+        due_day: 0,
+        last_review_day: -1,
+        reviewed_today: 0,
+        last_rt_ms: 0,
+        ema_rt_ms: 0,
+        last_mode: "UNSEEN",
+      };
+    }
+
+    resetState(clearStorage = true) {
+      this.simDay = 1;
+      this.domainFilter = "all"; // all | transparent | semi | opaque
+      this.budgetTotal = 900;
+      this.activeSec = 0;
+      this.restSec = 0;
+      this.dailyActions = 0;
+      this.dailyW4aCount = 0;
+      this.blockCounter = 0;
+      this.forgedTriads = {};
+      this.exposedLures = {};
+      this.rtHistoryMs = [];
+      this.consecutiveErrors = 0;
+      this.fatigueDownshift = false;
+      this.lastCardId = null;
+      this.plattA = 1.0;
+      this.plattB = 0.0;
+      this.ebPriorAlpha = 7.0;
+      this.ebPriorBeta = 3.0;
+      this.customItems = [];
+      this.deck = STARTER_DECK.map((c) => ({ ...c }));
+      this.opaqueActiveDeckCap = 6; // Domain-isolated cap ONLY for opaque idioms (omega >= 0.70)
+      this.cardStates = {};
+      this.deck.forEach((c) => { this.cardStates[c.id] = this.makeInitialState(c); });
+      this.reviewLogs = [];
+      if (clearStorage) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      }
+    }
+
+    getOpaqueIntroducedCount() {
+      return this.deck.filter((c) => c.domain === "opaque" && this.cardStates[c.id] && this.cardStates[c.id].introduced).length;
+    }
+
+    rHat(st, dayNow = this.simDay) {
+      if (!st.introduced) return 0.0;
+      const dt = Math.max(0.05, dayNow - st.last_review_day);
+      return (1 - st.w_slow) * Math.exp(-dt / Math.max(0.2, st.s_fast)) +
+             st.w_slow * Math.exp(-dt / Math.max(0.8, st.s_slow));
+    }
+
+    horizonRHat(st) {
+      if (!st.introduced) return 0.0;
+      return (1 - st.w_slow) * Math.exp(-90 / Math.max(0.2, st.s_fast)) +
+             st.w_slow * Math.exp(-90 / Math.max(0.8, st.s_slow));
+    }
+
+    getMedianRtMs() {
+      if (this.rtHistoryMs.length === 0) return 4200;
+      const a = [...this.rtHistoryMs].sort((x, y) => x - y);
+      const m = Math.floor(a.length / 2);
+      return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+    }
+
+    // Motor-aware deadline T_deadline(L, chars) per C3 boundary condition
+    computeProdDeadlineMs(chunk) {
+      const L = Math.min(4, Math.max(2, XiaoyangL2Kernel.countTokens(chunk)));
+      const chars = String(chunk || "").length;
+      return Math.round((1.2 + 0.65 * L + 0.14 * chars) * 1000);
+    }
+
+    // v4.1 Empirical Bayes Shrinkage + Causal Platt Calibration (strictly pre-trial)
+    predictCalibrated(st, dayNow = this.simDay) {
+      const nObs = this.reviewLogs.length;
+      const empPos = this.reviewLogs.reduce((acc, r) => acc + (r.correct ? 1 : 0), 0);
+      const muPrior = (this.ebPriorAlpha + empPos) / (this.ebPriorAlpha + this.ebPriorBeta + nObs);
+      const pRaw = st.introduced ? this.rHat(st, dayNow) : Math.max(0.28, Math.min(0.82, muPrior * 0.88));
+      const tauEb = nObs < 500 ? 10.0 : 4.0;
+      const nEff = st.reps + 0.5 * (st.pser_drills + st.prod_drills + st.nmph_drills + st.simplex_drills);
+      const wEb = nEff / (nEff + tauEb);
+      const pEb = wEb * pRaw + (1 - wEb) * muPrior;
+      const pCal = Math.max(0.01, Math.min(0.99, XiaoyangL2Kernel.sigmoid(this.plattA * XiaoyangL2Kernel.logit(pEb) + this.plattB)));
+      const se = Math.sqrt((pCal * (1 - pCal)) / Math.max(4, nEff + Math.min(40, nObs * 0.25)));
+      return {
+        p_raw: +pRaw.toFixed(4),
+        p_eb: +pEb.toFixed(4),
+        p_cal: +pCal.toFixed(4),
+        w_eb: +wEb.toFixed(3),
+        ci95: Math.min(0.35, +(1.96 * se).toFixed(3)),
+      };
+    }
+
+    updatePlattOnline(pEb, y) {
+      const x = XiaoyangL2Kernel.logit(pEb);
+      const pHat = XiaoyangL2Kernel.sigmoid(this.plattA * x + this.plattB);
+      const err = pHat - y;
+      const lr = 0.08 / Math.sqrt(1 + 0.05 * (this.reviewLogs.length + 1));
+      this.plattA = Math.max(0.35, Math.min(2.5, +(this.plattA - lr * (err * x + 0.02 * (this.plattA - 1.0))).toFixed(4)));
+      this.plattB = Math.max(-1.8, Math.min(1.8, +(this.plattB - lr * (err + 0.02 * this.plattB)).toFixed(4)));
+    }
+
+    shouldUseW4a() {
+      return ((this.dailyW4aCount + 1) / Math.max(1, this.dailyActions + 1)) <= this.prodCapRatio;
+    }
+
+    selectNextAction() {
+      const candidates = this.deck.filter((c) =>
+        this.domainFilter === "all" ? true : c.domain === this.domainFilter
+      );
+      if (candidates.length === 0) return null;
+
+      const opaqueIntro = this.getOpaqueIntroducedCount();
+      const due = [];
+      const unseenAllowed = [];
+      const pool = [];
+
+      for (const item of candidates) {
+        const st = this.cardStates[item.id];
+        if (!st.introduced) {
+          // Domain-isolated active_deck_cap ONLY for opaque idioms (omega >= 0.70)
+          if (item.domain === "opaque" && opaqueIntro >= this.opaqueActiveDeckCap && this.simDay < 10) {
+            continue;
+          }
+          unseenAllowed.push(item);
+        } else {
+          if (st.due_day <= this.simDay && st.reviewed_today === 0) due.push(item);
+          pool.push(item);
+        }
+      }
+
+      // Lagged NMPH guard: avoid immediately repeating same contrast partner back-to-back if alternatives exist
+      const avoidBackToBack = (arr) => {
+        if (arr.length <= 1 || !this.lastCardId) return arr;
+        const lastItem = this.deck.find((x) => x.id === this.lastCardId);
+        const filtered = arr.filter((x) => x.id !== this.lastCardId && (!lastItem || x.id !== lastItem.contrastId));
+        return filtered.length > 0 ? filtered : arr;
+      };
+
+      let picked = null;
+      if (due.length > 0) {
+        due.sort((a, b) => this.horizonRHat(this.cardStates[a.id]) - this.horizonRHat(this.cardStates[b.id]));
+        picked = avoidBackToBack(due)[0];
+      } else if (unseenAllowed.length > 0) {
+        picked = avoidBackToBack(unseenAllowed)[0];
+      } else if (pool.length > 0) {
+        pool.sort((a, b) =>
+          this.cardStates[a.id].reviewed_today - this.cardStates[b.id].reviewed_today ||
+          this.horizonRHat(this.cardStates[a.id]) - this.horizonRHat(this.cardStates[b.id])
+        );
+        picked = avoidBackToBack(pool)[0];
+      } else {
+        picked = candidates[0];
+      }
+
+      const st = this.cardStates[picked.id];
+      const tokens = XiaoyangL2Kernel.countTokens(picked.chunk);
+      const w4a = this.shouldUseW4a();
+      const w4aTax = w4a ? 1.5 : 0;
+      let mode = "S0_HOLISTIC_FIRST";
+      let billedActiveSec = 10;
+      let sealSec = 0;
+      let forgeTax = 0;
+      let restSec = ((this.blockCounter + 1) % this.restBlockK === 0) ? 18 : 0;
+
+      if (!st.introduced) {
+        // Errorless holistic first encounter (Boers et al. 2014 / TRAP-S2-01)
+        mode = "S0_HOLISTIC_FIRST";
+        billedActiveSec = Math.round(9 + 1.2 * Math.min(4, tokens) + w4aTax);
+      } else if (
+        !this.fatigueDownshift &&
+        picked.calqueLure &&
+        !this.exposedLures[picked.id] &&
+        st.reps >= 2 &&
+        st.s_slow >= 2.2 &&
+        st.asp_drills < 1
+      ) {
+        // Maturity-gated L2-P2 ASP-Calque + mandatory 8s billed truth seal
+        mode = "L2_P2_ASP_CALQUE";
+        billedActiveSec = 16;
+        sealSec = 8;
+      } else if (
+        st.reps >= 1 &&
+        st.prod_drills <= st.pser_drills &&
+        (st.reps % 2 === 1 || st.pser_drills >= 1)
+      ) {
+        // L2-P5 Timed Active Typing Production Ladder
+        mode = "L2_P5_PROD_RT_LADDER";
+        billedActiveSec = Math.round(13 + 1.2 * Math.min(4, tokens) + w4aTax);
+      } else if (picked.domain === "opaque") {
+        if (picked.confusable || !picked.triadId) {
+          mode = "L2_P4_NMPH_MINPAIR";
+          billedActiveSec = Math.round(16 + w4aTax);
+        } else {
+          mode = "L2_W1_SIMPLEX_IDIOM";
+          if (!this.forgedTriads[picked.triadId]) forgeTax = 10;
+          billedActiveSec = Math.round(15 + forgeTax + w4aTax);
+        }
+      } else if (picked.confusable && st.nmph_drills < 2) {
+        mode = "L2_P4_NMPH_MINPAIR";
+        billedActiveSec = Math.round(16 + w4aTax);
+      } else {
+        mode = "L2_P1_PSER_SLOT";
+        billedActiveSec = Math.round(14 + 1.2 * Math.min(4, tokens) + w4aTax);
+      }
+
+      const pred = this.predictCalibrated(st, this.simDay);
+      const deadlineMs = mode === "L2_P5_PROD_RT_LADDER" ? this.computeProdDeadlineMs(picked.chunk) : null;
+      return {
+        item: picked,
+        state: st,
+        mode,
+        tokens,
+        w4a,
+        billedActiveSec,
+        sealSec,
+        forgeTax,
+        restSec,
+        pred,
+        deadlineMs,
+      };
+    }
+
+    recordResponse(action, correct, rtMs, meta = {}) {
+      const { item, mode, w4a, billedActiveSec, sealSec, restSec } = action;
+      const st = this.cardStates[item.id];
+      const pred = action.pred || this.predictCalibrated(st, this.simDay);
+      const clampedRt = Math.max(350, Math.min(60000, Math.round(rtMs)));
+      const medRt = this.getMedianRtMs();
+      const rtFluency = Math.max(0.55, Math.min(1.45, medRt / clampedRt));
+
+      this.rtHistoryMs.push(clampedRt);
+      if (this.rtHistoryMs.length > 40) this.rtHistoryMs.shift();
+      st.last_rt_ms = clampedRt;
+      st.ema_rt_ms = st.ema_rt_ms === 0 ? clampedRt : Math.round(0.35 * clampedRt + 0.65 * st.ema_rt_ms);
+
+      if (correct) this.consecutiveErrors = 0;
+      else this.consecutiveErrors += 1;
+      this.fatigueDownshift = (this.rtHistoryMs.length >= 4 && clampedRt > 1.38 * medRt) || this.consecutiveErrors >= 3;
+
+      const isProductive = mode === "L2_P5_PROD_RT_LADDER";
+      const slowPass = Boolean(meta.slowPass);
+      const calqueMissed = Boolean(meta.calqueMissed);
+
+      let slowTransfer = 0.14;
+      let slowGrowth = 1.55;
+      if (mode === "L2_P1_PSER_SLOT") {
+        st.pser_drills += 1;
+        st.variant_idx += 1;
+        slowTransfer = 0.21;
+        slowGrowth = 1.82;
+      } else if (mode === "L2_P2_ASP_CALQUE") {
+        st.asp_drills += 1;
+        if (!item.isTrueControl) this.exposedLures[item.id] = true;
+        slowTransfer = 0.22;
+        slowGrowth = 1.85;
+      } else if (mode === "L2_P4_NMPH_MINPAIR") {
+        st.nmph_drills += 1;
+        slowTransfer = 0.18;
+        slowGrowth = 1.68;
+      } else if (mode === "L2_P5_PROD_RT_LADDER") {
+        st.prod_drills += 1;
+        slowTransfer = slowPass ? 0.13 : 0.23;
+        slowGrowth = slowPass ? 1.42 : 1.90;
+      } else if (mode === "L2_W1_SIMPLEX_IDIOM") {
+        st.simplex_drills += 1;
+        if (item.triadId) this.forgedTriads[item.triadId] = true;
+        slowTransfer = 0.18 * (1 - 0.35 * 0.4); // rho_corr = 0.35 discount
+        slowGrowth = 1.68;
+      }
+
+      if (w4a) {
+        slowGrowth += 0.08;
+        this.dailyW4aCount += 1;
+      }
+
+      const rBefore = st.introduced ? this.rHat(st, this.simDay) : 0.32;
+      const spacingEffort = 1.0 + 0.50 * (1.0 - rBefore);
+
+      st.introduced = true;
+      st.reps += 1;
+      st.reviewed_today += 1;
+      st.last_review_day = this.simDay;
+      st.last_mode = mode;
+
+      if (correct) {
+        const gainScale = slowPass ? 0.68 : 1.0;
+        st.s_fast = Math.min(45, +(st.s_fast * (1.40 + 0.32 * rtFluency) * spacingEffort).toFixed(2));
+        st.s_slow = Math.min(365, +(st.s_slow * (1.0 + (slowGrowth - 1.0) * gainScale * (0.7 + 0.3 * rtFluency) * spacingEffort)).toFixed(2));
+        st.w_slow = Math.min(0.92, +(st.w_slow + slowTransfer * (1 - st.w_slow) * (0.75 + 0.25 * rtFluency)).toFixed(3));
+      } else {
+        st.lapses += 1;
+        st.s_fast = Math.max(0.35, +(st.s_fast * 0.48).toFixed(2));
+        st.s_slow = Math.max(1.2, +(st.s_slow * 0.78).toFixed(2));
+        st.w_slow = Math.max(0.05, +(st.w_slow * 0.85).toFixed(3));
+      }
+
+      const effS = (1 - st.w_slow) * st.s_fast + st.w_slow * st.s_slow;
+      const nextInterval = correct ? Math.max(1, Math.min(90, Math.round(-effS * Math.log(0.76)))) : 1;
+      st.due_day = this.simDay + nextInterval;
+
+      this.dailyActions += 1;
+      this.blockCounter += 1;
+      this.lastCardId = item.id;
+      this.activeSec += billedActiveSec;
+      this.restSec += sealSec + restSec;
+
+      const entry = {
+        ts: new Date().toISOString(),
+        sim_day: this.simDay,
+        item_id: item.id,
+        chunk: item.chunk,
+        domain: item.domain,
+        opacity: item.opacity,
+        mode,
+        is_productive: isProductive,
+        correct,
+        timed_prod_pass: isProductive ? (correct && !slowPass) : null,
+        calque_missed: calqueMissed,
+        p_pred_raw: pred.p_raw,
+        p_pred_eb: pred.p_eb,
+        p_pred_cal: pred.p_cal,
+        w_eb: pred.w_eb,
+        rt_ms: clampedRt,
+        rt_fluency: +rtFluency.toFixed(3),
+        s_fast: st.s_fast,
+        s_slow: st.s_slow,
+        w_slow: st.w_slow,
+        r_d90: +this.horizonRHat(st).toFixed(4),
+        next_due_day: st.due_day,
+        billed_active_sec: billedActiveSec,
+        billed_seal_rest_sec: sealSec + restSec,
+        w4a_used: w4a,
+      };
+      this.reviewLogs.push(entry);
+      this.updatePlattOnline(pred.p_eb, correct ? 1 : 0);
+      this.saveToStorage();
+      return entry;
+    }
+
+    computeAnalytics() {
+      const logs = this.reviewLogs;
+      const n = logs.length;
+      if (n === 0) {
+        return { n: 0, brier: null, logLoss: null, ece: null, rmseBins: null, rRec: null, rProd: null, calqueErr: null, bins: [] };
+      }
+      let brierSum = 0, llSum = 0;
+      let recN = 0, recOk = 0, prodN = 0, prodOk = 0, aspN = 0, calqueErrN = 0;
+      const numBins = 5;
+      const bins = Array.from({ length: numBins }, (_, i) => ({ idx: i, count: 0, sumPred: 0, sumObs: 0 }));
+
+      for (const r of logs) {
+        const p = Math.max(1e-4, Math.min(1 - 1e-4, r.p_pred_cal));
+        const y = r.correct ? 1 : 0;
+        brierSum += (p - y) * (p - y);
+        llSum += -(y * Math.log(p) + (1 - y) * Math.log(1 - p));
+        const bi = Math.min(numBins - 1, Math.floor(p * numBins));
+        bins[bi].count += 1;
+        bins[bi].sumPred += p;
+        bins[bi].sumObs += y;
+        if (r.is_productive) {
+          prodN += 1;
+          if (r.timed_prod_pass) prodOk += 1;
+        } else {
+          recN += 1;
+          if (r.correct) recOk += 1;
+        }
+        if (r.mode === "L2_P2_ASP_CALQUE") {
+          aspN += 1;
+          if (r.calque_missed) calqueErrN += 1;
+        }
+      }
+      let ece = 0, rmseSq = 0;
+      const outBins = bins.map((b) => {
+        if (b.count === 0) return { ...b, meanPred: null, meanObs: null };
+        const mp = b.sumPred / b.count, mo = b.sumObs / b.count, w = b.count / n;
+        ece += w * Math.abs(mp - mo);
+        rmseSq += w * (mp - mo) * (mp - mo);
+        return { ...b, meanPred: +mp.toFixed(4), meanObs: +mo.toFixed(4) };
+      });
+      return {
+        n,
+        brier: +(brierSum / n).toFixed(4),
+        logLoss: +(llSum / n).toFixed(4),
+        ece: +ece.toFixed(4),
+        rmseBins: +Math.sqrt(rmseSq).toFixed(4),
+        rRec: recN > 0 ? +(recOk / recN).toFixed(4) : null,
+        rProd: prodN > 0 ? +(prodOk / prodN).toFixed(4) : null,
+        calqueErr: aspN > 0 ? +(calqueErrN / aspN).toFixed(4) : null,
+        bins: outBins,
+      };
+    }
+
+    static parseDelimited(rawText) {
+      const lines = rawText.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter((l) => l.trim().length > 0);
+      if (lines.length < 2) throw new Error("CSV/TSV 至少需要表头 + 1 行数据");
+      const delim = (lines[0].split("\t").length > lines[0].split(",").length) ? "\t" : ",";
+      const splitLine = (line) => {
+        const out = []; let cur = ""; let inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i += 1; }
+            else inQ = !inQ;
+          } else if (ch === delim && !inQ) {
+            out.push(cur.trim()); cur = "";
+          } else { cur += ch; }
+        }
+        out.push(cur.trim());
+        return out;
+      };
+      const headers = splitLine(lines[0]).map((h) => h.toLowerCase().replace(/\s+/g, "_"));
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitLine(lines[i]);
+        if (cols.every((c) => !c)) continue;
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = cols[idx] !== undefined ? cols[idx] : ""; });
+        rows.push(obj);
+      }
+      return rows;
+    }
+
+    importCsvTsv(rawText) {
+      const rows = XiaoyangL2Kernel.parseDelimited(rawText);
+      const pick = (r, keys) => {
+        for (const k of keys) { if (r[k] !== undefined && String(r[k]).trim() !== "") return String(r[k]).trim(); }
+        return "";
+      };
+      const added = [];
+      const base = this.customItems.length;
+      let opaqSeq = 0;
+      let trimmedCount = 0;
+
+      rows.forEach((row, idx) => {
+        let chunk = pick(row, ["chunk", "collocation", "phrasal_verb", "idiom", "word", "front", "phrase"]);
+        const meaning = pick(row, ["meaning", "back", "definition", "translation", "gloss"]);
+        if (!chunk || !meaning) return;
+
+        // Enforce Cowan L <= 4 WM guardrail (KC-L2-02)
+        const toks = chunk.split(/\s+/).filter(Boolean);
+        if (toks.length > 4) {
+          chunk = toks.slice(0, 4).join(" ");
+          trimmedCount += 1;
+        }
+        const rawDom = pick(row, ["domain", "type", "kind"]).toLowerCase();
+        const opVal = parseFloat(pick(row, ["opacity", "omega"]));
+        let domain = "transparent";
+        let opacity = 0.18;
+        if (rawDom.includes("idiom") || rawDom === "opaque" || (!Number.isNaN(opVal) && opVal >= 0.70)) {
+          domain = "opaque"; opacity = Number.isNaN(opVal) ? 0.85 : Math.min(1, Math.max(0.7, opVal));
+        } else if (rawDom.includes("phrasal") || rawDom === "semi" || (!Number.isNaN(opVal) && opVal >= 0.35)) {
+          domain = "semi"; opacity = Number.isNaN(opVal) ? 0.50 : Math.min(0.69, Math.max(0.35, opVal));
+        } else if (!Number.isNaN(opVal)) {
+          opacity = Math.max(0, Math.min(0.34, opVal));
+        }
+
+        const example = pick(row, ["example", "sentence", "context"]) || `Use "${chunk}" naturally in context.`;
+        const slotAns = chunk.split(/\s+/)[0];
+        const calqueLure = pick(row, ["calque_lure", "calque", "l1_error"]) || "";
+        const confRaw = pick(row, ["confusable"]).toLowerCase();
+        const confusable = confRaw === "1" || confRaw === "true" || confRaw === "yes";
+        let triadId = null;
+        if (domain === "opaque" && !confusable) {
+          triadId = `UT${Math.floor(opaqSeq / 3) + 1}`;
+          opaqSeq += 1;
+        }
+        const id = `U${String(base + added.length + 1).padStart(2, "0")}`;
+        added.push({
+          id,
+          chunk,
+          domain,
+          opacity: +opacity.toFixed(2),
+          level: pick(row, ["level", "cefr"]) || "B2",
+          meaning,
+          example,
+          variants: [
+            example.replace(new RegExp(slotAns.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), "[___]"),
+            `In a novel context, try to [___] ${chunk.split(/\s+/).slice(1).join(" ")}.`.trim(),
+          ],
+          slotAnswer: slotAns,
+          calqueLure: calqueLure || null,
+          isTrueControl: false,
+          contrastId: null,
+          triadId,
+          confusable,
+          beliefFrame: pick(row, ["belief_frame", "tip", "note"]) || `自定义词块语用框架 (${domain})`,
+          isCustom: true,
+        });
+      });
+
+      if (added.length === 0) throw new Error("未找到包含 chunk/collocation/phrasal_verb/idiom 与 meaning 的有效行");
+      this.customItems.push(...added);
+      this.deck.push(...added);
+      added.forEach((c) => { this.cardStates[c.id] = this.makeInitialState(c); });
+      const opaqTotal = this.deck.filter((c) => c.domain === "opaque").length;
+      this.opaqueActiveDeckCap = Math.max(6, Math.round(0.75 * opaqTotal));
+      this.saveToStorage();
+      return {
+        imported: added.length,
+        trimmedOver4: trimmedCount,
+        transparent: added.filter((c) => c.domain === "transparent").length,
+        semi: added.filter((c) => c.domain === "semi").length,
+        opaque: added.filter((c) => c.domain === "opaque").length,
+      };
+    }
+
+    advanceDay() {
+      this.simDay += 1;
+      this.activeSec = 0;
+      this.restSec = 0;
+      this.dailyActions = 0;
+      this.dailyW4aCount = 0;
+      this.blockCounter = 0;
+      this.consecutiveErrors = 0;
+      this.fatigueDownshift = false;
+      Object.values(this.cardStates).forEach((st) => { st.reviewed_today = 0; });
+      this.saveToStorage();
+    }
+
+    exportJSON() {
+      return JSON.stringify({
+        schema_version: this.version,
+        exported_at: new Date().toISOString(),
+        sim_day: this.simDay,
+        domain_filter: this.domainFilter,
+        active_sec: this.activeSec,
+        rest_sec: this.restSec,
+        opaque_active_deck_cap: this.opaqueActiveDeckCap,
+        platt_a: this.plattA,
+        platt_b: this.plattB,
+        forged_triads: this.forgedTriads,
+        exposed_lures: this.exposedLures,
+        rt_history_ms: this.rtHistoryMs,
+        custom_items: this.customItems,
+        card_states: this.cardStates,
+        review_logs: this.reviewLogs,
+      }, null, 2);
+    }
+
+    importJSON(rawText) {
+      const parsed = JSON.parse(rawText);
+      if (!parsed || typeof parsed !== "object" || !parsed.card_states || !Array.isArray(parsed.review_logs)) {
+        throw new Error("JSON 缺少 card_states 或 review_logs 字段");
+      }
+      this.simDay = Number(parsed.sim_day) || 1;
+      this.domainFilter = ["all", "transparent", "semi", "opaque"].includes(parsed.domain_filter) ? parsed.domain_filter : "all";
+      this.activeSec = Number(parsed.active_sec) || 0;
+      this.restSec = Number(parsed.rest_sec) || 0;
+      this.plattA = Number.isFinite(parsed.platt_a) ? parsed.platt_a : 1.0;
+      this.plattB = Number.isFinite(parsed.platt_b) ? parsed.platt_b : 0.0;
+      this.forgedTriads = parsed.forged_triads || {};
+      this.exposedLures = parsed.exposed_lures || {};
+      this.rtHistoryMs = Array.isArray(parsed.rt_history_ms) ? parsed.rt_history_ms.slice(-40) : [];
+      this.customItems = Array.isArray(parsed.custom_items) ? parsed.custom_items : [];
+      this.deck = STARTER_DECK.map((c) => ({ ...c })).concat(this.customItems);
+      const opaqTotal = this.deck.filter((c) => c.domain === "opaque").length;
+      this.opaqueActiveDeckCap = Math.max(6, Math.round(0.75 * opaqTotal));
+      this.cardStates = {};
+      this.deck.forEach((c) => {
+        const inc = parsed.card_states[c.id];
+        this.cardStates[c.id] = inc ? { ...this.makeInitialState(c), ...inc } : this.makeInitialState(c);
+      });
+      this.reviewLogs = parsed.review_logs.slice(-500);
+      this.saveToStorage();
+    }
+
+    saveToStorage() {
+      try { localStorage.setItem(STORAGE_KEY, this.exportJSON()); } catch (_) {}
+    }
+
+    loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) this.importJSON(raw);
+      } catch (_) {}
+    }
+  }
+
+  // ==================== UI CONTROLLER ====================
+  const kernel = new XiaoyangL2Kernel();
+  let currentAction = null;
+  let presentedAt = 0;
+  let rtTimer = null;
+  let sealTimer = null;
+  let restTimer = null;
+  let answered = false;
+
+  const fmtClock = (sec) => {
+    const s = Math.max(0, Math.round(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  };
+
+  function logEvent(msg, cls = "") {
+    const box = $("l2EventLog");
+    const div = document.createElement("div");
+    div.className = "log-item " + cls;
+    div.textContent = `[${new Date().toTimeString().slice(0, 8)}] ${msg}`;
+    box.prepend(div);
+    while (box.children.length > 26) box.removeChild(box.lastChild);
+  }
+
+  function updateTelemetry() {
+    const rem = Math.max(0, kernel.budgetTotal - kernel.activeSec - kernel.restSec);
+    $("topBudgetPill").textContent = `等时预算 ${fmtClock(rem)} / 15:00`;
+    $("telActiveSec").textContent = `${kernel.activeSec}s`;
+    $("telRestSec").textContent = `${kernel.restSec}s`;
+    $("telRemSec").textContent = `${rem}s`;
+    const w4aPct = kernel.dailyActions > 0 ? ((kernel.dailyW4aCount / kernel.dailyActions) * 100).toFixed(1) : "0.0";
+    $("telW4aRatio").textContent = `${w4aPct}% (≤22%)`;
+    $("telLureLock").textContent = String(Object.keys(kernel.exposedLures).length);
+    $("l2DayPill").textContent = `模拟第 ${kernel.simDay} 天`;
+    $("l2CapPill").textContent = `不透明习语 Cap：${kernel.getOpaqueIntroducedCount()} / ${kernel.opaqueActiveDeckCap}（透明/半透明无上限）`;
+    const med = kernel.rtHistoryMs.length ? `${(kernel.getMedianRtMs() / 1000).toFixed(2)}s` : "—";
+    $("l2FatiguePill").textContent = kernel.fatigueDownshift ? `疲劳守卫：已降档 (中位 ${med})` : `疲劳守卫：正常 (中位 ${med})`;
+    $("l2FatiguePill").className = kernel.fatigueDownshift ? "pill amber" : "pill green";
+    [$("btnFilterAll"), $("btnFilterTrans"), $("btnFilterSemi"), $("btnFilterOpaq")].forEach((b) => b.classList.remove("active-seg"));
+    if (kernel.domainFilter === "all") $("btnFilterAll").classList.add("active-seg");
+    else if (kernel.domainFilter === "transparent") $("btnFilterTrans").classList.add("active-seg");
+    else if (kernel.domainFilter === "semi") $("btnFilterSemi").classList.add("active-seg");
+    else $("btnFilterOpaq").classList.add("active-seg");
+  }
+
+  function renderDeckTable() {
+    const tbody = $("l2DeckTbody");
+    tbody.innerHTML = "";
+    const list = kernel.deck.filter((c) => kernel.domainFilter === "all" ? true : c.domain === kernel.domainFilter);
+    list.forEach((c) => {
+      const st = kernel.cardStates[c.id];
+      const tr = document.createElement("tr");
+      if (currentAction && currentAction.item.id === c.id) tr.className = "active-row";
+      const cls = c.domain === "transparent" ? "b-trans" : (c.domain === "semi" ? "b-semi" : "b-opaq");
+      const lbl = c.domain === "transparent" ? "透明" : (c.domain === "semi" ? "半透" : "不透");
+      tr.innerHTML = `
+        <td><b>${c.id}</b></td>
+        <td>${c.chunk}</td>
+        <td><span class="badge-mini ${cls}">${lbl}</span></td>
+        <td>${st.last_mode.replace(/^L2_/, "").slice(0, 12)}</td>
+        <td>${st.introduced ? (kernel.horizonRHat(st) * 100).toFixed(0) + "%" : "—"}</td>
+        <td>${st.introduced ? "D" + st.due_day : "NEW"}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+    $("l2DeckSummary").textContent = `${kernel.deck.length} 词块 (${kernel.customItems.length} 自定义) | ${kernel.reviewLogs.length} 日志`;
+  }
+
+  function renderAnalytics() {
+    const m = kernel.computeAnalytics();
+    $("anBrier").textContent = m.brier !== null ? m.brier.toFixed(4) : "—";
+    $("anLogLoss").textContent = m.logLoss !== null ? m.logLoss.toFixed(4) : "—";
+    $("anEce").textContent = m.ece !== null ? m.ece.toFixed(4) : "—";
+    $("anRmseBins").textContent = m.rmseBins !== null ? m.rmseBins.toFixed(4) : "—";
+    const recTxt = m.rRec !== null ? `${(m.rRec * 100).toFixed(0)}%` : "—";
+    const prodTxt = m.rProd !== null ? `${(m.rProd * 100).toFixed(0)}%` : "—";
+    $("anRecProd").textContent = `${recTxt} / ${prodTxt}`;
+    const calqTxt = m.calqueErr !== null ? `${(m.calqueErr * 100).toFixed(0)}%` : "—";
+    $("anCalquePlatt").textContent = `${calqTxt} | a=${kernel.plattA.toFixed(2)}`;
+    $("l2AnalyticsHint").textContent = m.n > 0
+      ? `基于 ${m.n} 条严格因果复习日志（先预测后观测，零未来泄露）`
+      : "完成至少 1 次作答后实时绘制分箱校准曲线与接受/产出指标";
+
+    const padL = 38, padR = 16, padT = 14, padB = 26;
+    const W = 420 - padL - padR, H = 195 - padT - padB;
+    const sx = (v) => padL + v * W;
+    const sy = (v) => padT + (1 - v) * H;
+
+    let calSvg = `
+      <rect x="${padL}" y="${padT}" width="${W}" height="${H}" fill="#070d1c" stroke="rgba(148,163,184,0.2)"/>
+      <line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(1)}" y2="${sy(1)}" stroke="rgba(148,163,184,0.45)" stroke-dasharray="4 4"/>
+      <text x="${padL}" y="186" font-size="10" fill="#94a3b8">0.0</text>
+      <text x="${sx(0.5) - 10}" y="186" font-size="10" fill="#94a3b8">0.5 (预测)</text>
+      <text x="${sx(1) - 14}" y="186" font-size="10" fill="#94a3b8">1.0</text>
+      <text x="6" y="${sy(1) + 4}" font-size="10" fill="#94a3b8">1.0</text>
+      <text x="6" y="${sy(0.5) + 4}" font-size="10" fill="#94a3b8">0.5</text>
+      <text x="6" y="${sy(0) + 4}" font-size="10" fill="#94a3b8">0.0</text>
+    `;
+    const pts = m.bins.filter((b) => b.count > 0);
+    if (pts.length > 1) {
+      calSvg += `<polyline points="${pts.map((b) => `${sx(b.meanPred).toFixed(1)},${sy(b.meanObs).toFixed(1)}`).join(" ")}" fill="none" stroke="#38bdf8" stroke-width="2.2"/>`;
+    }
+    pts.forEach((b) => {
+      const cx = sx(b.meanPred), cy = sy(b.meanObs);
+      calSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#34d399" stroke="#050912" stroke-width="1.2"/>`;
+      calSvg += `<text x="${(cx + 6).toFixed(1)}" y="${Math.max(padT + 10, cy - 4).toFixed(1)}" font-size="9.5" fill="#a7f3d0">n=${b.count}</text>`;
+    });
+    if (pts.length === 0) {
+      calSvg += `<text x="${padL + W / 2}" y="${padT + H / 2}" text-anchor="middle" font-size="11" fill="#64748b">作答后实时绘制 5-bin 校准点</text>`;
+    }
+    $("l2CalibSvg").innerHTML = calSvg;
+
+    const st = currentAction ? kernel.cardStates[currentAction.item.id] : null;
+    const sF = st ? Math.max(0.2, st.s_fast) : 0.45;
+    const sS = st ? Math.max(0.8, st.s_slow) : 2.0;
+    const wS = st ? st.w_slow : 0.08;
+    const dualPts = [], fastPts = [];
+    for (let d = 0; d <= 90; d += 3) {
+      const rF = Math.exp(-d / sF), rS = Math.exp(-d / sS);
+      dualPts.push(`${sx(d / 90).toFixed(1)},${sy((1 - wS) * rF + wS * rS).toFixed(1)}`);
+      fastPts.push(`${sx(d / 90).toFixed(1)},${sy(rF).toFixed(1)}`);
+    }
+    $("l2DecaySvg").innerHTML = `
+      <rect x="${padL}" y="${padT}" width="${W}" height="${H}" fill="#070d1c" stroke="rgba(148,163,184,0.2)"/>
+      <line x1="${padL}" y1="${sy(0.76)}" x2="${padL + W}" y2="${sy(0.76)}" stroke="rgba(251,191,36,0.35)" stroke-dasharray="3 3"/>
+      <polyline points="${fastPts.join(" ")}" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <polyline points="${dualPts.join(" ")}" fill="none" stroke="#34d399" stroke-width="2.5"/>
+      <text x="${padL}" y="186" font-size="10" fill="#94a3b8">D0</text>
+      <text x="${sx(0.5) - 10}" y="186" font-size="10" fill="#94a3b8">D45</text>
+      <text x="${sx(1) - 18}" y="186" font-size="10" fill="#94a3b8">D90</text>
+      <text x="6" y="${sy(1) + 4}" font-size="10" fill="#94a3b8">100%</text>
+      <text x="6" y="${sy(0.5) + 4}" font-size="10" fill="#94a3b8">50%</text>
+      <text x="${padL + 8}" y="${padT + 14}" font-size="10" fill="#34d399">━ Dual (S_f=${sF.toFixed(1)}d, S_s=${sS.toFixed(1)}d, w=${wS.toFixed(2)})</text>
+      <text x="${padL + 8}" y="${padT + 27}" font-size="10" fill="#fda4af">┅ Fast-Only 基线 | 目标 R*=76%</text>
+    `;
+  }
+
+  function pickDistractors(item, count = 2) {
+    const others = kernel.deck.filter((x) => x.id !== item.id && x.meaning !== item.meaning);
+    const out = [];
+    for (let i = 0; i < others.length && out.length < count; i++) {
+      out.push(others[(i * 3 + item.id.charCodeAt(1)) % others.length]);
+    }
+    return out;
+  }
+
+  function finishTrial(ok, rtMs, feedbackHtml, meta = {}) {
+    answered = true;
+    clearInterval(rtTimer);
+    const entry = kernel.recordResponse(currentAction, ok, rtMs, meta);
+    $("telRtFluency").textContent = `${(entry.rt_ms / 1000).toFixed(2)}s (f=${entry.rt_fluency.toFixed(2)})`;
+    $("l2RtLive").textContent = `RT: ${(entry.rt_ms / 1000).toFixed(2)}s (f=${entry.rt_fluency.toFixed(2)})`;
+    $("l2FeedbackWrap").innerHTML = `<div class="banner ${ok ? "ok" : "warn"}">${feedbackHtml}</div>`;
+    $("l2StateLine").textContent = `更新后：s_fast=${entry.s_fast.toFixed(2)}d | s_slow=${entry.s_slow.toFixed(2)}d | w_slow=${entry.w_slow.toFixed(2)} | D90=${(entry.r_d90 * 100).toFixed(1)}% | 下次 D${entry.next_due_day}`;
+    $("l2PersistStatus").textContent = `已持久化至 localStorage（${kernel.reviewLogs.length} 条日志 · Platt a=${kernel.plattA.toFixed(2)}, b=${kernel.plattB.toFixed(2)}）`;
+    logEvent(`${currentAction.item.id} [${currentAction.mode}] ${ok ? "PASS" : "FAIL"} RT=${entry.rt_ms}ms → D${entry.next_due_day}`, ok ? "good" : "warn");
+
+    // Mandatory 8-second billed truth-anchor seal for ASP-Calque (KC-L2-04)
+    if (currentAction.mode === "L2_P2_ASP_CALQUE") {
+      let left = 8;
+      const box = $("l2TruthSealBox");
+      box.style.display = "block";
+      box.innerHTML = `<b>KC-L2-04 强制真理封尾（+8s 已全额计费，剩余 ${left}s）：</b>请默念并确认地道表达 <code>${currentAction.item.chunk}</code> — “${currentAction.item.example}”`;
+      $("btnNextCard").disabled = true;
+      clearInterval(sealTimer);
+      sealTimer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(sealTimer);
+          box.innerHTML = `<b>✓ 8s 真理封尾完成：</b>地道搭配 <code>${currentAction.item.chunk}</code> 已封存，错误直译诱饵已终身锁定。`;
+          $("btnNextCard").disabled = false;
+        } else {
+          box.innerHTML = `<b>KC-L2-04 强制真理封尾（+8s 已全额计费，剩余 ${left}s）：</b>请默念并确认地道表达 <code>${currentAction.item.chunk}</code> — “${currentAction.item.example}”`;
+        }
+      }, 1000);
+    } else {
+      $("btnNextCard").disabled = false;
+    }
+
+    updateTelemetry();
+    renderDeckTable();
+    renderAnalytics();
+  }
+
+  function presentNextCard() {
+    clearInterval(rtTimer);
+    clearInterval(sealTimer);
+    answered = false;
+    currentAction = kernel.selectNextAction();
+    $("btnNextCard").disabled = true;
+    $("l2FeedbackWrap").innerHTML = "";
+    $("l2TruthSealBox").style.display = "none";
+    $("l2ChoiceWrap").innerHTML = "";
+    $("l2ProdWrap").style.display = "none";
+    $("l2ExampleBox").style.display = "none";
+    updateTelemetry();
+
+    if (!currentAction) {
+      $("l2CardPrompt").textContent = "当前过滤域暂无词块。";
+      renderAnalytics();
+      return;
+    }
+
+    const { item, state: st, mode, tokens, w4a, forgeTax, restSec, pred, deadlineMs } = currentAction;
+    $("telMode").textContent = mode;
+    $("telOpacityLen").textContent = `ω=${item.opacity.toFixed(2)} / L=${tokens} (≤4)`;
+    $("topGatePill").textContent = `OpacityGate: ${item.domain.toUpperCase()} (ω=${item.opacity.toFixed(2)})`;
+    $("l2RoutePill").textContent = `路由：${item.domain.toUpperCase()} → ${mode}`;
+    $("l2CardMeta").textContent = `${item.id} · ${item.level} · reps=${st.reps} lapses=${st.lapses}`;
+    $("l2ModeBadge").textContent = mode + (w4a ? " + W4a" : "") + (forgeTax > 0 ? " (+10s锻造)" : "");
+    $("l2CalibPill").textContent = `P_cal=${(pred.p_cal * 100).toFixed(1)}% (±${(pred.ci95 * 100).toFixed(1)}%)`;
+    $("l2StateLine").textContent = `s_fast=${st.s_fast.toFixed(2)}d | s_slow=${st.s_slow.toFixed(2)}d | w_slow=${st.w_slow.toFixed(2)} | D90=${(kernel.horizonRHat(st) * 100).toFixed(1)}%`;
+
+    presentedAt = performance.now();
+    $("l2RtLive").textContent = "RT: 0.0s";
+    rtTimer = setInterval(() => {
+      if (answered) return;
+      const el = (performance.now() - presentedAt) / 1000;
+      $("l2RtLive").textContent = deadlineMs
+        ? `RT: ${el.toFixed(1)}s / ${(deadlineMs / 1000).toFixed(1)}s`
+        : `RT: ${el.toFixed(1)}s`;
+    }, 100);
+
+    const cWrap = $("l2ChoiceWrap");
+    if (mode === "S0_HOLISTIC_FIRST") {
+      $("l2CardContext").textContent = `无错整体首学（Boers 2014 / TRAP-S2-01 严禁 Trial 1 盲猜）· 槽位数 L=${tokens} ≤ 4`;
+      $("l2CardPrompt").textContent = `${item.chunk}  —  ${item.meaning}`;
+      $("l2ExampleBox").style.display = "block";
+      $("l2ExampleBox").innerHTML = `<b>地道语境：</b>${item.example}<br/><span class="small-note"><b>语用框架：</b>${item.beliefFrame}</span>`;
+      const btn = document.createElement("button");
+      btn.className = "choice-card";
+      btn.textContent = "✓ 我已完成整体语义绑定，进入双时间尺度排期";
+      btn.addEventListener("click", () => {
+        if (answered) return;
+        btn.classList.add("correct");
+        finishTrial(true, performance.now() - presentedAt, `<b>✓ 首学整体绑定完成：</b><code>${item.chunk}</code> 已入列（计费 ${currentAction.billedActiveSec}s${restSec ? " + 18s 静息" : ""}）。`);
+      });
+      cWrap.appendChild(btn);
+    } else if (mode === "L2_P5_PROD_RT_LADDER") {
+      $("l2CardContext").textContent = `L2-P5 限时主动拼写产出（目标自动提取窗 ≤ ${(deadlineMs / 1000).toFixed(1)}s${w4a ? " · 建议同步轻声朗读 W4a" : ""}）`;
+      $("l2CardPrompt").textContent = `请根据语义快速拼写完整目标英语词块：「${item.meaning}」`;
+      const hintLetters = item.chunk.split(/\s+/).map((w) => w[0] + "_".repeat(Math.max(1, w.length - 1))).join(" ");
+      $("l2ProdWrap").style.display = "block";
+      $("l2ProdInput").value = "";
+      $("l2ProdInput").disabled = false;
+      $("btnProdSubmit").disabled = false;
+      $("l2ProdHint").textContent = `词块骨架提示（L=${tokens}）：${hintLetters} ｜ 语用框架：${item.beliefFrame}`;
+      setTimeout(() => $("l2ProdInput").focus(), 40);
+    } else if (mode === "L2_P2_ASP_CALQUE") {
+      $("l2CardContext").textContent = `L2-P2 成熟度门控母语负迁移抓虫（30% 地道真搭配 / 70% L1 直译诱饵 · 强制 +8s 真理封尾）`;
+      $("l2CardPrompt").textContent = `请盲审以下表达是否地道：「${item.calqueLure}」`;
+      const opts = [
+        { txt: "✅ 地道自然英语（洁净真命题，放行）", ok: Boolean(item.isTrueControl) },
+        { txt: `🚨 存在 L1 母语直译/搭配错误（应修正为：${item.chunk}）`, ok: !item.isTrueControl },
+      ];
+      opts.forEach((o) => {
+        const b = document.createElement("button");
+        b.className = "choice-card";
+        b.textContent = o.txt;
+        b.addEventListener("click", () => {
+          if (answered) return;
+          b.classList.add(o.ok ? "correct" : "wrong");
+          const missed = !o.ok && !item.isTrueControl;
+          finishTrial(
+            o.ok,
+            performance.now() - presentedAt,
+            o.ok
+              ? `<b>✓ 精准裁决！</b>地道搭配：<code>${item.chunk}</code> — ${item.example}`
+              : `<b>✗ 触发超校正纠偏：</b>“${item.calqueLure}” 为 L1 直译陷阱，正确地道搭配为 <code>${item.chunk}</code>。`,
+            { calqueMissed: missed }
+          );
+        });
+        cWrap.appendChild(b);
+      });
+    } else if (mode === "L2_P1_PSER_SLOT" && item.variants && item.variants.length > 0) {
+      const vStr = item.variants[st.variant_idx % item.variants.length];
+      $("l2CardContext").textContent = `L2-P1 PSER-Slot 渐进槽位擦除 + 动态新语境变体（防 L2-02 僵化死块）`;
+      $("l2CardPrompt").textContent = `在下方未见新语境中补全缺失的核心搭配词：「${vStr}」`;
+      const distractors = pickDistractors(item, 2).map((d) => d.slotAnswer || d.chunk.split(/\s+/)[0]);
+      const pool = [item.slotAnswer, ...distractors.filter((x) => x !== item.slotAnswer)].slice(0, 3);
+      while (pool.length < 3) pool.push(pool.length === 1 ? "do" : "make");
+      pool.sort().forEach((ans) => {
+        const b = document.createElement("button");
+        b.className = "choice-card";
+        b.textContent = ans;
+        b.addEventListener("click", () => {
+          if (answered) return;
+          const ok = ans.toLowerCase() === item.slotAnswer.toLowerCase();
+          b.classList.add(ok ? "correct" : "wrong");
+          finishTrial(ok, performance.now() - presentedAt, ok
+            ? `<b>✓ 新槽位迁移重构成功！</b>完整搭配：<code>${item.chunk}</code>（${item.meaning}）。`
+            : `<b>✗ 槽位错配：</b>此处应填 <code>${item.slotAnswer}</code> → <code>${item.chunk}</code>。`
+          );
+        });
+        cWrap.appendChild(b);
+      });
+    } else {
+      // L2_P4_NMPH_MINPAIR or L2_W1_SIMPLEX_IDIOM
+      const isNmph = mode === "L2_P4_NMPH_MINPAIR";
+      $("l2CardContext").textContent = isNmph
+        ? `L2-P4 NMPH 间隔正对比排斥（a_comp ∈ [0.30, 0.60]，严禁同屏并排）· 独立信念框架：${item.beliefFrame}`
+        : `不透明习语 W1 闭合 2-单纯形（${item.triadId || "独立"} · ρ_corr=0.35 · 0s 空间税）`;
+      $("l2CardPrompt").textContent = `请选择词块「${item.chunk}」的精确含义：`;
+      $("l2ExampleBox").style.display = "block";
+      $("l2ExampleBox").textContent = `语境例句：${item.example}`;
+      const dist = pickDistractors(item, 2);
+      const opts = [
+        { txt: item.meaning, ok: true },
+        ...dist.map((d) => ({ txt: d.meaning, ok: false })),
+      ].sort((a, b) => a.txt.localeCompare(b.txt));
+      opts.forEach((o) => {
+        const b = document.createElement("button");
+        b.className = "choice-card";
+        b.textContent = o.txt;
+        b.addEventListener("click", () => {
+          if (answered) return;
+          b.classList.add(o.ok ? "correct" : "wrong");
+          finishTrial(o.ok, performance.now() - presentedAt, o.ok
+            ? `<b>✓ 精确辨别！</b><code>${item.chunk}</code>：${item.meaning}（${item.beliefFrame}）。`
+            : `<b>✗ 混淆纠错：</b><code>${item.chunk}</code> 意为「${item.meaning}」。`
+          );
+        });
+        cWrap.appendChild(b);
+      });
+    }
+
+    renderDeckTable();
+    renderAnalytics();
+  }
+
+  function submitProductiveTyping() {
+    if (answered || !currentAction || currentAction.mode !== "L2_P5_PROD_RT_LADDER") return;
+    const rtMs = performance.now() - presentedAt;
+    const raw = $("l2ProdInput").value.trim().toLowerCase().replace(/\s+/g, " ");
+    const target = currentAction.item.chunk.trim().toLowerCase().replace(/\s+/g, " ");
+    const exact = raw === target;
+    const withinDeadline = rtMs <= currentAction.deadlineMs;
+    $("l2ProdInput").disabled = true;
+    $("btnProdSubmit").disabled = true;
+    if (exact && withinDeadline) {
+      finishTrial(true, rtMs, `<b>✓ 限时自动产出达标！</b><code>${currentAction.item.chunk}</code>（${(rtMs / 1000).toFixed(2)}s ≤ ${(currentAction.deadlineMs / 1000).toFixed(1)}s）。`, { slowPass: false });
+    } else if (exact && !withinDeadline) {
+      finishTrial(true, rtMs, `<b>⚠ 拼写正确但超出自动提取窗</b>（${(rtMs / 1000).toFixed(2)}s &gt; ${(currentAction.deadlineMs / 1000).toFixed(1)}s）：按半步稳定度更新并滞留阶梯继续提速。`, { slowPass: true });
+    } else {
+      finishTrial(false, rtMs, `<b>✗ 产出未命中：</b>你的输入 “${raw || "(空)"}”，标准地道词块为 <code>${currentAction.item.chunk}</code>（${currentAction.item.example}）。`, { slowPass: false });
+    }
+  }
+
+  $("btnProdSubmit").addEventListener("click", submitProductiveTyping);
+  $("l2ProdInput").addEventListener("keydown", (e) => { if (e.key === "Enter") submitProductiveTyping(); });
+  $("btnNextCard").addEventListener("click", presentNextCard);
+
+  $("btnFilterAll").addEventListener("click", () => { kernel.domainFilter = "all"; kernel.saveToStorage(); presentNextCard(); });
+  $("btnFilterTrans").addEventListener("click", () => { kernel.domainFilter = "transparent"; kernel.saveToStorage(); presentNextCard(); });
+  $("btnFilterSemi").addEventListener("click", () => { kernel.domainFilter = "semi"; kernel.saveToStorage(); presentNextCard(); });
+  $("btnFilterOpaq").addEventListener("click", () => { kernel.domainFilter = "opaque"; kernel.saveToStorage(); presentNextCard(); });
+  $("btnNextDay").addEventListener("click", () => {
+    kernel.advanceDay();
+    logEvent(`模拟推进至第 ${kernel.simDay} 天，到期词块重新进入调度队列`, "good");
+    presentNextCard();
+  });
+
+  // CSV/TSV Import & Template
+  $("btnCsvImport").addEventListener("click", () => $("fileCsvImport").click());
+  $("fileCsvImport").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const res = kernel.importCsvTsv(String(reader.result || ""));
+        $("l2PersistStatus").textContent = `✓ 导入 ${res.imported} 个词块（透明 ${res.transparent} / 半透 ${res.semi} / 不透 ${res.opaque}${res.trimmedOver4 ? `，${res.trimmedOver4} 条超 4 词已截断` : ""}）`;
+        logEvent(`导入自定义 CSV/TSV 词块 +${res.imported} 条`, "good");
+        presentNextCard();
+      } catch (err) {
+        $("l2PersistStatus").textContent = `✗ CSV/TSV 导入失败：${err.message}`;
+        logEvent(`CSV/TSV 导入失败：${err.message}`, "warn");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(f, "utf-8");
+  });
+
+  $("btnCsvTemplate").addEventListener("click", () => {
+    const csv = [
+      "chunk,meaning,example,domain,opacity,level,calque_lure,confusable",
+      "\"make a decision\",\"to choose after thinking (做决定)\",\"We need to make a decision today.\",transparent,0.15,B1,\"do a decision\",true",
+      "\"put off\",\"to postpone to a later time (推迟)\",\"Don't put off the audit until Friday.\",semi,0.50,B2,\"push off the audit\",true",
+      "\"spill the beans\",\"to reveal a secret (泄密)\",\"Who spilled the beans about the launch?\",opaque,0.88,C1,\"pour out the beans\",false",
+    ].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "lexichunk_l2_template.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    logEvent("已下载 LexiChunk L2 CSV 模板", "good");
+  });
+
+  // JSON Export / Import / Reset
+  $("btnJsonExport").addEventListener("click", () => {
+    const blob = new Blob([kernel.exportJSON()], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `lexichunk_l2_logs_day${kernel.simDay}.json`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    logEvent(`导出复习日志 JSON（${kernel.reviewLogs.length} 条）`, "good");
+  });
+
+  $("btnJsonImport").addEventListener("click", () => $("fileJsonImport").click());
+  $("fileJsonImport").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        kernel.importJSON(String(reader.result || ""));
+        $("l2PersistStatus").textContent = `✓ 已导入 JSON（${kernel.reviewLogs.length} 条日志，${kernel.customItems.length} 个自定义词块）`;
+        logEvent(`成功导入复习日志 JSON（${kernel.reviewLogs.length} 条）`, "good");
+        presentNextCard();
+      } catch (err) {
+        $("l2PersistStatus").textContent = `✗ JSON 导入失败：${err.message}`;
+        logEvent(`JSON 导入失败：${err.message}`, "warn");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(f, "utf-8");
+  });
+
+  $("btnKernelReset").addEventListener("click", () => {
+    kernel.resetState(true);
+    $("telRtFluency").textContent = "—";
+    $("l2PersistStatus").textContent = "内核与 localStorage 已重置";
+    logEvent("Xiaoyang-L2 内核已重置", "warn");
+    presentNextCard();
+  });
+
+  // 18s Billed Wakeful Rest Overlay
+  $("btnWakeRest").addEventListener("click", () => {
+    const ov = $("restOverlay");
+    ov.classList.add("show");
+    let left = 18;
+    $("restCountdown").textContent = "18s";
+    kernel.restSec += 18;
+    kernel.saveToStorage();
+    updateTelemetry();
+    logEvent("触发 18s 清醒微静息（100% 计入等时预算）", "good");
+    clearInterval(restTimer);
+    restTimer = setInterval(() => {
+      left -= 1;
+      $("restCountdown").textContent = `${Math.max(0, left)}s`;
+      if (left <= 0) {
+        clearInterval(restTimer);
+        ov.classList.remove("show");
+      }
+    }, 1000);
+  });
+
+  $("btnCancelRest").addEventListener("click", () => {
+    clearInterval(restTimer);
+    $("restOverlay").classList.remove("show");
+    logEvent("清醒静息提前结束", "warn");
+  });
+
+  // ==================== BOOT ====================
+  presentNextCard();
+  logEvent("LexiChunk L2 应用就绪（24 条 EnglishCue CC-BY-4.0 词块 / 0 外链 / W4b 已剔除）", "good");
+})();
+</script>
+</body>
+</html>
