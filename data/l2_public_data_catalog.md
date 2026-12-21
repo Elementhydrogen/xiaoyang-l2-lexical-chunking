@@ -4,7 +4,7 @@
 > **生成者**：`data-scout`（小样AI研究组）  
 > **时间**：2026-12-21  
 > **覆盖平台（7 大独立平台）**：GitHub、OSF、Harvard Dataverse、HuggingFace Datasets、Zenodo、Figshare、以及 SLA/心理语言学公开语料库（arXiv / PMC / NGSL / AFL / L2-ARCTIC / ICNALE / EFCAMDAT / ELP）。  
-> **本地暂存与解析目录**：`/tmp/xiaoyang_l2_datasets/parsed/`（严格遵守不向仓库提交 >5 MB 原始文件的规则；完整机器可读元数据见 [l2_public_data_catalog.json](file:///home/cyrus/桌面/小样AI研究组-外语词块记忆范式-20261221/data/l2_public_data_catalog.json)）。
+> **本地暂存与解析目录**：`/tmp/xiaoyang_l2_datasets/parsed/`（严格遵守不向仓库提交 >5 MB 原始文件的规则；完整机器可读元数据见 [l2_public_data_catalog.json](l2_public_data_catalog.json)）。
 
 ---
 

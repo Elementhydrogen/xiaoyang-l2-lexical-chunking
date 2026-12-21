@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite it and let the author know."
+title: "Xiaoyang L2 Lexical Chunking Research"
+authors:
+  - name: "Cyrus E.H. Li"
+    alias: Elementhydrogen
+repository-code: "https://github.com/Elementhydrogen/xiaoyang-l2-lexical-chunking"
+license: LicenseRef-MITNC-1.0
