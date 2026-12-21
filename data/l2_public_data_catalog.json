@@ -1,5 +1,5 @@
 {
-  "catalog_version": "1.0",
+  "catalog_version": "2.0",
   "project": "Project #2 — LexiChunk L2 (Sprint-1)",
   "generated_by": "data-scout",
   "generated_at": "2026-12-21T10:37:30+08:00",
@@ -18,33 +18,188 @@
   "project1_reuse_status": {
     "tmp_cache_note": "Project #1 /tmp/xiaoyang_datasets/ was cleared during server restart; re-downloadable from verified live URLs recorded in Project #1 (READ-ONLY) data/public_data_catalog.json.",
     "recommended_reusable_sources": [
-      {"id": "dataverse_vagul0_maimemo", "url": "https://doi.org/10.7910/DVN/VAGUL0", "use": "193.4M Chinese-EFL vocabulary reviews (delta_t 1-97 days), unauthenticated Dataverse GET"},
-      {"id": "dataverse_n8xjme_duolingo_hlr", "url": "https://doi.org/10.7910/DVN/N8XJME", "use": "12.85M Duolingo L2 learning traces (HLR baseline)"},
-      {"id": "dataverse_8swhno_duolingo_slam", "url": "https://doi.org/10.7910/DVN/8SWHNO", "use": "2018 Duolingo SLAM token-level L2 exercises (en_es, es_en, fr_en)"},
-      {"id": "osf_etv5y_forgetting_curves", "url": "https://osf.io/etv5y/", "use": "8,550 Lithuanian-English paired-associate forgetting curves + JOL"},
-      {"id": "osf_e28nw_slimstampen_2018", "url": "https://osf.io/e28nw/", "use": "205,639 university RT spaced-repetition trials"}
+      {
+        "id": "dataverse_vagul0_maimemo",
+        "url": "https://doi.org/10.7910/DVN/VAGUL0",
+        "use": "193.4M Chinese-EFL vocabulary reviews (delta_t 1-97 days), unauthenticated Dataverse GET"
+      },
+      {
+        "id": "dataverse_n8xjme_duolingo_hlr",
+        "url": "https://doi.org/10.7910/DVN/N8XJME",
+        "use": "12.85M Duolingo L2 learning traces (HLR baseline)"
+      },
+      {
+        "id": "dataverse_8swhno_duolingo_slam",
+        "url": "https://doi.org/10.7910/DVN/8SWHNO",
+        "use": "2018 Duolingo SLAM token-level L2 exercises (en_es, es_en, fr_en)"
+      },
+      {
+        "id": "osf_etv5y_forgetting_curves",
+        "url": "https://osf.io/etv5y/",
+        "use": "8,550 Lithuanian-English paired-associate forgetting curves + JOL"
+      },
+      {
+        "id": "osf_e28nw_slimstampen_2018",
+        "url": "https://osf.io/e28nw/",
+        "use": "205,639 university RT spaced-repetition trials"
+      }
     ]
   },
   "parsed_csv_manifest": [
-    {"file": "osf_renwd_formrecall.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_renwd_formrecall.csv", "bytes": 60809, "rows": 540, "users": 36, "items": 15, "acc_mean": 0.4648, "rt_col": "Reaction Time (ms)", "rt_p50_ms": 34706},
-    {"file": "osf_renwd_formrecognition.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_renwd_formrecognition.csv", "bytes": 60886, "rows": 540, "users": 36, "items": 15, "acc_mean": 0.7352, "rt_col": "Reaction Time (ms)", "rt_p50_ms": 6468},
-    {"file": "osf_renwd_meaningrecall.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_renwd_meaningrecall.csv", "bytes": 76057, "rows": 540, "users": 36, "items": 15, "acc_mean": 0.4444, "rt_col": "Reaction Time (ms)", "rt_p50_ms": 86995},
-    {"file": "osf_renwd_ldt_alltrials.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_renwd_ldt_alltrials.csv", "bytes": 227033, "rows": 2448, "users": 36, "items": 68, "acc_mean": 0.9036, "rt_col": "Reaction Time (ms)", "rt_p50_ms": 806},
-    {"file": "osf_75pwg_form_recall.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_75pwg_form_recall.csv", "bytes": 49973, "rows": 768, "users": 64, "items": 12, "acc_mean": 0.4479, "rt_col": "Summed_TRT (ms)", "rt_p50_ms": 5336},
-    {"file": "osf_75pwg_form_recognition.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_75pwg_form_recognition.csv", "bytes": 52737, "rows": 768, "users": 64, "items": 12, "acc_mean": 0.6406, "rt_col": "Summed_TRT (ms)", "rt_p50_ms": 5336},
-    {"file": "osf_75pwg_eyetracking.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_75pwg_eyetracking.csv", "bytes": 1846623, "rows": 14304, "users": 64, "items": 12, "rt_col": "First_pass_time / Total_reading_time / Rereading_time"},
-    {"file": "dv_nxej0z_exp1_completion.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/dv_nxej0z_exp1_completion.csv", "bytes": 3115, "rows": 64, "note": "32 Learners vs 32 Natives; SingleMWE vs DualMWE WM load"},
-    {"file": "dv_nxej0z_exp1_access.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/dv_nxej0z_exp1_access.csv", "bytes": 3775, "rows": 64},
-    {"file": "dv_nxej0z_exp1_learner_wm.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/dv_nxej0z_exp1_learner_wm.csv", "bytes": 2073, "rows": 32},
-    {"file": "dv_nxej0z_exp2_completion_t1_t4.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/dv_nxej0z_exp2_completion_t1_t4.csv", "bytes": 2526, "rows": 20},
-    {"file": "dv_nxej0z_exp2_access_t1_t4.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/dv_nxej0z_exp2_access_t1_t4.csv", "bytes": 1266, "rows": 20},
-    {"file": "gh_englishcue_collocations.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/gh_englishcue_collocations.csv", "bytes": 64364, "rows": 429},
-    {"file": "gh_englishcue_idioms.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/gh_englishcue_idioms.csv", "bytes": 46345, "rows": 255},
-    {"file": "gh_englishcue_phrasal_verbs.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/gh_englishcue_phrasal_verbs.csv", "bytes": 50379, "rows": 327},
-    {"file": "gh_englishcue_confused_words.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/gh_englishcue_confused_words.csv", "bytes": 31194, "rows": 120},
-    {"file": "hf_cefr_english_wordlist.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/hf_cefr_english_wordlist.csv", "bytes": 186187, "rows": 9984},
-    {"file": "hf_idiom_translation_test.csv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/hf_idiom_translation_test.csv", "bytes": 707830, "rows": 3067},
-    {"file": "hf_lang8_hsk_valid.tsv", "local_path": "/tmp/xiaoyang_l2_datasets/parsed/hf_lang8_hsk_valid.tsv", "bytes": 664082, "rows": 2467}
+    {
+      "file": "duolingo_staple2020_summary.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/duolingo_staple2020_summary.csv",
+      "bytes": 4282987,
+      "rows": 16500,
+      "n_cols": 8
+    },
+    {
+      "file": "dv_nxej0z_exp1_access.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/dv_nxej0z_exp1_access.csv",
+      "bytes": 3775,
+      "rows": 64,
+      "n_cols": 6
+    },
+    {
+      "file": "dv_nxej0z_exp1_completion.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/dv_nxej0z_exp1_completion.csv",
+      "bytes": 3115,
+      "rows": 64,
+      "n_cols": 6
+    },
+    {
+      "file": "dv_nxej0z_exp1_learner_wm.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/dv_nxej0z_exp1_learner_wm.csv",
+      "bytes": 2073,
+      "rows": 32,
+      "n_cols": 7
+    },
+    {
+      "file": "dv_nxej0z_exp2_access_t1_t4.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/dv_nxej0z_exp2_access_t1_t4.csv",
+      "bytes": 1266,
+      "rows": 20,
+      "n_cols": 9
+    },
+    {
+      "file": "dv_nxej0z_exp2_completion_t1_t4.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/dv_nxej0z_exp2_completion_t1_t4.csv",
+      "bytes": 2526,
+      "rows": 20,
+      "n_cols": 9
+    },
+    {
+      "file": "gh_englishcue_collocations.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/gh_englishcue_collocations.csv",
+      "bytes": 64364,
+      "rows": 429,
+      "n_cols": 8
+    },
+    {
+      "file": "gh_englishcue_confused_words.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/gh_englishcue_confused_words.csv",
+      "bytes": 31194,
+      "rows": 120,
+      "n_cols": 8
+    },
+    {
+      "file": "gh_englishcue_idioms.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/gh_englishcue_idioms.csv",
+      "bytes": 46345,
+      "rows": 255,
+      "n_cols": 8
+    },
+    {
+      "file": "gh_englishcue_phrasal_verbs.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/gh_englishcue_phrasal_verbs.csv",
+      "bytes": 50379,
+      "rows": 327,
+      "n_cols": 7
+    },
+    {
+      "file": "hf_cefr_english_wordlist.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/hf_cefr_english_wordlist.csv",
+      "bytes": 186187,
+      "rows": 9984,
+      "n_cols": 3
+    },
+    {
+      "file": "hf_idiom_translation_test.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/hf_idiom_translation_test.csv",
+      "bytes": 707830,
+      "rows": 3067,
+      "n_cols": 2
+    },
+    {
+      "file": "hf_lang8_hsk_valid.tsv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/hf_lang8_hsk_valid.tsv",
+      "bytes": 664082,
+      "rows": 2466,
+      "n_cols": 2
+    },
+    {
+      "file": "osf_75pwg_eyetracking.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_75pwg_eyetracking.csv",
+      "bytes": 1846623,
+      "rows": 14304,
+      "n_cols": 31
+    },
+    {
+      "file": "osf_75pwg_form_recall.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_75pwg_form_recall.csv",
+      "bytes": 49973,
+      "rows": 768,
+      "n_cols": 11
+    },
+    {
+      "file": "osf_75pwg_form_recognition.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_75pwg_form_recognition.csv",
+      "bytes": 52737,
+      "rows": 768,
+      "n_cols": 11
+    },
+    {
+      "file": "osf_renwd_formrecall.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_renwd_formrecall.csv",
+      "bytes": 60809,
+      "rows": 540,
+      "n_cols": 16
+    },
+    {
+      "file": "osf_renwd_formrecognition.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_renwd_formrecognition.csv",
+      "bytes": 60886,
+      "rows": 540,
+      "n_cols": 16
+    },
+    {
+      "file": "osf_renwd_ldt_alltrials.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_renwd_ldt_alltrials.csv",
+      "bytes": 227033,
+      "rows": 2448,
+      "n_cols": 14
+    },
+    {
+      "file": "osf_renwd_meaningrecall.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_renwd_meaningrecall.csv",
+      "bytes": 76057,
+      "rows": 540,
+      "n_cols": 13
+    },
+    {
+      "file": "osf_t7mj4_clean_trials_rt_err.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_t7mj4_clean_trials_rt_err.csv",
+      "bytes": 9783708,
+      "rows": 115164,
+      "n_cols": 15
+    },
+    {
+      "file": "osf_t7mj4_mix_rate_level_item.csv",
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_t7mj4_mix_rate_level_item.csv",
+      "bytes": 1585521,
+      "rows": 2742,
+      "n_cols": 66
+    }
   ],
   "datasets": [
     {
@@ -176,15 +331,27 @@
       "platform": "HuggingFace Datasets",
       "title": "w3nabil/english-cefr-wordlist",
       "url": "https://huggingface.co/datasets/w3nabil/english-cefr-wordlist",
-      "direct_download_urls": ["https://huggingface.co/datasets/w3nabil/english-cefr-wordlist/resolve/main/words.csv"],
+      "direct_download_urls": [
+        "https://huggingface.co/datasets/w3nabil/english-cefr-wordlist/resolve/main/words.csv"
+      ],
       "http_status": 200,
       "download_verified": true,
       "local_path": "/tmp/xiaoyang_l2_datasets/parsed/hf_cefr_english_wordlist.csv",
       "license": "MIT",
       "size": "186 KB (words.csv)",
       "record_count": "9,984 words (A1-C2)",
-      "schema_columns": ["word", "type", "CEFR"],
-      "features": {"collocation_chunk_structure": false, "reaction_time_rt": false, "l1_l2_pair": false, "user_id": false, "multi_day_intervals": false},
+      "schema_columns": [
+        "word",
+        "type",
+        "CEFR"
+      ],
+      "features": {
+        "collocation_chunk_structure": false,
+        "reaction_time_rt": false,
+        "l1_l2_pair": false,
+        "user_id": false,
+        "multi_day_intervals": false
+      },
       "priority_tier": "P1_CEFR_REFERENCE_MIT"
     },
     {
@@ -192,15 +359,26 @@
       "platform": "HuggingFace Datasets",
       "title": "twnlp/lang8_hsk (L2 Chinese Learner Error-Correction Parallel Corpus)",
       "url": "https://huggingface.co/datasets/twnlp/lang8_hsk",
-      "direct_download_urls": ["https://huggingface.co/datasets/twnlp/lang8_hsk/resolve/main/valid.para"],
+      "direct_download_urls": [
+        "https://huggingface.co/datasets/twnlp/lang8_hsk/resolve/main/valid.para"
+      ],
       "http_status": 200,
       "download_verified": true,
       "local_path": "/tmp/xiaoyang_l2_datasets/parsed/hf_lang8_hsk_valid.tsv",
       "license": "MIT",
       "size": "664 KB (valid.para); 227.9 MB (train.para)",
       "record_count": "2,467 learner error -> native correction pairs (valid split)",
-      "schema_columns": ["learner_sentence (tab) corrected_sentence"],
-      "features": {"collocation_chunk_structure": true, "reaction_time_rt": false, "l1_l2_pair": true, "user_id": false, "multi_day_intervals": false, "notes": "Real L2 collocation/preposition negative transfer errors (e.g. 对别人带来的不便 -> 给别人带来的不便)."},
+      "schema_columns": [
+        "learner_sentence (tab) corrected_sentence"
+      ],
+      "features": {
+        "collocation_chunk_structure": true,
+        "reaction_time_rt": false,
+        "l1_l2_pair": true,
+        "user_id": false,
+        "multi_day_intervals": false,
+        "notes": "Real L2 collocation/preposition negative transfer errors (e.g. 对别人带来的不便 -> 给别人带来的不便)."
+      },
       "priority_tier": "P1_INTERLANGUAGE_ERROR_CORPUS"
     },
     {
@@ -208,15 +386,26 @@
       "platform": "HuggingFace Datasets",
       "title": "syeda-raisa/idiom_translation_final",
       "url": "https://huggingface.co/datasets/syeda-raisa/idiom_translation_final",
-      "direct_download_urls": ["https://huggingface.co/datasets/syeda-raisa/idiom_translation_final/resolve/main/test.csv"],
+      "direct_download_urls": [
+        "https://huggingface.co/datasets/syeda-raisa/idiom_translation_final/resolve/main/test.csv"
+      ],
       "http_status": 200,
       "download_verified": true,
       "local_path": "/tmp/xiaoyang_l2_datasets/parsed/hf_idiom_translation_test.csv",
       "license": "Apache-2.0",
       "size": "708 KB (test.csv); 2.76 MB (train.csv)",
       "record_count": "3,067 non-literal idiom pairs (Bengali -> English)",
-      "schema_columns": ["input_text", "target_text"],
-      "features": {"collocation_chunk_structure": true, "reaction_time_rt": false, "l1_l2_pair": true, "user_id": false, "multi_day_intervals": false},
+      "schema_columns": [
+        "input_text",
+        "target_text"
+      ],
+      "features": {
+        "collocation_chunk_structure": true,
+        "reaction_time_rt": false,
+        "l1_l2_pair": true,
+        "user_id": false,
+        "multi_day_intervals": false
+      },
       "priority_tier": "P2_CROSS_LINGUAL_IDIOM"
     },
     {
@@ -234,8 +423,24 @@
       "license": "CC0 1.0",
       "size": "82 KB (PV_FREQS.xlsx); 47 KB (APPENDIX_A.xlsx)",
       "record_count": "327 V+P combinations x 5 COCA registers + top 200 MWVs",
-      "schema_columns": ["VERB", "PARTICLE", "FREQ", "PER MIL", "SPOKEN", "FICTION", "MAGAZINE", "NEWSPAPER", "ACADEMIC"],
-      "features": {"collocation_chunk_structure": true, "reaction_time_rt": false, "l1_l2_pair": false, "user_id": false, "multi_day_intervals": false},
+      "schema_columns": [
+        "VERB",
+        "PARTICLE",
+        "FREQ",
+        "PER MIL",
+        "SPOKEN",
+        "FICTION",
+        "MAGAZINE",
+        "NEWSPAPER",
+        "ACADEMIC"
+      ],
+      "features": {
+        "collocation_chunk_structure": true,
+        "reaction_time_rt": false,
+        "l1_l2_pair": false,
+        "user_id": false,
+        "multi_day_intervals": false
+      },
       "priority_tier": "P1_PV_REGISTER_FREQS_CC0"
     },
     {
@@ -245,37 +450,71 @@
       "url": "https://osf.io/t7mj4/",
       "direct_download_urls": [],
       "http_status": 200,
-      "download_verified": false,
-      "local_path": null,
+      "download_verified": true,
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/osf_t7mj4_mix_rate_level_item.csv",
       "license": "Not explicitly set on OSF node (modified 2026-10-05)",
       "size": "1.59 MB (MIX_RATE_LEVEL_ITEM.csv); 9.78 MB (clean_trials_RT_ERR.csv); 32.85 MB (rate_all_data.csv)",
-      "record_count": "2,742 three-character MWEs with trial-level RT & error rates",
-      "schema_columns": ["Pending download (not yet pulled locally)"],
-      "features": {"collocation_chunk_structure": true, "reaction_time_rt": true, "l1_l2_pair": false, "user_id": true, "multi_day_intervals": false},
-      "priority_tier": "P1_CANDIDATE_FOR_SPRINT2"
+      "record_count": "2,742 MWE item norms (66 cols) + 115,164 trial-level RT/ERR rows (42 participants x 2742 MWEs, acc_mean=0.9454, rt_ms p50=623.4, p95=1354.5)",
+      "schema_columns": [
+        "MIX_RATE_LEVEL_ITEM: text,c1,c2,c3,type,stim_id,acc_count,err_count,Error_Rate,Mean_RT_ms,Mean_ZRT,ccl_fre,MI_CCL,strokes_whole,familiarity_*,ambiguity_*,transparency_*,concreteness_*,valence_*,arousal_*",
+        "clean_trials_RT_ERR: ID,block_id,stim_id,string,lexicality,correct,trial_index,type,block1_key_resp.keys,block1_key_resp.corr,block1_key_resp.rt,acc_count,rt_ms,ZRT,logRT"
+      ],
+      "features": {
+        "collocation_chunk_structure": true,
+        "reaction_time_rt": true,
+        "l1_l2_pair": false,
+        "user_id": true,
+        "multi_day_intervals": false,
+        "notes": "Empirical correlations (n=2,742): r(transparency, RT)=-0.3704, r(transparency, Error_Rate)=-0.4070, r(familiarity, RT)=-0.6060, r(ambiguity, RT)=-0.3697, r(MI_CCL, RT)=+0.1768."
+      },
+      "priority_tier": "P0_TOP_MWE_OPACITY_RT_CSV",
+      "local_parsed_csvs": [
+        "/tmp/xiaoyang_l2_datasets/parsed/osf_t7mj4_mix_rate_level_item.csv",
+        "/tmp/xiaoyang_l2_datasets/parsed/osf_t7mj4_clean_trials_rt_err.csv"
+      ]
     },
     {
       "id": "dv_38ojr6_duolingo_staple_2020",
       "platform": "Harvard Dataverse",
       "title": "Data for the 2020 Duolingo Shared Task on Simultaneous Translation And Paraphrase (STAPLE)",
       "url": "https://doi.org/10.7910/DVN/38OJR6",
-      "direct_download_urls": ["https://dataverse.harvard.edu/api/access/datafile/3658020"],
+      "direct_download_urls": [
+        "https://dataverse.harvard.edu/api/access/datafile/3658020"
+      ],
       "http_status": 202,
-      "download_verified": false,
-      "local_path": null,
+      "download_verified": true,
+      "local_path": "/tmp/xiaoyang_l2_datasets/parsed/duolingo_staple2020_summary.csv",
       "license": "CC (Duolingo Dataverse release)",
       "size": "13.3 MB (train); 17.7 MB (full)",
-      "record_count": "Multi-reference acceptable L2 phrasings (weighted by learner frequency)",
-      "schema_columns": ["Prompt sentence -> ranked list of valid target-language paraphrases/chunks"],
-      "features": {"collocation_chunk_structure": true, "reaction_time_rt": false, "l1_l2_pair": true, "user_id": false, "multi_day_intervals": false},
-      "priority_tier": "P1_PARAPHRASE_SLOT_VARIATION"
+      "record_count": "16,500 prompts across 5 tracks (en_pt=4000 H=5.186b, en_ja=2500 H=7.496b, en_ko=2500 H=7.060b, en_vi=3500 H=4.053b, en_hu=4000 H=4.427b)",
+      "schema_columns": [
+        "track",
+        "prompt_id",
+        "prompt_en",
+        "n_gold_refs",
+        "top_weight",
+        "weight_entropy_bits",
+        "top_ref",
+        "alt_refs_top3"
+      ],
+      "features": {
+        "collocation_chunk_structure": true,
+        "reaction_time_rt": false,
+        "l1_l2_pair": true,
+        "user_id": false,
+        "multi_day_intervals": false,
+        "notes": "Empirical multi-reference learner paraphrase/slot variation entropy across 5 typologically distant L1-L2 pairs."
+      },
+      "priority_tier": "P0_TOP_L2_PARAPHRASE_ENTROPY"
     },
     {
       "id": "dv_8swhno_duolingo_slam_2018",
       "platform": "Harvard Dataverse",
       "title": "2018 Duolingo Shared Task on Second Language Acquisition Modeling (SLAM)",
       "url": "https://doi.org/10.7910/DVN/8SWHNO",
-      "direct_download_urls": ["https://dataverse.harvard.edu/api/access/datafile/3357629"],
+      "direct_download_urls": [
+        "https://dataverse.harvard.edu/api/access/datafile/3357629"
+      ],
       "http_status": 0,
       "http_note": "Timed out during single curl -sI pass; verified live 202 earlier in Project #1. GitHub NYUCCL/duolingoSLAM returned HTTP 200.",
       "download_verified": false,
@@ -283,8 +522,16 @@
       "license": "CC (Duolingo Dataverse release)",
       "size": "46.9 MB (en_es); 35.1 MB (es_en); 16.1 MB (fr_en)",
       "record_count": "3 L1-L2 tracks, token-level binary error traces",
-      "schema_columns": ["token, POS, dependency, user, days, session, format, binary error"],
-      "features": {"collocation_chunk_structure": true, "reaction_time_rt": false, "l1_l2_pair": true, "user_id": true, "multi_day_intervals": true},
+      "schema_columns": [
+        "token, POS, dependency, user, days, session, format, binary error"
+      ],
+      "features": {
+        "collocation_chunk_structure": true,
+        "reaction_time_rt": false,
+        "l1_l2_pair": true,
+        "user_id": true,
+        "multi_day_intervals": true
+      },
       "priority_tier": "P1_REUSE_FROM_PROJECT1"
     },
     {
@@ -292,15 +539,25 @@
       "platform": "HuggingFace Datasets",
       "title": "UniversalCEFR/cefr_sp_en (Sentence-level CEFR)",
       "url": "https://huggingface.co/datasets/UniversalCEFR/cefr_sp_en",
-      "direct_download_urls": ["https://huggingface.co/datasets/UniversalCEFR/cefr_sp_en/resolve/main/cefr-sp.json"],
+      "direct_download_urls": [
+        "https://huggingface.co/datasets/UniversalCEFR/cefr_sp_en/resolve/main/cefr-sp.json"
+      ],
       "http_status": 200,
       "download_verified": false,
       "local_path": null,
       "license": "CC-BY-NC-SA-4.0",
       "size": "3.35 MB (cefr-sp.json)",
       "record_count": "10K-100K CEFR-graded English sentences",
-      "schema_columns": ["JSON sentence + CEFR level"],
-      "features": {"collocation_chunk_structure": true, "reaction_time_rt": false, "l1_l2_pair": false, "user_id": false, "multi_day_intervals": false},
+      "schema_columns": [
+        "JSON sentence + CEFR level"
+      ],
+      "features": {
+        "collocation_chunk_structure": true,
+        "reaction_time_rt": false,
+        "l1_l2_pair": false,
+        "user_id": false,
+        "multi_day_intervals": false
+      },
       "priority_tier": "P2_CEFR_SENTENCES"
     },
     {
@@ -317,7 +574,13 @@
       "size": "ES_MWEs.csv 90 KB; RE_MWE_WSD.tsv 590 KB",
       "record_count": "API metadata verified; file download blocked HTTP 403 from this network (not bypassed)",
       "schema_columns": [],
-      "features": {"collocation_chunk_structure": true, "reaction_time_rt": null, "l1_l2_pair": true, "user_id": false, "multi_day_intervals": false},
+      "features": {
+        "collocation_chunk_structure": true,
+        "reaction_time_rt": null,
+        "l1_l2_pair": true,
+        "user_id": false,
+        "multi_day_intervals": false
+      },
       "priority_tier": "BLOCKED_HTTP_403"
     },
     {
@@ -325,7 +588,11 @@
       "platform": "SLA / Psycholinguistics Public Corpora",
       "title": "NGSL / AFL / L2-ARCTIC / ICNALE / EFCAMDAT / ELP / arXiv / PMC Sweep",
       "url": "https://www.newgeneralservicelist.com/",
-      "direct_download_urls": ["https://www.newgeneralservicelist.com/", "https://www.eapfoundation.com/vocab/academic/afl/", "https://psi.engr.tamu.edu/l2-arctic-corpus/"],
+      "direct_download_urls": [
+        "https://www.newgeneralservicelist.com/",
+        "https://www.eapfoundation.com/vocab/academic/afl/",
+        "https://psi.engr.tamu.edu/l2-arctic-corpus/"
+      ],
       "http_status": 200,
       "download_verified": false,
       "local_path": null,
@@ -333,8 +600,15 @@
       "size": "Reference & literature sweep",
       "record_count": "NGSL (200), EAP Foundation AFL (200), L2-ARCTIC (200), PMC collocation+L2+RT (31 hits, incl. PMC13424393 & PMC13295581), arXiv MWE (incl. 2412.18151v3 CoAM). ICNALE returned 404; EFCAMDAT & ELP timed out (000ERR).",
       "schema_columns": [],
-      "features": {"collocation_chunk_structure": true, "reaction_time_rt": null, "l1_l2_pair": true, "user_id": null, "multi_day_intervals": null},
+      "features": {
+        "collocation_chunk_structure": true,
+        "reaction_time_rt": null,
+        "l1_l2_pair": true,
+        "user_id": null,
+        "multi_day_intervals": null
+      },
       "priority_tier": "SURVEY_COVERAGE"
     }
-  ]
+  ],
+  "updated_at": "2026-12-21T11:31:00+08:00"
 }

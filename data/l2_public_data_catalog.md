@@ -45,10 +45,18 @@
 
 ---
 
-## 4. 其余平台 HTTP 核验记录与待 Sprint-2 备选源
+## 4. 其余平台 HTTP 核验记录与 Sprint-2 新增本地解析 CSV（已全部校验）
 
-- **OSF（HTTP `200`）**：另发现 **`OSF:t7mj4`**（`2,742` 条中文三字词块心理语言学数据库，含 `MIX_RATE_LEVEL_ITEM.csv` `1.59 MB` 与 **`clean_trials_RT_ERR.csv` `9.78 MB`** 试次级 RT/错误率）、`OSF:9swya`、`OSF:ds4te`、`OSF:ypcvm`、`OSF:jdhuf`、`OSF:4acwz`。
-- **Harvard Dataverse（HTTP `202`）**：另发现 **`DV:38OJR6`** Duolingo **STAPLE 2020**（多参考地道改写与权重，直接适合验证 `L2-P1` 槽位变体生成！`train` `13.3 MB`）与 `DV:RPAEOH`（短语动词具身特征 CC0）。
+### 4.1 Sprint-2 新增立即可用 L2 / MWE 大表（`/tmp/xiaoyang_l2_datasets/parsed/`，共 `22` 个解析文件）
+| 优先级 | 数据集 ID | 平台 | 本地路径 | 规模与核心列 | 实测关键统计（供定理 1–4 与 `Xiaoyang-L2-v2` 标定） |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **P0** | **`OSF:t7mj4`** 汉语三字词块心理语言学数据库 | OSF | `osf_t7mj4_mix_rate_level_item.csv` (`1.59 MB`) | **`2,742` 词块 × `66` 列**：`MI_CCL, transparency_*, ambiguity_*, familiarity_*, concreteness_*, valence_*, arousal_*, Mean_RT_ms, Error_Rate, ccl_fre, strokes_whole` | **`r(transparency, RT) = -0.3704`**, **`r(transparency, Error_Rate) = -0.4070`**, `r(familiarity, RT) = -0.6060`, `r(ambiguity, RT) = -0.3697`, `r(MI_CCL, RT) = +0.1768` |
+| **P0** | **`OSF:t7mj4`** 试次级 RT/ERR | OSF | `osf_t7mj4_clean_trials_rt_err.csv` (`9.78 MB`) | **`115,164` 试次**（`42` 人 × `2,742` 词块）× `15` 列：`ID, block_id, stim_id, string, lexicality, correct, trial_index, type, block1_key_resp.keys, block1_key_resp.corr, block1_key_resp.rt, acc_count, rt_ms, ZRT, logRT` | 全量试次级反应时与正确率：`acc_mean = 0.9454`, `rt_ms` `p50 = 623.4 ms`, `p95 = 1354.5 ms`（`min = 6.5`, `max = 64490.9`，仅存 `/tmp/`，不入仓库） |
+| **P0** | **`DV:38OJR6`** Duolingo **STAPLE 2020** 多参考改写熵 | Harvard Dataverse | `duolingo_staple2020_summary.csv` | **`16,500` 条提示 × `8` 列**：`track, prompt_id, prompt_en, n_gold_refs, top_weight, weight_entropy_bits, top_ref, alt_refs_top3` | `en_pt` (`4,000`, 均值 `131.62` 参考/`H=5.186b`), `en_ja` (`2,500`, `342.38`/`H=7.496b`), `en_ko` (`2,500`, `280.16`/`H=7.060b`), `en_vi` (`3,500`, `55.63`/`H=4.053b`), `en_hu` (`4,000`, `62.86`/`H=4.427b`) |
+
+### 4.2 其余平台 HTTP 核验记录
+- **OSF（HTTP `200`）**：另发现 `OSF:9swya`、`OSF:ds4te`、`OSF:ypcvm`、`OSF:jdhuf`、`OSF:4acwz`。
+- **Harvard Dataverse（HTTP `202`）**：另发现 `DV:RPAEOH`（短语动词具身特征 CC0）。
 - **HuggingFace（`gated=False`，HTTP `200`）**：另发现 `UniversalCEFR/cefr_sp_en`（`3.35 MB`，CC-BY-NC-SA-4.0）、`aymansharara/IdiomX`、`Hebrish/Idiom-Sentences`。
 - **Zenodo（元数据 `200` / 下载 `403`）**：`3975489`（Konbitzul MWEs，CC-BY-4.0）与 `5167248`（`RE_MWE_WSD.tsv`，CC-BY-4.0）页面/下载返回 `403`（未绕过）。
 - **SLA / 心理语言学公开语料**：`newgeneralservicelist.com`（HTTP `200`）、`eapfoundation.com/vocab/academic/afl/`（HTTP `200`）、`psi.engr.tamu.edu/l2-arctic-corpus/`（HTTP `200`）、PMC 检索到 `31` 篇 `collocation + L2 + RT` 文献（含 `PMC13424393`, `PMC13295581`）、arXiv 检出 `CoAM` (`2412.18151v3`)。`ICNALE` 旧链接返回 `404`；`EFCAMDAT` 与 `ELP` 本次请求超时（`000ERR`）。
