@@ -13,7 +13,7 @@ WORLDS = ("base_1", "none_1", "fail_1")
 CONTROLS = ("priority", "short")
 
 
-def direct(w, p, ids, mask, rule):
+def direct(w, p, ids, mask, rule, daily):
     """Replay just the 40 chosen actions. Readouts never update training state."""
     w = deepcopy(w)
     w.params, scale = WORLD[rule]
@@ -30,7 +30,7 @@ def direct(w, p, ids, mask, rule):
     trajectory = []
     for day in range(30, 91):
         w.step_sleep(day-1+.92)
-        if rule == "base_1" or day in (30, 60, 90):
+        if daily or day in (30, 60, 90):
             trajectory.append(100*w.evaluate_all(day)["R_prod"])
     return np.array(trajectory), bill, w.rng.getstate()
 
@@ -43,7 +43,7 @@ def experiment(task):
     for rule in WORLDS:
         scores = {}
         for name in (*CONTROLS, "long"):
-            path, bill, state = direct(w, p, ids, masks[name], rule)
+            path, bill, state = direct(w, p, ids, masks[name], rule, history == rule == "base_1")
             if checks.setdefault(name, (bill, state)) != (bill, state):
                 raise ValueError("Clock or stream mismatch")
             scores[name] = path
