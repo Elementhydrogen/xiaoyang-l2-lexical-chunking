@@ -1,5 +1,15 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 把另一词的机会成本计入错后加练
+
+- [最后一次练哪个词](docs/retry_slot.md)对 24 张模拟词表逐词枚举 32 条产出历史。默认模型中，错后连对一次、隔 7 天再练的目标词，若另一个词隔 3 天，D60 净值为 +3.69 个百分点。若另一个词也隔 7 天，净值为 −1.60。
+- [图表](docs/retry_slot.svg)区分结课时与停练 30 天后的排序。两词同间隔时，整表的反转方向取决于连对次数和奖励模型。固定 18 秒名额，另核对实际计费与每秒回报。保留原调度。
+- 新增单进程入口 `bash reproduce_all.sh --retry-slot`，覆盖逐种子保存、混合日程回放、计费、汇总与绘图。
+
+### English
+
+The [paired allocation experiment](docs/retry_slot.md) compares a retry with another word in the same reserved slot. In the default simulation, the D60 net return for a seven-day gap after one recovery success changed from +3.69 to −1.60 percentage points when the alternative gap changed from three to seven days.
+
 ## 2026-12-23 · 错后练习、连续正确与反转
 
 - [错误时点与加练回报](docs/error_timing.md)在同一词上比较只错一次与全对的历史。原式两组加练收益相同，按各自历史出现概率加权后，11 种日历均有 24/24 组先领先后落后。词群构成变化足以产生反转。

@@ -10,6 +10,7 @@ case "$MODE" in
     if [[ "$MODE" == "--retry-slot" ]]; then
       python3 -B "$ROOT/code/experiments/l2_retry_slot.py"
       python3 -B "$ROOT/code/experiments/l2_retry_summary.py"
+      python3 -B "$ROOT/code/experiments/plot_retry_slot.py"
     elif [[ "$MODE" == "--error-timing" ]]; then
       for script in l2_error_timing l2_error_timing_summary l2_streak_policy l2_streak_cap; do
         python3 -B "$ROOT/code/experiments/$script.py"
