@@ -1,5 +1,16 @@
 # 更新日志 · Changelog
 
+## 2026-12-22 · 训练历史、名单互换与最后一次练习
+
+- [互换训练历史与选词名单](docs/history_exchange.md)。默认条件下长期增量选词相对组内 v3 排序的 D60 净差为 +0.304 个百分点。把取消额外间隔奖励的前史与名单同时代入，降为 −0.474。单换任一项仍为正。相对短期选词和相对组内 v3 可出现方向相反的换位。
+- [固定日历](docs/history_calendar.md)只挪动第三轮、固定最后选词。默认模拟中晚组整表 D60 提高 1.014 个百分点，入选词最后一次练习的平均增量减少 1.178 个百分点。
+- [更早的产出错误](docs/history_signal.md)在各自前史拟合时只改变了 2,880 个名额中的 52 个。匹配前史的基础表能改善两种替代模型的 D60，但牺牲结课成绩和直译错误，原版 v3 保持不变。
+- 新增单进程复算 `bash reproduce_all.sh --history` 和离线检查 `bash reproduce_all.sh --net-check`。新实验按完整种子配对，含冻结表核验、状态互换、直接回放、保存恢复与候选排名检查。均为模拟研究。
+
+### English
+
+[Crossing training histories and selection lists](docs/history_exchange.md) revealed a joint reversal that neither change produced alone. [Moving one review](docs/history_calendar.md) improved whole-list performance while reducing the return from the final slot in the default simulation. [Earlier production errors](docs/history_signal.md) seldom changed the final choice. The original scheduler remains unchanged.
+
 ## 2026-12-22 · 长期净收益与短期、长期排序反转
 
 - [最后一天的练习名额](docs/net_return.md)用 16 个开发种子估计增量，在九种设定各验证 24 个种子。默认模型下，相对短期选词，长期选词在 24/24 组结课落后、停练 30 天后领先。去除方向改变的名额后，仍有 10 组反转。相对完整 v3，九种设定都损失迁移并增加直译错误。保留原调度。

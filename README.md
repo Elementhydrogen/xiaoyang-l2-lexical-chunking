@@ -2,7 +2,9 @@
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Project #2: `LexiChunk L2`
 
-**Latest simulations** · [Marginal returns and ranking reversals](docs/net_return.md) · [Practice substitutions and benchmarks](docs/repair_results.md)
+**Training history** · [State and list transfers](docs/history_exchange.md) · [Moving one review](docs/history_calendar.md) · [Past errors and practice choices](docs/history_signal.md)
+
+**Related simulations** · [Marginal returns and ranking reversals](docs/net_return.md) · [Practice substitutions and benchmarks](docs/repair_results.md)
 
 > The Xiaoyang AI Research Group used GPT-6.3 Astra in Codex on local Linux for this AI reanalysis. Original credits refer to the first edition.
 
