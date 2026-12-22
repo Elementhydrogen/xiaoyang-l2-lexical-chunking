@@ -108,7 +108,11 @@ def _sigmoid(x: float) -> float:
 
 
 class BilingualChunkWorld:
-    """Non-circular L1-L2 Bilingual Mental Lexicon & Chunk-Graph Simulator."""
+    """Bilingual simulator with explicit assumptions about learning and scoring."""
+
+    # Sensitivity hooks. Use the same decay scale in training and evaluation.
+    production_tau_scale = 1.0
+    production_threshold = 0.52
 
     def __init__(
         self,
@@ -243,11 +247,11 @@ class BilingualChunkWorld:
         dt = max(0.0, t_days - it.last_t_days)
         if dt <= 0.0:
             return
-        # Fast hippocampal decay (~2.2d half-life) vs slow cortical decay (~38d half-life)
-        # Productive motor/lexical pathway decays faster (~16d) unless consolidated
+        # Denominators are exponential time constants in days, not half-lives.
+        # Productive decay also depends on current recognition strength.
         it.h_rec *= math.exp(-dt / (2.4 - 0.8 * it.intrinsic_diff))
         it.c_rec *= math.exp(-dt / (42.0 - 12.0 * it.intrinsic_diff))
-        it.c_prod *= math.exp(-dt / (20.0 + 18.0 * it.c_rec - 6.0 * it.intrinsic_diff))
+        it.c_prod *= math.exp(-dt / (self.production_tau_scale * (20.0 + 18.0 * it.c_rec - 6.0 * it.intrinsic_diff)))
         # L1 calque interference spontaneously recovers slowly toward baseline l1_propensity over long gaps!
         l1_base = 0.22 + 0.36 * it.l1_propensity
         it.calque_trace = it.calque_trace + (l1_base - it.calque_trace) * (1.0 - math.exp(-dt / 45.0))
@@ -261,7 +265,7 @@ class BilingualChunkWorld:
             dt = max(0.0, t_days - it.last_t_days)
             h_r = it.h_rec * math.exp(-dt / (2.4 - 0.8 * it.intrinsic_diff))
             c_r = it.c_rec * math.exp(-dt / (42.0 - 12.0 * it.intrinsic_diff))
-            c_p = it.c_prod * math.exp(-dt / (20.0 + 18.0 * it.c_rec - 6.0 * it.intrinsic_diff))
+            c_p = it.c_prod * math.exp(-dt / (self.production_tau_scale * (20.0 + 18.0 * it.c_rec - 6.0 * it.intrinsic_diff)))
             l1_base = 0.22 + 0.36 * it.l1_propensity
             calq = it.calque_trace + (l1_base - it.calque_trace) * (1.0 - math.exp(-dt / 45.0))
 
@@ -278,7 +282,7 @@ class BilingualChunkWorld:
         # Timed production probability (L2-04: requires BOTH strong c_prod AND passing RT deadline)
         rt_gate = _sigmoid((self.rt_deadline_ms - expected_rt_ms) / 360.0)
         prod_strength = 0.30 * h_r + 0.42 * c_r + 1.65 * c_p - 0.72 * calq - 0.62 * it.intrinsic_diff
-        p_prod = _sigmoid(2.7 * (prod_strength - 0.52)) * (0.25 + 0.75 * rt_gate)
+        p_prod = _sigmoid(2.7 * (prod_strength - self.production_threshold)) * (0.25 + 0.75 * rt_gate)
 
         # Novel-slot transfer accuracy (L2-02: penalized by rigidity, boosted by slot_flex)
         if it.chunk_type == ChunkType.OPAQUE_IDIOM:
@@ -316,6 +320,10 @@ class BilingualChunkWorld:
             return math.exp(-((coactivation_a - 0.45) ** 2) / 0.035)
         # Simultaneous high co-activation triggers representational blending trap!
         return -1.25 * min(1.2, (coactivation_a - 0.60) / 0.25)
+
+    def _spacing_multiplier(self, dt_prev: float, recalled_prod: bool) -> float:
+        """Default gain is independent of success. Override for sensitivity studies."""
+        return 1.0 + 0.55 * math.log1p(min(14.0, dt_prev))
 
     def interact(
         self,
@@ -381,7 +389,7 @@ class BilingualChunkWorld:
         # Spacing multiplier (desirable difficulty)
         previous = it.last_practice_days if self.separate_spacing_clock else it.last_t_days
         dt_prev = max(0.0, t_days - previous) if previous > -1e8 else 0.0
-        spacing_mult = 1.0 + 0.55 * math.log1p(min(14.0, dt_prev))
+        spacing_mult = self._spacing_multiplier(dt_prev, recalled_prod)
         # Waking rest consolidation bonus (only when explicitly billed!)
         rest_mult = 1.0 + 0.14 * min(1.0, post_trial_rest_sec / 6.0)
 

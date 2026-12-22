@@ -5,12 +5,26 @@ export PYTHONDONTWRITEBYTECODE=1
 
 MODE="${1:---fast}"
 case "$MODE" in
-  --fast|--full|--external) ;;
-  *) echo "Usage: bash reproduce_all.sh [--fast|--full|--external]" >&2; exit 2 ;;
+  --fast|--full|--external|--schedules) ;;
+  *) echo "Usage: bash reproduce_all.sh [--fast|--full|--external|--schedules]" >&2; exit 2 ;;
 esac
 EXT_DIR="${LEXICHUNK_EXT_DATA_DIR:-/tmp/xiaoyang_l2_datasets/parsed}"
 
 export LEXICHUNK_EXT_DATA_DIR="$EXT_DIR"
+run_schedules() {
+  export OPENBLAS_NUM_THREADS=1
+  echo "Recomputing scheduling experiments (offline)"
+  for script in l2_reversal_mechanism l2_reversal_sensitivity l2_delayed_retrieval l2_order_control l2_format_robustness l2_error_retry l2_gain_grid l2_dose_control l2_review_calendar l2_staggered l2_robust_order l2_order_items; do
+    echo "  -> $script"
+    PYTHONPATH="$ROOT/code" python3 -B "$ROOT/code/experiments/$script.py"
+  done
+  python3 -B "$ROOT/code/experiments/l2_delayed_retrieval.py" --replay-exploration
+}
+if [[ "$MODE" == "--schedules" ]]; then
+  run_schedules
+  exit 0
+fi
+
 echo "=== Xiaoyang AI Research Group · LexiChunk L2 Reproducibility Suite ($MODE) ==="
 
 echo ""
@@ -74,4 +88,5 @@ elif [[ "$MODE" == "--fast" ]]; then
 fi
 
 echo ""
+if [[ "$MODE" == "--full" ]]; then run_schedules; fi
 echo "=== ALL LEXICHUNK L2 REPRODUCIBILITY CHECKS COMPLETED (EXIT 0) ==="

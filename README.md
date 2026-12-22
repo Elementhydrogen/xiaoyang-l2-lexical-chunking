@@ -1,4 +1,4 @@
-**English** | [中文](README.zh-CN.md)
+**English** | [中文](README.zh-CN.md) | [Changelog](CHANGELOG.md)
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Project #2: `LexiChunk L2`
 
@@ -12,7 +12,11 @@
 
 Prioritizing the least practiced items on the last four days raised day-30 production and reduced day-60 production in 48 of 48 paired simulations using the historical clock. Only 5 of 48 showed that pattern when the spacing calculation used time since the last practice instead of the nightly state update. Earlier S1–S3 and stress results use the historical clock.
 
-**Candidate protocol**. Rotate the least recently practiced chunks, vary slot completion and timed production, and correct literal translations after an error. With practice intervals, this improved day-60 production and transfer by 1.454 and 2.749 percentage points over v3. The production advantage reversed under the historical clock. These are simulations only.
+**Simulation only.** We withdraw the old last-four-day reversal claim. Earlier S1–S3 clock results are historical replays. In a separate experiment the combined protocol gained 1.454 percentage points over v3 at day 60 under the original formula. Across 19 distinct spacing assumptions, 11 mean differences were positive and 8 negative. Most of the 426-second difference was idle budget on day one.
+
+[Spacing](docs/gain_grid.md) · [Dose](docs/dose_control.md) · [Test date](docs/review_calendar.md) · [Staggered schedules](docs/staggered.md) · [Order selection](docs/robust_order.md) · [Item-level reversal check](docs/order_items.md)
+
+Run `python3 -m pip install -r requirements.txt` followed by `bash reproduce_all.sh --schedules` for the offline scheduling experiments.
 
 [Study, examples and reproduction commands (Chinese)](docs/delayed_retrieval.md) · [Paired trajectories](docs/reversal.png) · [Seed-level data](data/l2_delayed_retrieval.json)
 
@@ -66,6 +70,6 @@ bash reproduce_all.sh --full
 
 **Ranking** When selecting the top 20% per learner, dividing estimated risk by predicted duration yielded no clear gain over ranking by risk alone. Paired intervals for the difference in errors per second included zero on all three datasets. [Within-learner comparison](papers/en/02_Empirical_L2_Human_Corpus_Validation_and_AI_Anti_Offloading.md). The old policy value and causal enhancement estimates are withdrawn. The ranking JSON now uses schema 2.
 
-**Simulation** After correcting double decay and action costs, all 4,050 simulated training days across nine strategies stayed within 720 seconds. v3 covered all 240 items. Production and transfer averaged 86.36% and 64.86% on day 30, then 14.03% and 16.84% on day 60. v2 led day-60 production at 16.75% with 211.33 items introduced on average. S1 Core led transfer at 18.60%. In a separate 32-seed comparison, prioritizing the least practiced items on the last four days raised day-30 production by 3.61 percentage points relative to v3. After 30 days without practice, production and transfer fell behind by 0.56 and 0.88 points. [Full comparison](docs/innovation_stress.md). These observations and simulations cannot establish instructional effects. The 365-day model still breaches its margin at a 15% false-positive rate.
+**Historical simulation (legacy spacing clock only)** After correcting double decay and action costs, all 4,050 simulated training days across nine strategies stayed within 720 seconds. v3 covered all 240 items. Production and transfer averaged 86.36% and 64.86% on day 30, then 14.03% and 16.84% on day 60. v2 led day-60 production at 16.75% with 211.33 items introduced on average. S1 Core led transfer at 18.60%. In a separate 32-seed comparison, prioritizing the least practiced items on the last four days raised day-30 production by 3.61 percentage points relative to v3. After 30 days without practice, production and transfer fell behind by 0.56 and 0.88 points. [Full comparison](docs/innovation_stress.md). These observations and simulations cannot establish instructional effects. The 365-day model still breaches its margin at a 15% false-positive rate.
 
 Full mode includes corrected S3 and the last-four-day experiment. Use `bash reproduce_all.sh --external` to require parsed data and run only the external analyses.

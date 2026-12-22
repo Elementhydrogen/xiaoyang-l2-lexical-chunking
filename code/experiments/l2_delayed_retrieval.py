@@ -115,8 +115,14 @@ def compare(data):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--replay-exploration", action="store_true",
+                        help="Reconstruct the six early seeds using the final protocol only")
     args = parser.parse_args()
-    raw = run(range(1501, 1549), args.workers)
-    path = ROOT / "data/l2_delayed_retrieval.json"
+    if args.replay_exploration:
+        raw = run(range(1401, 1407), args.workers)
+        path = ROOT / "data/l2_exploration_replay.json"
+    else:
+        raw = run(range(1501, 1549), args.workers)
+        path = ROOT / "data/l2_delayed_retrieval.json"
     path.write_text(json.dumps(dict(summary=compare(raw), episodes=raw),
                                allow_nan=False, ensure_ascii=False) + "\n", encoding="utf-8")
