@@ -7,6 +7,12 @@ from l2_repair import ROOT, atomic_save
 def summarize(data):
     out = {}
     names = data["metrics"]
+    # Each cell uses the same seed positions. The original paired bootstrap
+    # restarted RNG 8100 in every cell, so one read-only matrix suffices.
+    draws = np.random.default_rng(8100).integers(32, size=(5000, 32))
+    weights = np.stack([np.bincount(x, minlength=32)/32 for x in draws])
+    del draws
+    weights.setflags(write=False)
     for group, start in data["groups"].items():
         out[group] = {}
         for model in data["worlds"]:
@@ -14,8 +20,6 @@ def summarize(data):
             if [r["seed"] for r in rows] != list(range(start, start+32)):
                 raise ValueError("Missing or mismatched pairs")
             values = {k: np.array([r["values"][k] for r in rows]) for k in rows[0]["values"]}
-            draws = np.random.default_rng(8100).integers(32, size=(5000, 32))
-            weights = np.stack([np.bincount(x, minlength=32)/32 for x in draws])
             estimates = {}
             for action in data["actions"]:
                 flag = values[action+"_flag"]
