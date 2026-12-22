@@ -12,8 +12,8 @@ from l2_robust_order import WORLD, MODES, ROOT, GridWorld, train
 FIXED = ("SPSP", "SSPP")
 DEV = range(7101, 7117)
 TEST = range(7201, 7249)
-POLICIES = [(metric, n) for metric in ("slow", "miss_first") for n in range(24, 240, 24)]
-POLICIES += [("fast", n) for n in range(24, 240, 24)]
+RANKINGS = ("slow", "miss_first", "fast")
+POLICIES = [(metric, n) for metric in RANKINGS for n in range(24, 240, 24)]
 METRICS = ("D30", "D60", "transfer30", "transfer60", "error60", "bottom", "flagged", "seconds")
 
 
@@ -29,6 +29,27 @@ def decide(responses, policy):
     else:
         raise ValueError(metric)
     return set(sorted(range(len(responses)), key=key)[:n])
+
+
+def prefix_scores(obs, spsp, sspp):
+    """D60 means by ranking and SSPP quota 0..N. Only for independent item paths."""
+    hit, rt = np.asarray(obs, dtype=float).T
+    base = np.asarray(spsp, dtype=float)
+    # Keep item order within ties, exactly as in decide(). Each extra SSPP
+    # assignment replaces one SPSP item, so only its score difference matters.
+    order = np.stack((np.argsort(-rt, kind="stable"), np.lexsort((-rt, hit)),
+                      np.argsort(rt, kind="stable")))
+    scores = np.empty((len(RANKINGS), len(base)+1))
+    scores[:, 0] = 0.
+    np.cumsum((sspp-base)[order], axis=1, out=scores[:, 1:])
+    scores += base.sum()
+    scores /= len(base)
+    return scores
+
+
+def candidate_scores(obs, spsp, sspp):
+    scores = prefix_scores(obs, spsp, sspp)
+    return [float(scores[RANKINGS.index(metric), n]) for metric, n in POLICIES]
 
 
 def simulate(seed, setting, arm, policy):
@@ -106,10 +127,7 @@ def trial(task):
         result[arm] = row
     if policy is None:
         values = [result[a]["D60"] for a in FIXED]
-        for rule in POLICIES:
-            chosen = decide(obs, rule)
-            values.append(fmean(traces["SSPP" if i in chosen else "SPSP"][i] for i in range(240)))
-        return values
+        return values + candidate_scores(obs, traces["SPSP"], traces["SSPP"])
     return result
 
 
