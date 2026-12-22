@@ -1,5 +1,17 @@
 # 更新日志 · Changelog
 
+## 2026-12-22 · 长期净收益与短期、长期排序反转
+
+- [最后一天的练习名额](docs/net_return.md)用 16 个开发种子估计增量，在九种设定各验证 24 个种子。默认模型下，相对短期选词，长期选词在 24/24 组结课落后、停练 30 天后领先。去除方向改变的名额后，仍有 10 组反转。相对完整 v3，九种设定都损失迁移并增加直译错误。保留原调度。
+- [追加交叉检验](data/l2_net_crossover.json)用 16 个新种子固定前史，分别改变最后一次练习的间隔奖励。相对组内 v3，D60 均差方向随前史变化。默认模型的[逐日图](docs/net_return.svg)中，长期相对短期的均差在第 52 天首次转正。
+- [固定日期的补救与习语纠错](docs/repair_results.md)分开比较动作、选题和实际耗时。补充[分流上限](docs/adaptive_order.md)与[挪动练习日](docs/last_pair.md)的对照。
+- [批量评分](code/experiments/benchmark_l2_order.py)的 720 个候选单次实测快 118.4 倍，计入基础训练约 1.53 倍。原 27 个候选计入训练约 1.017 倍。复用成对重抽权重，长期选词实验缓存固定考期风险，逐词检查和原版对照保留。
+- 运行 `bash reproduce_all.sh --net-check` 做离线检查。运行 `bash reproduce_all.sh --net-return` 重算长期净收益、交叉实验及图。以上是模拟结果。
+
+### English
+
+[Marginal practice returns](docs/net_return.md) show a short-to-long reversal against a short-horizon rule in 24 of 24 default simulations. A separate follow-up varies prior training and final-day spacing independently. Transfer declined and literal translation errors rose against full v3 across all nine settings, so the original scheduler remains in use. [Repair results](docs/repair_results.md) include the scoped performance measurements.
+
 ## 2026-12-22 · 练习顺序、间隔与长期表现
 
 - [逐词分析](docs/order_items.md)区分整组排序和单词排序。在同时调低失败后的间隔奖励、放慢产出遗忘的模型中，32 对模拟有 30 对整体先领先后落后。原式下为 0 对。去掉由领先转为落后的词项差值，前述 30 对仍然换位。

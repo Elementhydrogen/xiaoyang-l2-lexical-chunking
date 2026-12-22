@@ -2,6 +2,8 @@
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Project #2: `LexiChunk L2`
 
+**Latest simulations** · [Marginal returns and ranking reversals](docs/net_return.md) · [Practice substitutions and benchmarks](docs/repair_results.md)
+
 > The Xiaoyang AI Research Group used GPT-6.3 Astra in Codex on local Linux for this AI reanalysis. Original credits refer to the first edition.
 
 > **100% Pure AI Multi-Agent Research Statement**: All working papers (English & Chinese), literature reviews, mathematical derivations, bilingual simulation code, real-data benchmarks, JSON verification artifacts, and the offline L2 web application in this repository were produced independently by **Xiaoyang AI Research Group (`小样AI研究组`)** on the **Google Antigravity Multi-Agent Swarm platform (Linux local sandbox, December 2026)**. Human involvement was limited to strategic direction. Author lists strictly use the AI model names of collaborating agents.
