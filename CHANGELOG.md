@@ -1,5 +1,16 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 错后练习、连续正确与反转
+
+- [错误时点与加练回报](docs/error_timing.md)在同一词上比较只错一次与全对的历史。原式两组加练收益相同，按各自历史出现概率加权后，11 种日历均有 24/24 组先领先后落后。词群构成变化足以产生反转。
+- [强度上限对照](docs/streak_cap.md)中，失败折扣模型下三连对相对一连对的 D60 额外收益差，在原上限为 −1.083 个百分点，仅提高识别强度上限后为 +1.822。没有得到通用的连对停止线。
+- [自然练习记录与选词](docs/streak_policy.md)中，默认条件下加入错后连对档只改变 960 个名额中的 1 个，加入距末错天数改变 13 个。保留原调度。
+- 新增 `bash reproduce_all.sh --error-timing` 单进程复算入口，覆盖精确路径、选词、上限和回放测试。结果均为模型内研究。
+
+### English
+
+[Error timing](docs/error_timing.md) can change the item mix enough to reverse short- and long-horizon comparisons, even when matched gains are identical. [Trace limits](docs/streak_cap.md) change the sign of the streak contrast. [Observed-history routing](docs/streak_policy.md) had limited support. No stopping threshold was adopted.
+
 ## 2026-12-22 · 训练历史、名单互换与最后一次练习
 
 - [互换训练历史与选词名单](docs/history_exchange.md)。默认条件下长期增量选词相对组内 v3 排序的 D60 净差为 +0.304 个百分点。把取消额外间隔奖励的前史与名单同时代入，降为 −0.474。单换任一项仍为正。相对短期选词和相对组内 v3 可出现方向相反的换位。

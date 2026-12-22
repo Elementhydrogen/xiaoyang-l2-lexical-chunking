@@ -2,6 +2,8 @@
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Project #2: `LexiChunk L2`
 
+**After an error** · [Streaks and reversals](docs/error_timing.md) · [Trace limits](docs/streak_cap.md) · [Allocation changes](docs/streak_policy.md)
+
 **Training history** · [State and list transfers](docs/history_exchange.md) · [Moving one review](docs/history_calendar.md) · [Past errors and practice choices](docs/history_signal.md)
 
 **Related simulations** · [Marginal returns and ranking reversals](docs/net_return.md) · [Practice substitutions and benchmarks](docs/repair_results.md)

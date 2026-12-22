@@ -2,6 +2,8 @@
 
 # 小样AI研究组 · 项目二：`LexiChunk L2`（外语词块记忆范式）
 
+**错后练习** · [连对次数与反转](docs/error_timing.md) · [记忆强度上限](docs/streak_cap.md) · [实际换选次数](docs/streak_policy.md)
+
 **训练历史** · [名单与状态互换](docs/history_exchange.md) · [只挪动一轮](docs/history_calendar.md) · [早期错误与选词](docs/history_signal.md)
 
 **相关实验** · [一个名额的长期净收益与反转](docs/net_return.md) · [补救、分流和运行效率](docs/repair_results.md)
