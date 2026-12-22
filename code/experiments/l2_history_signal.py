@@ -55,16 +55,31 @@ def fit(history):
 
 def allocate(keys, table, depth):
     used = [next(k[:j] for j in range(min(depth, len(k)), 0, -1) if k[:j] in table) for k in keys]
-    return net.choose(np.array([table[k][1] for k in used])), sum(len(k) == depth for k in used)
+    return np.array([table[k][1] for k in used]), sum(len(k) == depth for k in used)
+
+
+def resolution(keys, table, latest, extended):
+    # A usable lookup can still return the previous value or leave the winner unchanged.
+    both = sum(len(k) == 5 and all((*k[:4], state) in table for state in ("clean", "prior_error"))
+               for k in keys)
+    def order(scores):
+        return np.argsort(-scores.reshape(40, 6), kind="stable")
+    a, b = order(latest), order(extended)
+    return dict(both_supported=both, changed_scores=int(np.count_nonzero(abs(latest-extended) > net.EPS)),
+                reordered=int(np.any(a != b, axis=1).sum()), changed_winners=int((a[:, 0] != b[:, 0]).sum()))
 
 
 def trial(s, h, tables):
     w, p, ids, keys, priority = context(s, h)
+    checks = {}
     masks, usage = {"priority": priority}, {}
     for label, table in (("base", tables["B"]), ("matched", tables[h])):
+        scores = {}
         for level, depth in LEVELS.items():
             name = label+"_"+level
-            masks[name], usage[name] = allocate(keys, table, depth)
+            scores[level], usage[name] = allocate(keys, table, depth)
+            masks[name] = net.choose(scores[level])
+        checks[label] = resolution(keys, table, scores["last"], scores["earlier"])
     base, active, bill, stream = net.paths(w, p, ids)
     values = {}
     for name, mask in masks.items():
@@ -76,7 +91,7 @@ def trial(s, h, tables):
             if end != stream or not np.array_equal(direct, scores) or not np.array_equal(paid, mask*bill):
                 raise ValueError("Replay mismatch")
         values[name] = [*scores.mean(0), bill[mask].sum()]
-    return dict(seed=s, history=h, values=values, usage=usage, two_or_more=sum(len(k) == 5 for k in keys),
+    return dict(seed=s, history=h, values=values, resolution=checks, usage=usage, two_or_more=sum(len(k) == 5 for k in keys),
                 slots={k: np.flatnonzero(v).tolist() for k, v in masks.items()})
 
 
@@ -101,7 +116,12 @@ def summarize(rows):
                 ci95=np.quantile(weights @ d, [.025, .975], axis=0).T.tolist(),
                 **{k: int(v.sum()) for k, v in flips(d).items()})
         usage = {k: np.mean([r["usage"][k] for r in group]) for k in group[0]["usage"]}
-        out[h] = dict(contrasts=result, usage=usage, two_or_more=np.mean([r["two_or_more"] for r in group]))
+        totals = {k: {m: sum(r["resolution"][k][m] for r in group) for m in v}
+                  for k, v in group[0]["resolution"].items()}
+        for k, counts in totals.items():
+            if counts["changed_winners"] != round(result[k+"_earlier-"+k+"_last"]["swaps"]*n):
+                raise ValueError("Ranking and allocation disagree")
+        out[h] = dict(contrasts=result, resolution=totals, usage=usage, two_or_more=np.mean([r["two_or_more"] for r in group]))
     return out
 
 
