@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img">
+<title>全表限时产出差，长期收益选词减短期收益选词</title>
+<rect width="920" height="460" rx="12" fill="#f8fafc"/>
+<g font-family="sans-serif" fill="#183047" font-size="16">
+<text x="38" y="43" font-size="23" font-weight="bold">同一个练习名额，哪种选择更划算？</text>
+<text x="38" y="74">长期减短期的全表产出差（百分点） · 默认模型 · 16 组追加模拟的均值</text>
+<path d="M86 123.0 H866" stroke="#dce4ec"/>
+<text x="70" y="128.0" text-anchor="end">0.4</text>
+<path d="M86 158.0 H866" stroke="#dce4ec"/>
+<text x="70" y="163.0" text-anchor="end">0.2</text>
+<path d="M86 193 H866" stroke="#64748b"/>
+<text x="70" y="198" text-anchor="end">0</text>
+<path d="M86 228.0 H866" stroke="#dce4ec"/>
+<text x="70" y="233.0" text-anchor="end">-0.2</text>
+<path d="M86 263.0 H866" stroke="#dce4ec"/>
+<text x="70" y="268.0" text-anchor="end">-0.4</text>
+<path d="M86 298.0 H866" stroke="#dce4ec"/>
+<text x="70" y="303.0" text-anchor="end">-0.6</text>
+<path d="M86 333.0 H866" stroke="#dce4ec"/>
+<text x="70" y="338.0" text-anchor="end">-0.8</text>
+<path d="M86 368 H866" stroke="#dce4ec"/>
+<text x="70" y="373" text-anchor="end">-1</text>
+<text x="86" y="397" text-anchor="middle">D30</text>
+<text x="216" y="397" text-anchor="middle">D40</text>
+<text x="346" y="397" text-anchor="middle">D50</text>
+<text x="476" y="397" text-anchor="middle">D60</text>
+<text x="606" y="397" text-anchor="middle">D70</text>
+<text x="736" y="397" text-anchor="middle">D80</text>
+<text x="866" y="397" text-anchor="middle">D90</text>
+<polyline fill="none" stroke="#036b73" stroke-width="4" points="86,320.716 99,327.040 112,333.211 125,339.290 138,344.645 151,349.278 164,352.977 177,355.056 190,355.590 203,354.199 216,350.586 229,344.549 242,335.982 255,324.902 268,311.469 281,296.000 294,278.961 307,260.953 320,242.665 333,224.822 346,208.114 359,193.137 372,180.331 385,169.957 398,162.082 411,156.606 424,153.292 437,151.820 450,151.825 463,152.943 476,154.842 489,157.233 502,159.885 515,162.623 528,165.321 541,167.895 554,170.296 567,172.498 580,174.494 593,176.288 606,177.892 619,179.322 632,180.595 645,181.728 658,182.737 671,183.637 684,184.443 697,185.165 710,185.814 723,186.399 736,186.927 749,187.406 762,187.841 775,188.236 788,188.596 801,188.926 814,189.227 827,189.502 840,189.755 853,189.987 866,190.201"/>
+<circle r="5" cx="86" cy="320.715805449883" fill="#036b73"/>
+<circle r="5" cx="372" cy="180.3314582446691" fill="#036b73"/>
+<circle r="5" cx="476" cy="154.84153078399237" fill="#036b73"/>
+<circle r="5" cx="866" cy="190.2006927137933" fill="#036b73"/>
+<text x="365" y="158" text-anchor="end">D52 首次领先</text>
+<text x="476" y="131" text-anchor="middle">D60 +0.218</text>
+<text x="859" y="226" text-anchor="end">D90 +0.016</text>
+<text x="96" y="282">D30 -0.730</text>
+<text x="38" y="437" fill="#475569">D30 结课，之后不再练习。零线以上为长期选词领先。仅对比两种分组选词规则。</text>
+</g></svg>

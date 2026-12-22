@@ -8,7 +8,7 @@ case "$MODE" in
   --net-return|--net-check)
     export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
     if [[ "$MODE" == "--net-return" ]]; then
-      for script in l2_net_return l2_net_summary l2_net_crossover; do
+      for script in l2_net_return l2_net_summary l2_net_crossover plot_net_return; do
         python3 -B "$ROOT/code/experiments/$script.py"
       done
     fi
