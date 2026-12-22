@@ -15,9 +15,13 @@ ARMS = ("long", "short", "priority")
 OUTPUT = net.ROOT/"data/l2_history_exchange.json"
 
 
+# Freeze the actual prediction table across machines, not the local Python path.
+FROZEN_TABLE = "c7d84ac453b3c58cdd2cd995c27dc57379a0da6ba4b1f62437294b7b1c25e027"
+
+
 def load_table():
     d = json.loads((net.ROOT/"data/l2_net_return.json").read_text())
-    if (list(net.DEV) != d["development"] or
+    if (net.digest(d["table"]) != FROZEN_TABLE or list(net.DEV) != d["development"] or
             set(SEEDS).intersection(d["development"]+d["test"]+list(PREVIOUS))):
         raise ValueError("Check fitting sample and historical overlap")
     return {tuple(k): (n, t) for k, n, t in d["table"]}

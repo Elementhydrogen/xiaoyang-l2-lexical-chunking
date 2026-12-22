@@ -16,7 +16,8 @@ def split(d00, d10, d01, d11):
 
 def report(data):
     rows = data["rows"]
-    if [r["seed"] for r in rows] != list(SEEDS) or data["histories"] != MODES:
+    if (data["metrics"] != net.METRICS[:-1]+["terminal_seconds"] or data["seeds"] != list(SEEDS)
+            or [r["seed"] for r in rows] != list(SEEDS) or data["histories"] != MODES):
         raise ValueError("Bad pair sequence or histories")
     n = len(SEEDS)
     draws = np.random.default_rng(8700).integers(n, size=(5000, n))

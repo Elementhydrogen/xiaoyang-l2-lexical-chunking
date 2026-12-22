@@ -5,9 +5,13 @@ export PYTHONDONTWRITEBYTECODE=1
 
 MODE="${1:---fast}"
 case "$MODE" in
-  --net-return|--net-check)
+  --history|--net-return|--net-check)
     export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
-    if [[ "$MODE" == "--net-return" ]]; then
+    if [[ "$MODE" == "--history" ]]; then
+      for script in l2_history_exchange l2_history_summary l2_history_calendar l2_history_signal; do
+        python3 -B "$ROOT/code/experiments/$script.py"
+      done
+    elif [[ "$MODE" == "--net-return" ]]; then
       for script in l2_net_return l2_net_summary l2_net_crossover plot_net_return; do
         python3 -B "$ROOT/code/experiments/$script.py"
       done
@@ -17,7 +21,7 @@ case "$MODE" in
     exit 0
     ;;
   --fast|--full|--external|--schedules) ;;
-  *) echo "Usage: bash reproduce_all.sh [--fast|--full|--external|--schedules|--net-check|--net-return]" >&2; exit 2 ;;
+  *) echo "Usage: bash reproduce_all.sh [--fast|--full|--external|--schedules|--net-check|--net-return|--history]" >&2; exit 2 ;;
 esac
 EXT_DIR="${LEXICHUNK_EXT_DATA_DIR:-/tmp/xiaoyang_l2_datasets/parsed}"
 

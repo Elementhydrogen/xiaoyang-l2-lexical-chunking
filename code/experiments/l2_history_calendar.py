@@ -1,5 +1,4 @@
 """Paired fixed calendars for the incremental return of a last-day P."""
-import json
 import random
 
 import numpy as np
@@ -7,6 +6,7 @@ import numpy as np
 import l2_net_return as net
 from l2_delayed_retrieval import L2PolicyAction
 from l2_order_control import MODES
+from l2_history_exchange import load_table
 
 SEEDS = range(8801, 8825)
 HISTORIES = ("base_1", "none_1", "fail_1")
@@ -16,10 +16,9 @@ OUTPUT = net.ROOT/"data/l2_history_calendar.json"
 
 
 def source_table():
-    src = json.loads((net.ROOT/"data/l2_net_return.json").read_text())
-    if src["tag"] != net.tag() or set(SEEDS).intersection(src["development"]+src["test"]):
-        raise ValueError("Check frozen model and seeds")
-    return {tuple(k): (n, v) for k, n, v in src["table"]}
+    if set(SEEDS).intersection(list(net.DEV)+list(net.TEST)):
+        raise ValueError("Overlapping samples")
+    return load_table()
 
 
 def calendar(seed, history, starts):
