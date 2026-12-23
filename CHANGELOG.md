@@ -1,4 +1,12 @@
 # 更新日志 · Changelog
+## 2026-12-23 · 分开检验识别和产出强度
+
+- [两批词表的状态替换](docs/rt_traces.md)中，从默认前史出发，单换任一种强度都能使不限时 D60 的选快平均收益由负转正。两种替换都扩大结课损失。保留原调度。
+- 新增 `bash reproduce_all.sh --rt-traces`，逐词检查其他状态、核对原生六项成绩及预期计费。
+
+### English
+
+[Recognition and production states](docs/rt_traces.md) each changed the sign of the average simulated day-60 advantage when swapped separately from the default history. Both swaps increased the immediate disadvantage.
 ## 2026-12-23 · 分开交换名单、前史状态和末次奖励
 
 - [两批各 24 张模拟词表](docs/rt_exchange.md)中，固定名单和末次公式，只换前史状态，四种组合的不限时 D60 选快均差都由负转正。结课损失也更大，未改变调度。

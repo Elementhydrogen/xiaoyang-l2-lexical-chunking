@@ -51,3 +51,5 @@
 运行 `bash reproduce_all.sh --rt-exchange`。使用随库附带的上轮汇总核对原生分支，可先用 `--rt-deadline` 复算该文件。
 
 [程序](../code/experiments/l2_rt_exchange.py) · [测试](../code/experiments/test_l2_rt_exchange.py) · [两批逐表读数和全部配对差](../data/l2_rt_exchange.json)
+
+[分开替换识别与产出强度](rt_traces.md)可以进一步定位前史作用。
