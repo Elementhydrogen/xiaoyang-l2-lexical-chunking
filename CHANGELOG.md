@@ -1,4 +1,12 @@
 # 更新日志 · Changelog
+## 2026-12-23 · 分开比较综合强度和答对概率
+
+- [逐词对照](docs/rt_scale.md)复核两批模拟的三期不限时成绩。固定默认名单和末次公式，单换任一种前史强度，D60 选快的概率平均收益转正，综合强度平均收益仍未转正。双换时两者均转正。
+- 新增 `bash reproduce_all.sh --rt-scale`。在每词每条分支分别换算，再拆分强度增量差与换算斜率差，保持原调度。
+
+### English
+
+[Branch-level comparisons](docs/rt_scale.md) showed that a positive average gain in predicted accuracy could coexist with a negative average gain in the model's underlying strength score.
 ## 2026-12-23 · 分开检验识别和产出强度
 
 - [两批词表的状态替换](docs/rt_traces.md)中，从默认前史出发，单换任一种强度都能使不限时 D60 的选快平均收益由负转正。两种替换都扩大结课损失。保留原调度。
