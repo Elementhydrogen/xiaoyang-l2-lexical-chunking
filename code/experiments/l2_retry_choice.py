@@ -76,7 +76,7 @@ def score(left, right, rules):
     for first, second in CONTRASTS:
         d = np.broadcast_to(arms[first]-arms[second], (6, 6))
         delta = np.einsum("ij,ijk,ijkm->m", d, joint, gain)/20
-        change = np.einsum("ij,ijk", np.abs(d), joint)/20
+        change = np.einsum("ij,ijk->", np.abs(d), joint)/20
         if first == "shuffled":
             # A random pseudo-label can change the decision even if the marginal
             # probability of choosing left is unchanged. Couple tie coins first.
