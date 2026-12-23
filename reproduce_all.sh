@@ -5,9 +5,11 @@ export PYTHONDONTWRITEBYTECODE=1
 
 MODE="${1:---fast}"
 case "$MODE" in
-  --choice-limit|--retry-choice|--retry-slot|--error-timing|--history|--net-return|--net-check)
+  --retry-rt|--choice-limit|--retry-choice|--retry-slot|--error-timing|--history|--net-return|--net-check)
     export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
-    if [[ "$MODE" == "--choice-limit" ]]; then
+    if [[ "$MODE" == "--retry-rt" ]]; then
+      python3 -B "$ROOT/code/experiments/l2_retry_rt.py"
+    elif [[ "$MODE" == "--choice-limit" ]]; then
       python3 -B "$ROOT/code/experiments/l2_choice_limit.py"
     elif [[ "$MODE" == "--retry-choice" ]]; then
       python3 -B "$ROOT/code/experiments/l2_retry_choice.py"
@@ -33,7 +35,7 @@ case "$MODE" in
     exit 0
     ;;
   --fast|--full|--external|--schedules) ;;
-  *) echo "Usage: bash reproduce_all.sh [--fast|--full|--external|--schedules|--net-check|--net-return|--history|--error-timing|--retry-slot|--retry-choice|--choice-limit]" >&2; exit 2 ;;
+  *) echo "Usage: bash reproduce_all.sh [--fast|--full|--external|--schedules|--net-check|--net-return|--history|--error-timing|--retry-slot|--retry-choice|--choice-limit|--retry-rt]" >&2; exit 2 ;;
 esac
 EXT_DIR="${LEXICHUNK_EXT_DATA_DIR:-/tmp/xiaoyang_l2_datasets/parsed}"
 
