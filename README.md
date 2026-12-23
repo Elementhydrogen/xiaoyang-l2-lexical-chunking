@@ -2,7 +2,7 @@
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Project #2: `LexiChunk L2`
 
-**After an error** · [Streaks and reversals](docs/error_timing.md) · [Trace limits](docs/streak_cap.md) · [Allocation changes](docs/streak_policy.md) · [Which word gets the last slot?](docs/retry_slot.md)
+**After an error** · [Streaks and reversals](docs/error_timing.md) · [Trace limits](docs/streak_cap.md) · [Allocation changes](docs/streak_policy.md) · [Which word gets the last slot?](docs/retry_slot.md) · [Choosing with two visible histories](docs/retry_choice.md)
 
 **Training history** · [State and list transfers](docs/history_exchange.md) · [Moving one review](docs/history_calendar.md) · [Past errors and practice choices](docs/history_signal.md)
 

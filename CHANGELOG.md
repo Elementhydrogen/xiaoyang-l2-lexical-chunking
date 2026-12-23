@@ -1,5 +1,14 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 用两个词的历史做选择
+
+- [冻结查表规则](docs/retry_choice.md)在 24 张新模拟词表上验证。默认模型中，细分连对次数相对粗分三类，D60 提高 0.07726 个百分点，D30 低 0.03696 个百分点，直译错误增加 0.03507 个百分点。约 99% 的 D60 增益来自两词距上次练习天数相同的对照。
+- 取消额外间隔奖励后，D60 差值为负。九项预测一致才改选的规则并未改变任何选择。不更改调度。运行 `bash reproduce_all.sh --retry-choice` 离线复算。
+
+### English
+
+[Two-word choices](docs/retry_choice.md) improved D60 at a cost to D30 and literal-translation errors in the default simulation. Removing the spacing bonus reversed the D60 comparison.
+
 ## 2026-12-23 · 把另一词的机会成本计入错后加练
 
 - [最后一次练哪个词](docs/retry_slot.md)对 24 张模拟词表逐词枚举 32 条产出历史。默认模型中，错后连对一次、隔 7 天再练的目标词，若另一个词隔 3 天，D60 净值为 +3.69 个百分点。若另一个词也隔 7 天，净值为 −1.60。
