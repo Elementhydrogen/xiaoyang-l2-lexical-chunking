@@ -5,9 +5,11 @@ export PYTHONDONTWRITEBYTECODE=1
 
 MODE="${1:---fast}"
 case "$MODE" in
-  --rt-deadline|--retry-rt|--choice-limit|--retry-choice|--retry-slot|--error-timing|--history|--net-return|--net-check)
+  --rt-exchange|--rt-deadline|--retry-rt|--choice-limit|--retry-choice|--retry-slot|--error-timing|--history|--net-return|--net-check)
     export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
-    if [[ "$MODE" == "--rt-deadline" ]]; then
+    if [[ "$MODE" == "--rt-exchange" ]]; then
+      python3 -B "$ROOT/code/experiments/l2_rt_exchange.py"
+    elif [[ "$MODE" == "--rt-deadline" ]]; then
       python3 -B "$ROOT/code/experiments/l2_rt_deadline.py"
     elif [[ "$MODE" == "--retry-rt" ]]; then
       python3 -B "$ROOT/code/experiments/l2_retry_rt.py"
@@ -37,7 +39,7 @@ case "$MODE" in
     exit 0
     ;;
   --fast|--full|--external|--schedules) ;;
-  *) echo "Usage: bash reproduce_all.sh [--fast|--full|--external|--schedules|--net-check|--net-return|--history|--error-timing|--retry-slot|--retry-choice|--choice-limit|--retry-rt|--rt-deadline]" >&2; exit 2 ;;
+  *) echo "Usage: bash reproduce_all.sh [--fast|--full|--external|--schedules|--net-check|--net-return|--history|--error-timing|--retry-slot|--retry-choice|--choice-limit|--retry-rt|--rt-deadline|--rt-exchange]" >&2; exit 2 ;;
 esac
 EXT_DIR="${LEXICHUNK_EXT_DATA_DIR:-/tmp/xiaoyang_l2_datasets/parsed}"
 
