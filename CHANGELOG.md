@@ -1,5 +1,14 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 用实际答题速度打破平局
+
+- [相同间隔、相同错后连对次数](docs/retry_rt.md)下优先练答得快的词。默认模拟中，相对等概率选择，结课少 0.098 个百分点，停练 30 天后多 0.234 个百分点，直译错误增加 0.109 个百分点。
+- 三种模型均有短长期取舍，保留原调度。新增 `bash reproduce_all.sh --retry-rt`，包括原轨迹复核和反应时阈值测试。
+
+### English
+
+[Observed response speed](docs/retry_rt.md) helped rank simulated delayed gains within tied histories, with lower immediate performance and more literal-translation errors.
+
 ## 2026-12-23 · 保护其他指标后，选词还有多少改善空间
 
 - [上界检验](docs/choice_limit.md)覆盖 276 种可见状态组合。按每张模拟词表分别保护七项指标，默认模型 D60 平均改善上界约 0.00151 个百分点，三个模型共同改善上界约 0.000000505 个百分点。
