@@ -1,6 +1,7 @@
 **English** | [中文](README.zh-CN.md) | [Changelog](CHANGELOG.md)
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Project #2: `LexiChunk L2`
+[Testing robustness in memory simulations · 仿真方法论文（draft）](docs/simulation_methods.md)
 
 **After an error** · [Streaks and reversals](docs/error_timing.md) · [Trace limits](docs/streak_cap.md) · [Allocation changes](docs/streak_policy.md) · [Which word gets the last slot?](docs/retry_slot.md) · [Choosing with two visible histories](docs/retry_choice.md) · [Limits under stability constraints](docs/choice_limit.md)
 
