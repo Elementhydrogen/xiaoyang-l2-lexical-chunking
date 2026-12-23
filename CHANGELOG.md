@@ -1,5 +1,14 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 保护其他指标后，选词还有多少改善空间
+
+- [上界检验](docs/choice_limit.md)覆盖 276 种可见状态组合。按每张模拟词表分别保护七项指标，默认模型 D60 平均改善上界约 0.00151 个百分点，三个模型共同改善上界约 0.000000505 个百分点。
+- 逐表留出后，两种目标仍分别有 11/24 和 13/24 张表至少一项退步。结果只适用于这类分配规则和已有模拟。保留原调度。新增 `bash reproduce_all.sh --choice-limit`。
+
+### English
+
+The [allocation bound](docs/choice_limit.md) leaves little room for common gains when every simulated list must preserve seven outcomes across three models. Some held-out lists still regressed.
+
 ## 2026-12-23 · 用两个词的历史做选择
 
 - [冻结查表规则](docs/retry_choice.md)在 24 张新模拟词表上验证。默认模型中，细分连对次数相对粗分三类，D60 提高 0.07726 个百分点，D30 低 0.03696 个百分点，直译错误增加 0.03507 个百分点。约 99% 的 D60 增益来自两词距上次练习天数相同的对照。
