@@ -35,3 +35,5 @@
 运行 `bash reproduce_all.sh --retry-rt` 可离线复算。数据中的 success 用概率，seconds 用秒，其余指标为百分点。
 
 [计算前方案](retry_rt_plan.md) · [程序](../code/experiments/l2_retry_rt.py) · [测试](../code/experiments/test_l2_retry_rt.py) · [逐表结果与区间](../data/l2_retry_rt.json)
+
+[后续检验](rt_deadline.md)在同一状态去掉评分时限后，三个模型中有两个在 D60 改为选快落后。

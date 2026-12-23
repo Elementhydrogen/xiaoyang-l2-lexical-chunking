@@ -1,4 +1,12 @@
 # 更新日志 · Changelog
+## 2026-12-23 · 同一记忆状态，两种评分时限
+
+- [独立词表复算](docs/rt_deadline.md)中，默认模型停练 30 天后的选快优势从限时 +0.227 变为不限时 −0.107 个百分点。无额外间隔奖励模型仍为正。保留原调度。
+- 新增 `bash reproduce_all.sh --rt-deadline`，含同一状态配对读数、用时置换和原计分对照。
+
+### English
+
+[Changing only the scoring deadline](docs/rt_deadline.md) reversed the day-60 advantage of choosing faster words in two of three simulations. The training schedule stayed fixed.
 
 ## 2026-12-23 · 用实际答题速度打破平局
 
