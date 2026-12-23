@@ -32,3 +32,5 @@
 运行 `bash reproduce_all.sh --rt-deadline` 离线复算。数据中前三列为限时，后三列为不限时，组内依次为 D30、D60、D90。
 
 [计算前方案](rt_deadline_plan.md) · [程序](../code/experiments/l2_rt_deadline.py) · [测试](../code/experiments/test_l2_rt_deadline.py) · [逐表数据](../data/l2_rt_deadline.json)
+
+[后续交换实验](rt_exchange.md)分开考察了前五次练习形成的状态、入选名单与最后一次练习的奖励公式。

@@ -1,4 +1,12 @@
 # 更新日志 · Changelog
+## 2026-12-23 · 分开交换名单、前史状态和末次奖励
+
+- [两批各 24 张模拟词表](docs/rt_exchange.md)中，固定名单和末次公式，只换前史状态，四种组合的不限时 D60 选快均差都由负转正。结课损失也更大，未改变调度。
+- 新增 `bash reproduce_all.sh --rt-exchange`，逐表核对原生分支，检查名单转交、计费和未练词。
+
+### English
+
+[Crossing choices, training states and final rewards](docs/rt_exchange.md) isolated a reversal in the average return of selecting faster words. The earlier training state was sufficient to change its sign across all four fixed combinations in both batches.
 ## 2026-12-23 · 同一记忆状态，两种评分时限
 
 - [独立词表复算](docs/rt_deadline.md)中，默认模型停练 30 天后的选快优势从限时 +0.227 变为不限时 −0.107 个百分点。无额外间隔奖励模型仍为正。保留原调度。

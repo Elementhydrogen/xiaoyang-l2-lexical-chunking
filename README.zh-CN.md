@@ -4,7 +4,7 @@
 
 **错后练习** · [连对次数与反转](docs/error_timing.md) · [记忆强度上限](docs/streak_cap.md) · [实际换选次数](docs/streak_policy.md) · [最后一次练哪个词](docs/retry_slot.md) · [两词都有记录时怎样选](docs/retry_choice.md) · [稳定性约束下的上界](docs/choice_limit.md)
 
-**答题速度** · [连对次数相同，练快的还是慢的](docs/retry_rt.md) · [只改评分时限，结论会变吗](docs/rt_deadline.md)
+**答题速度** · [连对次数相同，练快的还是慢的](docs/retry_rt.md) · [只改评分时限，结论会变吗](docs/rt_deadline.md) · [换掉哪一步，选快的收益会变号](docs/rt_exchange.md)
 
 **训练历史** · [名单与状态互换](docs/history_exchange.md) · [只挪动一轮](docs/history_calendar.md) · [早期错误与选词](docs/history_signal.md)
 
