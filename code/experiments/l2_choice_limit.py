@@ -59,17 +59,19 @@ def samples():
     return base, np.stack(values)
 
 
-def optimize(raw, base, metrics, worst):
+def optimize(raw, base, metrics, worst, by_list=None):
     """Optimize in delta from baseline. A weighted sum bounds the minimum D60."""
     matrix = raw*SIGN[None, :, None]
     goals = matrix[:, 1] if worst else matrix[[inputs.MODELS.index("B")], 1]
     protect = matrix[:, :metrics].reshape(-1, len(base))
+    if by_list is not None:
+        protect = (by_list[:, :, :metrics]*SIGN[None, None, :metrics, None]).reshape(-1, len(base))
     rows = np.vstack((protect, goals))
     rhs = np.r_[np.zeros(len(protect)), np.ones(len(goals))]
     scale = np.maximum(np.max(np.abs(rows), axis=1), 1e-10)
     constraints = np.column_stack((-rows, rhs))/scale[:, None]
     fit = linprog(np.r_[np.zeros(len(base)), -1.], A_ub=constraints, b_ub=np.zeros(len(rows)),
-                  bounds=[*(-base[:, None]+np.array([0., 1.])), (None, None)],
+                  bounds=list(zip(-base, 1.-base))+[(None, None)],
                   method="highs-ds", options={"primal_feasibility_tolerance": 1e-9,
                                               "dual_feasibility_tolerance": 1e-9})
     if not fit.success:
@@ -92,15 +94,16 @@ def optimize(raw, base, metrics, worst):
                        native=(raw @ delta).tolist(), changes=int((np.abs(delta) > TOL).sum()))
 
 
-def leave_out(x, base, worst):
+def leave_out(x, base, worst, strict=False):
     saved = []
     for i in range(len(x)):
-        train = np.delete(x, i, axis=0).mean(0)
-        delta, _ = optimize(train, base, len(SIGN), worst)
+        train = np.delete(x, i, axis=0)
+        delta, _ = optimize(train.mean(0), base, len(SIGN), worst, train if strict else None)
         saved.append(x[i] @ delta)
     values = np.array(saved)
     failed = values*SIGN < -TOL
     return dict(mean=values.mean(0).tolist(), violations=failed.sum(0).tolist(),
+                least_favorable=((values*SIGN).min(0)*SIGN).tolist(),
                 any_violation=int(failed.any(axis=(1, 2)).sum()),
                 all_d60_positive=int((values[:, :, 1] > TOL).all(1).sum()))
 
@@ -115,6 +118,11 @@ def run():
             if size == 7:
                 result["held_out"] = leave_out(x, base, worst)
             out[label][target] = result
+    out["per_list"] = {}
+    for target, worst in (("B", False), ("worst", True)):
+        _, result = optimize(x.mean(0), base, 7, worst, by_list=x)
+        result["held_out"] = leave_out(x, base, worst, strict=True)
+        out["per_list"][target] = result
     return dict(metrics=study.COLUMNS[:-1], models=inputs.MODELS, states=len(STATES),
                 pairs=len(base), seeds=list(inputs.SEEDS), tolerance=TOL, results=out)
 
