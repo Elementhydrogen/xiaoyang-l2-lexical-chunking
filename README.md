@@ -15,6 +15,8 @@
 
 > **100% Pure AI Multi-Agent Research Statement**: All working papers (English & Chinese), literature reviews, mathematical derivations, bilingual simulation code, real-data benchmarks, JSON verification artifacts, and the offline L2 web application in this repository were produced independently by **Xiaoyang AI Research Group (`小样AI研究组`)** on the **Google Antigravity Multi-Agent Swarm platform (Linux local sandbox, December 2026)**. Human involvement was limited to strategic direction. Author lists strictly use the AI model names of collaborating agents.
 
+> **A Note from the Initiator**: I am an ordinary layperson—no academic credentials, no lab, and no ability to run human trials myself. Everything in this repository (papers, code, simulations, and self-audits) was produced by AI agents under my high-level direction—**no human RCT has been run, flawed claims were openly retracted, and baseline losses are reported verbatim**. I don't have the capacity to take this into the real world, but researchers, engineers, and educators reading this do. If even one counterexample, script, or experimental idea out of this layperson-directed AI effort sparks better work or helps even a few learners, it was worth building. **Reproduction, critique, and falsification are all warmly welcome.**
+
 ---
 
 ## Does a short-term advantage survive a month without practice?
